@@ -401,6 +401,41 @@ footer{
 footer b{color:white;font-family:'Space Grotesk';font-size:17px}
 footer b span{color:var(--cyan)}
 
+
+/* VAYLO LIFE — CITY FIRST EXPERIENCE */
+.city-page-shell{padding-top:18px}
+.city-skyline{min-height:clamp(300px,42vw,470px);background:linear-gradient(180deg,#14245b 0%,#334f9c 52%,#f29a9a 100%);border:1px solid #8feaff55}
+.city-skyline:before{background:radial-gradient(circle at 50% 22%,#fff9bd99,transparent 18%),linear-gradient(180deg,transparent 52%,#17234b 100%)}
+.city-skyline:after{content:"";position:absolute;left:0;right:0;bottom:0;height:78px;background:linear-gradient(180deg,#26365f,#111a39);border-top:5px solid #6edfff55}
+.city-road{z-index:2;height:55px;bottom:0;background:repeating-linear-gradient(90deg,#293653 0 70px,#354765 71px 74px);border-top:2px solid #b8f5ff88}
+.city-road:after{content:"";position:absolute;left:0;right:0;top:25px;border-top:3px dashed #f9e8a8}
+.city-building{z-index:1;bottom:48px;border-radius:7px 7px 2px 2px}
+.city-building:after{background:repeating-linear-gradient(0deg,transparent 0 12px,#b4f5ff 13px 17px),repeating-linear-gradient(90deg,transparent 0 13px,#b4f5ff55 14px 17px)}
+.city-building.b1{height:140px}.city-building.b2{height:205px}.city-building.b3{height:160px}.city-building.b4{height:235px}.city-building.b5{height:115px}
+.city-core{z-index:2;top:30%;width:64px;height:64px}
+.city-map-building{position:absolute;z-index:4;bottom:55px;width:clamp(35px,5vw,58px);height:var(--bh,100px);left:var(--bx,50%);transform:translateX(-50%);display:grid;place-items:center;border:1px solid #b5f4ff99;border-radius:6px 6px 2px 2px;background:linear-gradient(90deg,#263d76,#7894d8 48%,#293c73);box-shadow:0 0 18px #55dfff55;font-size:24px;animation:buildingGlow 3s infinite alternate}
+.city-map-building:after{content:"";position:absolute;inset:9px 7px;background:repeating-linear-gradient(0deg,transparent 0 12px,#d7faffaa 13px 16px);pointer-events:none}
+.city-map-building span{position:relative;z-index:2;filter:drop-shadow(0 2px 3px #000)}
+.city-skyline .city-car{position:absolute;z-index:5;bottom:14px;left:var(--cx);font-size:26px;animation:cityCarDrive 12s linear infinite}
+@keyframes cityCarDrive{from{transform:translateX(-60px)}to{transform:translateX(100vw)}}
+.city-weather{position:absolute;z-index:5;top:14px;left:16px;color:#fff;font-size:12px;text-shadow:0 2px 5px #000}
+.city-overlay-label{position:absolute;z-index:5;right:14px;top:14px;padding:8px 12px;border:1px solid #b8f4ff66;border-radius:20px;background:#101c4c88;font-size:12px}
+.city-toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.city-toolbar .btn{flex:1;min-width:125px}
+.city-menu{position:fixed;z-index:60;bottom:0;left:0;right:0;display:flex;justify-content:center;gap:5px;padding:9px 10px;background:#080d25ed;border-top:1px solid #8caaff33;backdrop-filter:blur(18px)}
+.city-menu button{flex:1;max-width:130px;border:1px solid transparent;border-radius:13px;background:transparent;color:#aab7df;padding:8px 4px;font-size:11px;display:grid;gap:3px;place-items:center}
+.city-menu button span{font-size:20px}
+.city-menu button.active,.city-menu button:hover{color:#fff;background:#6578ff25;border-color:#55eaff55}
+body{padding-bottom:74px}
+.life-section{margin-top:20px}
+.life-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.life-item{padding:15px;border:1px solid var(--line);border-radius:16px;background:#111a42aa}
+.life-item .big{font-size:27px}.life-item h3{margin:7px 0;font-size:16px}
+.life-item p{font-size:12px;color:var(--muted);line-height:1.5}
+.life-item button{margin-top:10px}
+.election-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
+@media(max-width:720px){.city-menu{gap:1px;padding-left:3px;padding-right:3px}.city-menu button{font-size:9px;padding:7px 2px}.city-menu button span{font-size:18px}.life-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.city-skyline{min-height:300px}}
+
 /* RESPONSIVE */
 @media(max-width:950px){
  nav{gap:1px}
@@ -454,7 +489,8 @@ footer b span{color:var(--cyan)}
  <button class="logo" onclick="showPage('home')">VAYLO<span>.</span></button>
 
  <nav id="mainNav">
-  <button class="nav-btn active" data-page="home">⌂ Bosh sahifa</button>
+  <button class="nav-btn active" data-page="city">🌆 VAYLO LIFE</button>
+   <button class="nav-btn" data-page="home">⌂ Platforma</button>
   <button class="nav-btn" data-page="ai">✧ AI</button>
   <button class="nav-btn" data-page="social">◉ Social</button>
   <button class="nav-btn" data-page="games">◇ Games</button>
@@ -474,7 +510,7 @@ footer b span{color:var(--cyan)}
 <main>
 
 <!-- HOME -->
-<section class="page active" id="page-home">
+<section class="page" id="page-home">
  <div class="hero">
   <div>
    <div class="eyebrow">THE NEXT DIGITAL UNIVERSE</div>
@@ -544,12 +580,13 @@ footer b span{color:var(--cyan)}
 
 
 <!-- VAYLO LIFE CITY -->
-<section class="page" id="page-city">
+<section class="page active city-page-shell" id="page-city">
  <div class="eyebrow">YOUR LIFE. YOUR CITY. YOUR STORY.</div>
  <h1 class="page-title">VAYLO <span class="gradient-text">Life</span></h1>
  <p class="page-subtitle">O‘z personajingiz bilan yashang, uy quring, kasb tanlang va shaharni rivojlantiring.</p>
  <div class="city-hero"><div class="between" style="flex-wrap:wrap"><div><span class="pill">VIRTUAL CITY SIMULATOR</span><h2 style="font-size:28px;margin-top:12px">Kelajak shahri sizni kutmoqda</h2><p class="small-text" style="margin-top:7px">Har bir qurilgan bino VAYLO shahrini kengaytiradi.</p></div><div class="pill" id="cityStatus">DEMO WORLD</div></div>
-  <div class="city-skyline"><div class="city-building b1"></div><div class="city-building b2"></div><div class="city-building b3"></div><div class="city-building b4"></div><div class="city-building b5"></div><div class="city-core"></div><div class="city-road"></div></div>
+  <div class="city-skyline" id="cityMainScene"><div class="city-weather">☀️ VAYLO CITY · Ochiq osmon</div><div class="city-overlay-label">🏙️ Shahar markazi</div><div class="city-building b1"></div><div class="city-building b2"></div><div class="city-building b3"></div><div class="city-building b4"></div><div class="city-building b5"></div><div class="city-core"></div><div class="city-road"></div><div class="city-car" style="--cx:0%">🚙</div><div class="city-car" style="--cx:30%;animation-delay:-5s">🚕</div></div>
+   <div class="city-toolbar"><button class="btn cyan small" onclick="document.getElementById('buildHouse').click()">🏠 Uy qurish</button><button class="btn small" onclick="showLifeSection('businessSection')">🏭 Biznes</button><button class="btn pink small" onclick="showLifeSection('electionSection')">🗳️ Saylovlar</button><button class="btn secondary small" onclick="showLifeSection('carsSection')">🚗 Mashinalar</button></div>
  </div>
  <div class="city-stats"><div class="city-stat"><b id="cityMoney">500</b><span>💎 VAYLO puli</span></div><div class="city-stat"><b id="cityHomes">0</b><span>🏠 Mening uylarim</span></div><div class="city-stat"><b id="cityBusinesses">0</b><span>🏭 Bizneslarim</span></div><div class="city-stat"><b id="citySize">1</b><span>🌆 Shahar darajasi</span></div></div>
  <div class="two-col">
@@ -565,7 +602,7 @@ footer b span{color:var(--cyan)}
     <button class="city-action" id="buildHouse"><span>🏠</span><strong>Uy qurish</strong><small>300 VAYLO puli</small></button>
     <button class="city-action" id="buildVilla"><span>🏡</span><strong>Villa qurish</strong><small>700 VAYLO puli</small></button>
     <button class="city-action" id="buildShop"><span>🏪</span><strong>Magazin ochish</strong><small>500 VAYLO puli</small></button>
-    <button class="city-action" id="buildFactory"><span>🏭</span><strong>Zavod ochish</strong><small>1000 VAYLO puli</small></button>
+    <button class="city-action" id="buildFactory"><span>🏭</span><strong>Zavod ochish</strong><small>1000 VAYLO puli</small></button><button class="city-action" id="buildRestaurant"><span>🍽️</span><strong>Restoran ochish</strong><small>800 VAYLO puli</small></button>
    </div>
   </div>
  </div>
@@ -574,8 +611,18 @@ footer b span{color:var(--cyan)}
  <div class="section-head"><div><h2>🌍 VAYLO shahar xaritasi</h2><p>Hozircha ushbu brauzerdagi demo shahar. Umumiy onlayn xarita server ulangach ishlaydi.</p></div></div>
  <div class="panel"><div class="between"><h2>Shahar rivojlanishi</h2><span class="pill" id="cityBuildingCount">0 ta bino</span></div>
   <div class="city-skyline" id="cityMap"><div class="city-building b1"></div><div class="city-building b2"></div><div class="city-building b3"></div><div class="city-building b4"></div><div class="city-building b5"></div><div class="city-core"></div><div class="city-road"></div></div>
-  <div class="city-note">⚠️ Hozirgi versiyada uylar, pul va personaj ma’lumotlari shu qurilmaning brauzerida saqlanadi. Boshqa foydalanuvchilar bilan bitta umumiy shahar, uy savdosi va haqiqiy multiplayer uchun keyingi bosqichda backend va ma’lumotlar bazasi ulanadi.</div>
+  <div class="city-note">⚠️ Bu versiyada shahar va hisoblar shu brauzerda saqlanadi. Haqiqiy umumiy multiplayer uchun server va ma’lumotlar bazasi ulanishi kerak.</div>
  </div>
+
+ <div class="life-section two-col">
+  <div class="panel" id="carsSection"><h2>🚗 Avtomobil bozori</h2><p class="small-text" style="margin:8px 0 14px">Pul yig‘ing va mashina oling.</p><div id="carInventory" class="life-grid"></div><div id="myCars" class="small-text" style="margin-top:12px">Hali mashinangiz yo‘q.</div></div>
+  <div class="panel" id="familySection"><h2>👨‍👩‍👧 Oila va avlod</h2><p class="small-text" style="margin:8px 0 14px">Mahalliy demo oilaviy hayot tizimi.</p><div id="familyStatus" class="city-note">Hozircha oilangiz yo‘q.</div><div class="field" style="margin-top:12px"><label>Oila a'zosi nomi (demo)</label><input id="partnerName" maxlength="24" placeholder="Masalan: Alex"></div><button class="btn small" id="createFamily">🤝 Oila tuzish</button> <button class="btn cyan small" id="haveChild">👶 Farzand qo‘shish</button></div>
+ </div>
+ <div class="life-section two-col">
+  <div class="panel" id="businessSection"><h2>🏭 Biznes markazi</h2><p class="small-text" style="margin:8px 0 14px">Biznes daromadini yig‘ing.</p><div id="businessManagement" class="small-text"></div><button class="btn cyan small" id="collectBusinessIncome" style="margin-top:12px">💰 Daromadni yig‘ish</button></div>
+  <div class="panel" id="electionSection"><h2>🗳️ Saylov va boshqaruv</h2><p class="small-text" style="margin:8px 0 14px">Prezident, hokim yoki maktab direktori uchun test topshiring. 90% natija talab qilinadi.</p><div class="flex"><select id="electionRole" class="text-input"><option>Prezident</option><option>Hokim</option><option>Maktab direktori</option></select><button class="btn small" id="startElectionTest">Test topshirish</button></div><div id="electionInfo" class="city-note">Nomzodlik uchun kamida 90% kerak.</div><div id="candidateList" style="margin-top:10px"></div></div>
+ </div>
+ <div class="life-section panel"><h2>🎓 Ta'lim va kasblar</h2><p class="small-text" style="margin:8px 0 14px">Har bir kasbning mehnat haqi har xil.</p><div id="salaryInfo" class="life-grid"></div></div>
 </section>
 
 <!-- AI -->
@@ -753,7 +800,7 @@ footer b span{color:var(--cyan)}
  <div><b>VAYLO<span>.</span></b><p style="margin-top:7px">One Platform. Infinite Possibilities.</p></div>
  <div>© 2026 VAYLO. All rights reserved.<br><span>Built for ideas, creativity and connection.</span></div>
 </footer>
-
+<div class="city-menu" id="cityMenu"><button class="active" data-target="city"><span>🌆</span>Shahar</button><button data-target="games"><span>🎮</span>O‘yinlar</button><button data-target="businessSection"><span>🏭</span>Biznes</button><button data-target="familySection"><span>👨‍👩‍👧</span>Oila</button><button data-target="electionSection"><span>🗳️</span>Saylov</button><button data-target="profile"><span>👤</span>Profil</button></div>
 <div class="modal-wrap" id="modalWrap">
  <div class="modal" id="modalContent">
   <button class="modal-close" id="modalClose">×</button>
@@ -800,11 +847,14 @@ function showPage(name){
  $('mainNav').classList.remove('open');
  window.scrollTo({top:0,behavior:'smooth'});
  if(name==='profile')updateProfile();
+  document.querySelectorAll('.city-menu button').forEach(b=>b.classList.toggle('active',b.dataset.target===name));
+  if(name==='city')renderCity();
 }
 document.querySelectorAll('.nav-btn').forEach(btn=>{
  btn.addEventListener('click',()=>showPage(btn.dataset.page));
 });
 $('menuToggle').addEventListener('click',()=>$('mainNav').classList.toggle('open'));
+document.querySelectorAll('.city-menu button').forEach(b=>b.addEventListener('click',()=>{const t=b.dataset.target;if(['businessSection','familySection','electionSection'].includes(t)){showPage('city');setTimeout(()=>$(t).scrollIntoView({behavior:'smooth',block:'center'}),80)}else showPage(t)}));
 
 /* ---------- RIPPLE ON BUTTONS ---------- */
 document.addEventListener('click',e=>{
@@ -906,7 +956,7 @@ function startGame(){
    const score=Math.round(performance.now()-gameStart);
    $('gameArena').innerHTML=`<div style="text-align:center"><h2 class="gradient-text">${score} ms</h2><p>Reaksiya vaqtingiz!</p><button class="btn small" onclick="startGame()" style="margin-top:14px">Yana o‘ynash</button></div>`;
    $('gameStatus').textContent='TUGADI';
-   if(!best||score<best){best=score;localStorage.setItem('vaylo-best',best);$('bestScore').textContent=best+' ms';toast('Yangi eng yaxshi natija!')}
+   addCityMoney(20,'Reaction Challenge mukofoti');if(!best||score<best){best=score;localStorage.setItem('vaylo-best',best);$('bestScore').textContent=best+' ms';toast('Yangi eng yaxshi natija!')}
   });
  },delay);
 }
@@ -919,7 +969,7 @@ $('quizBtn').addEventListener('click',()=>{
  <div class="field"><button class="btn secondary wide quiz-answer" data-correct="true">Veb-sahifa tuzilishini yaratish uchun</button></div>
  <div class="field"><button class="btn secondary wide quiz-answer" data-correct="false">Kompyuterni sovitish uchun</button></div>`);
  document.querySelectorAll('.quiz-answer').forEach(b=>b.addEventListener('click',()=>{
-  const ok=b.dataset.correct==='true';closeModal();toast(ok?'To‘g‘ri javob! Ajoyib!':'Bu safar noto‘g‘ri. Yana urinib ko‘ring.');
+  const ok=b.dataset.correct==='true';closeModal();if(ok)addCityMoney(25,'Mini Quiz mukofoti');else toast('Bu safar noto‘g‘ri. Yana urinib ko‘ring.');
  }));
 });
 
@@ -1038,7 +1088,7 @@ let cityData=safeLoad('vaylo-city-data',{money:500,hunger:100,name:localStorage.
 function saveCity(){safeSave('vaylo-city-data',cityData)}
 function addCityMoney(amount,reason=''){cityData.money+=amount;saveCity();renderCity();if(reason)toast('+'+amount+' VAYLO puli — '+reason)}
 function spendCityMoney(amount){if(cityData.money<amount){toast('VAYLO pulingiz yetarli emas. Mini-o‘yinlarda pul ishlang.');return false}cityData.money-=amount;saveCity();return true}
-function cityBuy(type,name,cost,icon){if(!spendCityMoney(cost))return;cityData.buildings.push({id:Date.now()+Math.random(),type,name,cost,icon,created:new Date().toLocaleDateString()});saveCity();renderCity();toast(name+' qurildi! Shahar kengaydi.')}
+function cityBuy(type,name,cost,icon){if(!spendCityMoney(cost))return;cityData.buildings.push({id:Date.now()+Math.random(),type,name,cost,icon,created:new Date().toLocaleDateString()});saveCity();renderCity();if(typeof renderLifeExtras==='function')renderLifeExtras();toast(name+' qurildi! Shahar kengaydi.')}
 function renderCity(){
  if(!$('cityMoney'))return;
  $('cityMoney').textContent=cityData.money.toLocaleString('uz-UZ');
@@ -1051,12 +1101,57 @@ function renderCity(){
  const container=$('myCityBuildings');
  if(!cityData.buildings.length)container.innerHTML='<div class="empty" style="grid-column:1/-1">Hali binolaringiz yo‘q. Birinchi uyingizni qurishdan boshlang!</div>';
  else container.innerHTML=cityData.buildings.map(b=>`<article class="city-object"><div class="object-icon">${b.icon}</div><span class="pill">${escapeHTML(b.type.toUpperCase())}</span><h3>${escapeHTML(b.name)}</h3><p class="small-text">Qurilgan: ${escapeHTML(b.created)}</p><button class="btn secondary small" onclick="sellCityBuilding('${b.id}')">Sotish — ${Math.floor(b.cost*.7)} pul</button></article>`).join('');
+ [ $('cityMap'), $('cityMainScene') ].forEach(el=>{if(!el)return;el.querySelectorAll('.city-map-building').forEach(n=>n.remove());cityData.buildings.forEach((b,i)=>{const n=document.createElement('div');n.className='city-map-building';n.style.setProperty('--bx',(12+(i*17)%78)+'%');n.style.setProperty('--bh',(75+(i*31)%115)+'px');n.innerHTML='<span>'+b.icon+'</span>';n.title=b.name;el.appendChild(n)})});
 }
+
+/* ---------- EXTRA CITY SYSTEMS ---------- */
+const jobPay={'Ishsiz':0,'O‘qituvchi':55,'Shifokor':85,'Quruvchi':65,'Sotuvchi':40,'Haydovchi':50,'Oshpaz':48,'Tadbirkor':75,'Zavod ishchisi':58,'Dasturchi':95,'Politsiyachi':72,'Shahar hokimi':120,'Prezident':180,'Maktab direktori':105};
+['Dasturchi','Politsiyachi','Shahar hokimi','Prezident','Maktab direktori'].forEach(j=>{if(![...$('cityJob').options].some(o=>o.text===j)){let o=document.createElement('option');o.textContent=j;$('cityJob').appendChild(o)}});
+function renderLifeExtras(){
+ if(!$('carInventory'))return;
+ const cars=[['VAYLO Mini','🚗',450],['City Sedan','🚙',900],['Sport X','🏎️',2200],['Family Van','🚐',1500]];
+ $('carInventory').innerHTML=cars.map(c=>`<div class="life-item"><div class="big">${c[1]}</div><h3>${c[0]}</h3><p>${c[2]} VAYLO puli</p><button class="btn secondary small" onclick="buyCar('${c[0]}',${c[2]},'${c[1]}')">Sotib olish</button></div>`).join('');
+ $('myCars').textContent=cityData.cars?.length?'Mening mashinalarim: '+cityData.cars.map(c=>c.icon+' '+c.name).join(' · '):'Hali mashinangiz yo‘q.';
+ const biz=cityData.buildings.filter(b=>['shop','factory','restaurant'].includes(b.type));
+ $('businessManagement').innerHTML=biz.length?biz.map(b=>`<div class="election-row"><span>${b.icon} ${escapeHTML(b.name)}</span><b>Daromad: ${b.type==='factory'?90:b.type==='restaurant'?65:40}/kun</b></div>`).join(''):'Hali biznesingiz yo‘q. Qurilish markazidan magazin, restoran yoki zavod oching.';
+ if(cityData.family?.children){cityData.family.children.forEach(c=>{c.age=Math.floor((Date.now()-(c.born||Date.now()))/(24*60*60*1000))});}
+ $('familyStatus').innerHTML=cityData.family?`Oila a'zosi: ${escapeHTML(cityData.family.partner)}<br>Farzandlar: ${(cityData.family.children||[]).map(c=>escapeHTML(c.name)+' — '+c.age+' kunlik').join(', ')||'hali yo‘q'}`:'Hozircha oilangiz yo‘q.';
+ $('salaryInfo').innerHTML=Object.entries(jobPay).filter(x=>x[0]!=='Ishsiz').map(([j,p])=>`<div class="life-item"><div class="big">💼</div><h3>${j}</h3><p>Ishlaganda ${p} VAYLO puli</p><button class="btn secondary small" onclick="chooseLifeJob('${j}')">Kasbni tanlash</button></div>`).join('');
+}
+function buyCar(name,price,icon){if(!spendCityMoney(price))return;cityData.cars=cityData.cars||[];cityData.cars.push({name,price,icon});saveCity();renderLifeExtras();toast(name+' sotib olindi!')}
+function chooseLifeJob(job){cityData.job=job;saveCity();$('cityJob').value=job;renderCity();renderLifeExtras();toast(job+' tanlandi. Ish haqi: '+jobPay[job])}
+$('buildRestaurant').addEventListener('click',()=>{cityBuy('restaurant','Oilaviy restoran',800,'🍽️');renderLifeExtras()});
+$('collectBusinessIncome').addEventListener('click',()=>{const biz=cityData.buildings.filter(b=>['shop','factory','restaurant'].includes(b.type));if(!biz.length){toast('Avval biznes oching!');return}const total=biz.reduce((a,b)=>a+(b.type==='factory'?90:b.type==='restaurant'?65:40),0);cityData.money+=total;saveCity();renderCity();toast('Biznes daromadi: +'+total+' VAYLO')});
+$('createFamily').addEventListener('click',()=>{const n=$('partnerName').value.trim();if(!n){toast('Ism kiriting');return}if(cityData.family){toast('Sizda oila mavjud.');return}cityData.family={partner:n,children:[]};saveCity();renderLifeExtras();toast('Virtual oila yaratildi (mahalliy demo).')});
+$('haveChild').addEventListener('click',()=>{if(!cityData.family){toast('Avval oila tuzing.');return}cityData.family.children=cityData.family.children||[];if(cityData.family.children.length>=4){toast('Demo oilada 4 farzand chegarasi.');return}cityData.family.children.push({name:'Farzand '+(cityData.family.children.length+1),born:Date.now(),age:0});saveCity();renderLifeExtras();toast('Farzand oilangizga qo‘shildi!')});
+function startElectionTest(role){
+ const q=[
+ ['Davlat budjeti nima uchun ishlatiladi?',['Jamoat xizmatlari uchun','Faqat sovg‘alar uchun','Shaxsiy xarajatlar uchun'],0],
+ ['Qonun oldida kimlar teng?',['Faqat rahbarlar','Barcha fuqarolar','Faqat boylar'],1],
+ ['Ovoz berish nimaga asoslanadi?',['Majburlashga','Shaxsiy tanlovga','Tasodifga'],1],
+ ['Maktab direktorining vazifasi?',['Ta’lim sifatini yaxshilash','Darslarni bekor qilish','Faqat bino bezash'],0],
+ ['Hokim nimaga mas’ul?',['Shahar rivojiga','Faqat o‘z uyiga','Faqat o‘yinlarga'],0],
+ ['Jamoat mablag‘i qanday sarflanishi kerak?',['Shaffof va maqsadli','Hisobsiz','Shaxsiy manfaat uchun'],0],
+ ['Muammoni hal qilishning yaxshi yo‘li?',['Dalil va maslahat bilan','Eshitmasdan','Yashirish'],0],
+ ['Fuqarolar fikrini tinglash nima beradi?',['Yaxshiroq qarorlar','Hech narsa','Faqat vaqt ketkazadi'],0],
+ ['Prezidentning vazifasi qaysi?',['Davlat boshqaruviga rahbarlik','Har ishni yolg‘iz bajarish','Qoidalarni buzish'],0],
+ ['Yaxshi rahbar qanday qaror qiladi?',['Adolatli va qonuniy','Faqat do‘stlariga foydali','Yashirin'],0]
+ ];
+ let i=0,score=0;
+ function ask(){let a=q[i];openModal(`<h2>${role} testi</h2><p class="small-text" style="margin:8px 0 15px">Savol ${i+1}/10 · O‘tish: 90%</p><h3 style="margin-bottom:14px">${a[0]}</h3>${a[1].map((v,k)=>`<button class="btn secondary wide" style="margin:5px 0" data-answer="${k}">${v}</button>`).join('')}`);document.querySelectorAll('[data-answer]').forEach(b=>b.onclick=()=>{if(+b.dataset.answer===a[2])score++;i++;if(i<q.length)ask();else{closeModal();let pct=score*10;if(pct>=90){cityData.candidates=cityData.candidates||[];cityData.candidates.push({name:cityData.name,role,score:pct,votes:0});saveCity();renderCandidates();$('electionInfo').textContent=`${pct}%! Siz ${role} sayloviga nomzod bo‘ldingiz.`;toast('Testdan muvaffaqiyatli o‘tdingiz!')}else{$('electionInfo').textContent=`Natija ${pct}%. Kamida 90% kerak.`;toast('Testdan o‘ta olmadingiz. Qayta urinib ko‘ring.')}}})}
+ ask();
+}
+function renderCandidates(){if(!$('candidateList'))return;const a=cityData.candidates||[];$('candidateList').innerHTML=a.length?a.map((c,i)=>`<div class="election-row"><div><b>${escapeHTML(c.name)}</b><div class="small-text">${escapeHTML(c.role)} · Test ${c.score}% · Ovoz ${c.votes||0}</div></div><button class="btn small" onclick="voteCandidate(${i})">Ovoz berish</button></div>`).join(''):'<p class="small-text">Hozircha nomzodlar yo‘q.</p>'}
+function voteCandidate(i){const c=cityData.candidates?.[i];if(!c)return;const key='vaylo-voted-'+c.role;if(localStorage.getItem(key)){toast('Bu lavozim uchun allaqachon ovoz bergansiz.');return}c.votes=(c.votes||0)+1;localStorage.setItem(key,'1');saveCity();renderCandidates();toast('Ovozingiz qabul qilindi!')}
+$('startElectionTest').addEventListener('click',()=>startElectionTest($('electionRole').value));
+function showLifeSection(id){showPage('city');setTimeout(()=>$(id).scrollIntoView({behavior:'smooth',block:'center'}),100)}
+window.showLifeSection=showLifeSection;window.buyCar=buyCar;window.chooseLifeJob=chooseLifeJob;window.voteCandidate=voteCandidate;
+
 function sellCityBuilding(id){
  const index=cityData.buildings.findIndex(b=>String(b.id)===String(id));if(index<0)return;
  const building=cityData.buildings[index],price=Math.floor(building.cost*.7);
  if(!confirm(building.name+'ni '+price+' VAYLO puliga sotmoqchimisiz?'))return;
- cityData.buildings.splice(index,1);cityData.money+=price;saveCity();renderCity();toast(building.name+' sotildi. +'+price+' VAYLO puli');
+ cityData.buildings.splice(index,1);cityData.money+=price;saveCity();renderCity();renderLifeExtras();toast(building.name+' sotildi. +'+price+' VAYLO puli');
 }
 $('cityCharacterName').addEventListener('change',()=>{const n=$('cityCharacterName').value.trim();if(n){cityData.name=n;localStorage.setItem('vaylo-name',n);saveCity();toast('Personaj ismi saqlandi')}});
 $('cityJob').addEventListener('change',()=>{cityData.job=$('cityJob').value;saveCity();toast('Kasbingiz: '+cityData.job)});
@@ -1065,9 +1160,9 @@ $('buildVilla').addEventListener('click',()=>cityBuy('villa','Zamonaviy villa',7
 $('buildShop').addEventListener('click',()=>cityBuy('shop','Shaxsiy magazin',500,'🏪'));
 $('buildFactory').addEventListener('click',()=>cityBuy('factory','Ishlab chiqarish zavodi',1000,'🏭'));
 $('buyFood').addEventListener('click',()=>{if(cityData.hunger>=100){toast('Personajingiz to‘q!');return}if(!spendCityMoney(25))return;cityData.hunger=Math.min(100,cityData.hunger+35);saveCity();renderCity();toast('Ovqat yedingiz. Ochlik kamaydi!')});
-$('workJob').addEventListener('click',()=>{if(cityData.job==='Ishsiz'){toast('Avval kasb tanlang.');return}if(cityData.hunger<15){toast('Juda ochsiz. Avval ovqatlaning.');return}const pay=cityData.job==='Tadbirkor'?65:40;cityData.hunger=Math.max(0,cityData.hunger-8);cityData.money+=pay;saveCity();renderCity();toast('Ish tugadi! +'+pay+' VAYLO puli')});
+$('workJob').addEventListener('click',()=>{if(cityData.job==='Ishsiz'){toast('Avval kasb tanlang.');return}if(cityData.hunger<15){toast('Juda ochsiz. Avval ovqatlaning.');return}const pay=jobPay[cityData.job]||40;cityData.hunger=Math.max(0,cityData.hunger-8);cityData.money+=pay;saveCity();renderCity();renderLifeExtras();toast('Ish tugadi! +'+pay+' VAYLO puli')});
 function updateCityHunger(){const now=Date.now(),elapsed=Math.max(0,now-(cityData.lastHungerAt||now)),lost=Math.floor(elapsed/120000);if(lost>0){cityData.hunger=Math.max(0,cityData.hunger-lost);cityData.lastHungerAt+=lost*120000;saveCity();renderCity()}}
-updateCityHunger();setInterval(updateCityHunger,30000);renderCity();
+updateCityHunger();setInterval(updateCityHunger,30000);renderCity();renderLifeExtras();renderCandidates();
 
 
 /* ---------- INITIAL ---------- */
