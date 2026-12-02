@@ -1109,10 +1109,20 @@ updateProfile();
 
 
 /* ---------- VAYLO LIFE: LOCAL CITY PROTOTYPE ---------- */
-let cityData=safeLoad('vaylo-city-data',{money:500,hunger:100,name:localStorage.getItem('vaylo-name')||'VAYLO Explorer',job:'Ishsiz',buildings:[],lastHungerAt:Date.now()});
+const defaultCityData={money:500,hunger:100,name:localStorage.getItem('vaylo-name')||'VAYLO Explorer',job:'Ishsiz',buildings:[],lastHungerAt:Date.now()};
+let cityData=safeLoad('vaylo-city-data',defaultCityData);
+// Oldingi yoki qisman saqlangan o‘yin ma’lumotlari tugmalarni ishdan chiqarmasligi uchun tekshiramiz.
+if(!cityData || typeof cityData!=='object' || Array.isArray(cityData)) cityData={...defaultCityData};
+cityData.money=Number.isFinite(Number(cityData.money))?Math.max(0,Number(cityData.money)):500;
+cityData.hunger=Number.isFinite(Number(cityData.hunger))?Math.max(0,Math.min(100,Number(cityData.hunger))):100;
+cityData.name=typeof cityData.name==='string' && cityData.name.trim()?cityData.name:defaultCityData.name;
+cityData.job=typeof cityData.job==='string'?cityData.job:'Ishsiz';
+cityData.buildings=Array.isArray(cityData.buildings)?cityData.buildings.filter(b=>b && typeof b==='object'):[];
+cityData.cars=Array.isArray(cityData.cars)?cityData.cars:[];
+cityData.lastHungerAt=Number.isFinite(Number(cityData.lastHungerAt))?Number(cityData.lastHungerAt):Date.now();
 function saveCity(){safeSave('vaylo-city-data',cityData)}
-function addCityMoney(amount,reason=''){cityData.money+=amount;saveCity();renderCity();if(reason)toast('+'+amount+' VAYLO puli — '+reason)}
-function spendCityMoney(amount){if(cityData.money<amount){toast('VAYLO pulingiz yetarli emas. Mini-o‘yinlarda pul ishlang.');return false}cityData.money-=amount;saveCity();return true}
+function addCityMoney(amount,reason=''){amount=Math.max(0,Number(amount)||0);cityData.money+=amount;saveCity();renderCity();if(reason)toast('+'+amount+' VAYLO puli — '+reason)}
+function spendCityMoney(amount){amount=Math.max(0,Number(amount)||0);if(cityData.money<amount){toast('VAYLO pulingiz yetarli emas. Mini-o‘yinlarda pul ishlang.');return false}cityData.money-=amount;saveCity();return true}
 function cityBuy(type,name,cost,icon){if(!spendCityMoney(cost))return;cityData.buildings.push({id:Date.now()+Math.random(),type,name,cost,icon,created:new Date().toLocaleDateString()});saveCity();renderCity();if(typeof renderLifeExtras==='function')renderLifeExtras();toast(name+' qurildi! Shahar kengaydi.')}
 function renderCity(){
  window.dispatchEvent(new Event('vaylo-city-updated'));
@@ -1127,7 +1137,8 @@ function renderCity(){
  const container=$('myCityBuildings');
  if(!cityData.buildings.length)container.innerHTML='<div class="empty" style="grid-column:1/-1">Hali binolaringiz yo‘q. Birinchi uyingizni qurishdan boshlang!</div>';
  else container.innerHTML=cityData.buildings.map(b=>`<article class="city-object"><div class="object-icon">${b.icon}</div><span class="pill">${escapeHTML(b.type.toUpperCase())}</span><h3>${escapeHTML(b.name)}</h3><p class="small-text">Qurilgan: ${escapeHTML(b.created)}</p><button class="btn secondary small" onclick="sellCityBuilding('${b.id}')">Sotish — ${Math.floor(b.cost*.7)} pul</button></article>`).join('');
- [ $('cityMap'), $('cityMainScene') ].forEach(el=>{if(!el)return;el.querySelectorAll('.city-map-building').forEach(n=>n.remove());cityData.buildings.forEach((b,i)=>{const n=document.createElement('div');n.className='city-map-building';n.style.setProperty('--bx',(12+(i*17)%78)+'%');n.style.setProperty('--bh',(75+(i*31)%115)+'px');n.innerHTML='<span>'+b.icon+'</span>';n.title=b.name;el.appendChild(n)})});
+ // 2D xaritada belgilar, 3D sahnada esa haqiqiy Three.js binolari ko‘rsatiladi.
+ const map=$('cityMap');if(map){map.querySelectorAll('.city-map-building').forEach(n=>n.remove());cityData.buildings.forEach((b,i)=>{const n=document.createElement('div');n.className='city-map-building';n.style.setProperty('--bx',(12+(i*17)%78)+'%');n.style.setProperty('--bh',(75+(i*31)%115)+'px');n.innerHTML='<span>'+escapeHTML(b.icon||'🏠')+'</span>';n.title=b.name||'Bino';map.appendChild(n)})}
 }
 
 /* ---------- EXTRA CITY SYSTEMS ---------- */
@@ -1204,15 +1215,16 @@ console.log('VAYLO loaded successfully');
 </script>
 <script type="module">
 /* Three.js haqiqiy 3D shahar: kamera orbit, orqa fasad, tom va yon devorlar */
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
-(()=>{
+(async()=>{
+ try {
+ const THREE=await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js');
  const canvas=document.getElementById('vaylo3d'); if(!canvas)return;
  const host=canvas.parentElement;
  const scene=new THREE.Scene(); scene.background=new THREE.Color(0x8bb8e8); scene.fog=new THREE.Fog(0x8bb8e8,34,95);
  const camera=new THREE.PerspectiveCamera(48,1,.1,180); let radius=37,theta=.72,phi=1.05;
- const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false}); renderer.setPixelRatio(Math.min(devicePixelRatio,1.6)); renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap; renderer.outputColorSpace=THREE.SRGBColorSpace;
+ const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'low-power'}); renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.35)); renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap; renderer.outputColorSpace=THREE.SRGBColorSpace;
  scene.add(new THREE.HemisphereLight(0xd9efff,0x38405c,2.0));
- const sun=new THREE.DirectionalLight(0xffedc4,2.8);sun.position.set(-18,32,18);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);scene.add(sun);
+ const sun=new THREE.DirectionalLight(0xffedc4,2.8);sun.position.set(-18,32,18);sun.castShadow=true;sun.shadow.mapSize.set(512,512);scene.add(sun);
  const mat=(color,rough=.78,metal=0)=>new THREE.MeshStandardMaterial({color,roughness:rough,metalness:metal});
  const ground=new THREE.Mesh(new THREE.PlaneGeometry(100,100),mat(0x526d65));ground.rotation.x=-Math.PI/2;ground.position.y=-.18;ground.receiveShadow=true;scene.add(ground);
  // yo‘llar va yo‘l chiziqlari
@@ -1251,14 +1263,15 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
  const cars=[];for(let i=0;i<5;i++){let g=new THREE.Group();let base=new THREE.Mesh(new THREE.BoxGeometry(1.7,.55, .9),mat([0x43d8ee,0xffcc65,0xff6f9f,0xd4e6ff][i%4],.35,.3));base.position.y=.48;g.add(base);let cabin=new THREE.Mesh(new THREE.BoxGeometry(.85,.48,.78),mat(0x243b5c,.3,.15));cabin.position.set(-.1,.95,0);g.add(cabin);g.position.set(-29+i*13,.0,2.3);scene.add(g);cars.push(g)}
  // dynamically place player-owned properties into the 3D city
  function syncPlayerBuildings(){buildingGroup.children.filter(o=>o.userData.playerBuilding).forEach(o=>buildingGroup.remove(o));let data=[];try{data=JSON.parse(localStorage.getItem('vaylo-city-data')||'{}').buildings||[]}catch(e){}
-  data.slice(0,24).forEach((b,i)=>{let x=-24+(i%6)*9.5,z=20+Math.floor(i/6)*-7.5;let h=b.type==='villa'?7:b.type==='factory'?10:b.type==='shop'?5.5:b.type==='restaurant'?6:6.5;let ob=makeBuilding(x,z,4.3,h,4.3,i+2,b.icon);ob.userData.playerBuilding=true;});
+  data.slice(0,24).forEach((b,i)=>{let col=i%6,row=Math.floor(i/6);let x=-23+col*9.2,z=25-row*9.2;let h=b.type==='villa'?7:b.type==='factory'?10:b.type==='shop'?5.5:b.type==='restaurant'?6:6.5;let ob=makeBuilding(x,z,4.3,h,4.3,i+2,b.icon);ob.userData.playerBuilding=true;});
  }
  syncPlayerBuildings();window.addEventListener('vaylo-city-updated',syncPlayerBuildings);
  function updateCamera(){camera.position.set(radius*Math.sin(phi)*Math.sin(theta),radius*Math.cos(phi),radius*Math.sin(phi)*Math.cos(theta));camera.lookAt(0,4,0)}
  let down=false,lastX=0,lastY=0;canvas.addEventListener('pointerdown',e=>{down=true;lastX=e.clientX;lastY=e.clientY;canvas.setPointerCapture(e.pointerId)});canvas.addEventListener('pointerup',()=>down=false);canvas.addEventListener('pointercancel',()=>down=false);canvas.addEventListener('pointermove',e=>{if(!down)return;theta-=(e.clientX-lastX)*.006;phi=Math.max(.42,Math.min(1.48,phi+(e.clientY-lastY)*.005));lastX=e.clientX;lastY=e.clientY;updateCamera()});canvas.addEventListener('wheel',e=>{e.preventDefault();radius=Math.max(22,Math.min(58,radius+e.deltaY*.035));updateCamera()},{passive:false});
- const resize=()=>{let w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()};new ResizeObserver(resize).observe(host);resize();updateCamera();
+ const resize=()=>{let w=Math.max(1,host.clientWidth),h=Math.max(1,host.clientHeight);renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()};if('ResizeObserver' in window)new ResizeObserver(resize).observe(host);else window.addEventListener('resize',resize);resize();updateCamera();
  let t=0;function animate(){requestAnimationFrame(animate);t+=.012;cars.forEach((c,i)=>{c.position.x=-30+((t*4+i*13)%60);c.position.z=i%2? -2.2:2.2});renderer.render(scene,camera)}animate();
-})().catch(err=>{console.error('VAYLO 3D error:',err);const h=document.getElementById('cityMainScene');if(h){h.insertAdjacentHTML('beforeend','<div style="position:absolute;inset:auto 12px 12px;z-index:6;background:#08132ddd;padding:9px;border-radius:10px;color:white;font-size:12px">3D sahna yuklanmadi. Internet aloqasini tekshiring.</div>')}});
+ } catch(err) { console.error('VAYLO 3D error:',err);const h=document.getElementById('cityMainScene');if(h){h.insertAdjacentHTML('beforeend','<div style="position:absolute;inset:auto 12px 12px;z-index:6;background:#08132ddd;padding:9px;border-radius:10px;color:white;font-size:12px">3D sahna yuklanmadi. Internet aloqasini tekshiring yoki brauzeringiz WebGL ni qo‘llashini tekshiring.</div>')}}
+})();
 </script>
 </body>
 </html>
