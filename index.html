@@ -436,6 +436,21 @@ body{padding-bottom:74px}
 .election-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
 @media(max-width:720px){.city-menu{gap:1px;padding-left:3px;padding-right:3px}.city-menu button{font-size:9px;padding:7px 2px}.city-menu button span{font-size:18px}.life-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.city-skyline{min-height:300px}}
 
+
+/* REAL 3D CITY UPGRADE */
+.city-skyline#cityMainScene{position:relative;overflow:hidden;min-height:clamp(360px,48vw,560px);background:linear-gradient(#101d50,#5c77ad 58%,#e9a3a1);isolation:isolate}
+#vaylo3d{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;z-index:1}
+#vaylo3d:active{cursor:grabbing}
+#cityMainScene .city-weather,#cityMainScene .city-overlay-label{z-index:4;pointer-events:none}
+#cityMainScene .city-weather{background:#101b49a8;padding:8px 11px;border-radius:12px}
+#cityMainScene .city-overlay-label{background:#101b49b8}
+.city-3d-hint{position:absolute;z-index:5;left:50%;bottom:68px;transform:translateX(-50%);padding:8px 13px;border-radius:22px;background:#07132dcc;border:1px solid #8beaff77;color:#fff;font-size:12px;white-space:nowrap;pointer-events:none}
+.game-play-panel{margin-top:18px}.game-play-panel .game-arena{min-height:190px}
+.game-choice{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
+.game-choice button{flex:1;min-width:100px}
+.game-feedback{margin-top:12px;min-height:26px;color:#75eaff;font-weight:600}
+@media(max-width:720px){.city-3d-hint{bottom:65px;font-size:10px}.city-skyline#cityMainScene{min-height:370px}}
+
 /* RESPONSIVE */
 @media(max-width:950px){
  nav{gap:1px}
@@ -585,7 +600,7 @@ body{padding-bottom:74px}
  <h1 class="page-title">VAYLO <span class="gradient-text">Life</span></h1>
  <p class="page-subtitle">O‘z personajingiz bilan yashang, uy quring, kasb tanlang va shaharni rivojlantiring.</p>
  <div class="city-hero"><div class="between" style="flex-wrap:wrap"><div><span class="pill">VIRTUAL CITY SIMULATOR</span><h2 style="font-size:28px;margin-top:12px">Kelajak shahri sizni kutmoqda</h2><p class="small-text" style="margin-top:7px">Har bir qurilgan bino VAYLO shahrini kengaytiradi.</p></div><div class="pill" id="cityStatus">DEMO WORLD</div></div>
-  <div class="city-skyline" id="cityMainScene"><div class="city-weather">☀️ VAYLO CITY · Ochiq osmon</div><div class="city-overlay-label">🏙️ Shahar markazi</div><div class="city-building b1"></div><div class="city-building b2"></div><div class="city-building b3"></div><div class="city-building b4"></div><div class="city-building b5"></div><div class="city-core"></div><div class="city-road"></div><div class="city-car" style="--cx:0%">🚙</div><div class="city-car" style="--cx:30%;animation-delay:-5s">🚕</div></div>
+  <div class="city-skyline" id="cityMainScene"><canvas id="vaylo3d" aria-label="Aylantiriladigan 3D VAYLO shahri"></canvas><div class="city-weather">☀️ VAYLO CITY · 3D WORLD</div><div class="city-overlay-label">🏙️ 3D shahar markazi</div><div class="city-3d-hint">Sichqoncha bilan torting · g‘ildirak bilan yaqinlashing</div></div>
    <div class="city-toolbar"><button class="btn cyan small" onclick="document.getElementById('buildHouse').click()">🏠 Uy qurish</button><button class="btn small" onclick="showLifeSection('businessSection')">🏭 Biznes</button><button class="btn pink small" onclick="showLifeSection('electionSection')">🗳️ Saylovlar</button><button class="btn secondary small" onclick="showLifeSection('carsSection')">🚗 Mashinalar</button></div>
  </div>
  <div class="city-stats"><div class="city-stat"><b id="cityMoney">500</b><span>💎 VAYLO puli</span></div><div class="city-stat"><b id="cityHomes">0</b><span>🏠 Mening uylarim</span></div><div class="city-stat"><b id="cityBusinesses">0</b><span>🏭 Bizneslarim</span></div><div class="city-stat"><b id="citySize">1</b><span>🌆 Shahar darajasi</span></div></div>
@@ -701,6 +716,16 @@ body{padding-bottom:74px}
    <p class="muted" id="gameMessage">O‘yinni boshlash tugmasini bosing.</p>
   </div>
   <p class="small-text" style="margin-top:12px">Eng yaxshi natijangiz: <b id="bestScore">—</b></p>
+ </div>
+ <div class="panel game-play-panel">
+  <div class="between"><h2>🕹️ VAYLO Mini Games</h2><span class="pill">PUL YUTING</span></div>
+  <div class="grid" style="margin-top:14px">
+   <div class="life-item"><div class="big">🔢</div><h3>Raqam xotirasi</h3><p>Raqamlarni eslab qoling va to‘g‘ri ketma-ketlikda kiriting.</p><button class="btn small" onclick="startMemoryGame()">O‘ynash · +20</button></div>
+   <div class="life-item"><div class="big">🧮</div><h3>Matematika tezligi</h3><p>60 soniyada imkon qadar ko‘p misolni yeching.</p><button class="btn small" onclick="startMathGame()">O‘ynash · +2 har javob</button></div>
+   <div class="life-item"><div class="big">🪙</div><h3>Tanga ovchisi</h3><p>Paydo bo‘lgan tangalarni 15 soniyada yig‘ing.</p><button class="btn small" onclick="startCoinGame()">O‘ynash · +3 har tanga</button></div>
+  </div>
+  <div class="game-arena" id="extraGameArena"><p class="muted">O‘yinni tanlang va boshlang. Yutuqlar VAYLO puliga qo‘shiladi.</p></div>
+  <div class="game-feedback" id="extraGameFeedback" aria-live="polite"></div>
  </div>
 </section>
 
@@ -1090,6 +1115,7 @@ function addCityMoney(amount,reason=''){cityData.money+=amount;saveCity();render
 function spendCityMoney(amount){if(cityData.money<amount){toast('VAYLO pulingiz yetarli emas. Mini-o‘yinlarda pul ishlang.');return false}cityData.money-=amount;saveCity();return true}
 function cityBuy(type,name,cost,icon){if(!spendCityMoney(cost))return;cityData.buildings.push({id:Date.now()+Math.random(),type,name,cost,icon,created:new Date().toLocaleDateString()});saveCity();renderCity();if(typeof renderLifeExtras==='function')renderLifeExtras();toast(name+' qurildi! Shahar kengaydi.')}
 function renderCity(){
+ window.dispatchEvent(new Event('vaylo-city-updated'));
  if(!$('cityMoney'))return;
  $('cityMoney').textContent=cityData.money.toLocaleString('uz-UZ');
  $('cityHomes').textContent=cityData.buildings.filter(b=>b.type==='home'||b.type==='villa').length;
@@ -1165,8 +1191,74 @@ function updateCityHunger(){const now=Date.now(),elapsed=Math.max(0,now-(cityDat
 updateCityHunger();setInterval(updateCityHunger,30000);renderCity();renderLifeExtras();renderCandidates();
 
 
+/* ---------- EXTRA PLAYABLE MINI GAMES ---------- */
+function addGameCoins(n){cityData.money=(cityData.money||0)+n;saveCity();renderCity();const f=$('extraGameFeedback');if(f)f.textContent='+'+n+' VAYLO puli! Balansingiz yangilandi.'}
+function gameArena(html){$('extraGameArena').innerHTML=html}
+function startMemoryGame(){let seq=Array.from({length:5},()=>Math.floor(Math.random()*9)+1);gameArena(`<div style="text-align:center"><h3>Raqamlarni eslab qoling</h3><div id="memoryDigits" style="font-size:42px;letter-spacing:12px;margin:18px">${seq.join(' ')}</div><p class="small-text">Raqamlar 3 soniyadan keyin yashiriladi.</p><div id="memoryInputWrap"></div></div>`);$('extraGameFeedback').textContent='';setTimeout(()=>{const d=$('memoryDigits'),w=$('memoryInputWrap');if(!d||!w)return;d.textContent='● ● ● ● ●';w.innerHTML='<input id="memoryAnswer" class="text-input" placeholder="Raqamlarni ketma-ket yozing" maxlength="5" style="max-width:250px;margin:8px auto"><button class="btn small" id="memoryCheck">Tekshirish</button>';w.querySelector('#memoryCheck').onclick=()=>{let ok=w.querySelector('#memoryAnswer').value.replace(/\D/g,'')===seq.join('');if(ok){addGameCoins(20);$('extraGameFeedback').textContent='Ajoyib! Hammasi to‘g‘ri.'}else $('extraGameFeedback').textContent='Bu safar chiqmadi. To‘g‘ri javob: '+seq.join('')};},3000)}
+function startMathGame(){let score=0,done=false,time=60;function next(){if(done)return;let a=Math.floor(Math.random()*20)+5,b=Math.floor(Math.random()*15)+1,op=Math.random()<.5?'+':'−',ans=op==='+'?a+b:a-b;gameArena(`<div style="text-align:center;width:min(360px,95%)"><div class="pill">Qolgan vaqt: <b id="mathTime">${time}</b> soniya · Hisob: <b id="mathScore">${score}</b></div><h2 style="font-size:38px;margin:18px">${a} ${op} ${b} = ?</h2><input id="mathAnswer" class="text-input" type="number" placeholder="Javob" style="max-width:180px;text-align:center"><button class="btn small" id="mathSubmit" style="margin-left:8px">OK</button></div>`);const submit=()=>{if(done)return;let val=Number($('mathAnswer').value);if(val===ans){score++;addGameCoins(2)}$('mathScore').textContent=score;next()};$('mathSubmit').onclick=submit;$('mathAnswer').onkeydown=e=>{if(e.key==='Enter')submit()};$('mathAnswer').focus()};next();let timer=setInterval(()=>{time--;let t=$('mathTime');if(t)t.textContent=time;if(time<=0){done=true;clearInterval(timer);gameArena(`<div style="text-align:center"><h2>Vaqt tugadi!</h2><p>${score} ta to‘g‘ri javob</p><button class="btn small" onclick="startMathGame()">Qayta o‘ynash</button></div>`);$('extraGameFeedback').textContent='Jami mukofot: '+(score*2)+' VAYLO puli.'}},1000)}
+function startCoinGame(){let score=0,time=15,ended=false;function draw(){if(ended)return;let x=10+Math.random()*75,y=10+Math.random()*65;gameArena(`<div style="position:absolute;inset:10px;text-align:center"><div class="pill">⏱ <b id="coinTime">${time}</b> s · 🪙 <b id="coinScore">${score}</b></div><button id="coinTarget" aria-label="Tangani yig‘ish" style="position:absolute;left:${x}%;top:${y}%;font-size:38px;border:0;background:transparent;filter:drop-shadow(0 0 12px #ffdc64)">🪙</button></div>`);$('coinTarget').onclick=()=>{score++;$('coinScore').textContent=score;draw()}}draw();let timer=setInterval(()=>{time--;let t=$('coinTime');if(t)t.textContent=time;if(time<=0){ended=true;clearInterval(timer);let prize=score*3;addGameCoins(prize);gameArena(`<div style="text-align:center"><h2>O‘yin tugadi!</h2><p>${score} ta tanga yig‘dingiz.</p><button class="btn small" onclick="startCoinGame()">Qayta o‘ynash</button></div>`)}},1000)}
+window.startMemoryGame=startMemoryGame;window.startMathGame=startMathGame;window.startCoinGame=startCoinGame;
+
 /* ---------- INITIAL ---------- */
 console.log('VAYLO loaded successfully');
+</script>
+<script type="module">
+/* Three.js haqiqiy 3D shahar: kamera orbit, orqa fasad, tom va yon devorlar */
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+(()=>{
+ const canvas=document.getElementById('vaylo3d'); if(!canvas)return;
+ const host=canvas.parentElement;
+ const scene=new THREE.Scene(); scene.background=new THREE.Color(0x8bb8e8); scene.fog=new THREE.Fog(0x8bb8e8,34,95);
+ const camera=new THREE.PerspectiveCamera(48,1,.1,180); let radius=37,theta=.72,phi=1.05;
+ const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false}); renderer.setPixelRatio(Math.min(devicePixelRatio,1.6)); renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap; renderer.outputColorSpace=THREE.SRGBColorSpace;
+ scene.add(new THREE.HemisphereLight(0xd9efff,0x38405c,2.0));
+ const sun=new THREE.DirectionalLight(0xffedc4,2.8);sun.position.set(-18,32,18);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);scene.add(sun);
+ const mat=(color,rough=.78,metal=0)=>new THREE.MeshStandardMaterial({color,roughness:rough,metalness:metal});
+ const ground=new THREE.Mesh(new THREE.PlaneGeometry(100,100),mat(0x526d65));ground.rotation.x=-Math.PI/2;ground.position.y=-.18;ground.receiveShadow=true;scene.add(ground);
+ // yo‘llar va yo‘l chiziqlari
+ const roadMat=mat(0x30394d),lineMat=mat(0xf8e9ae);
+ function road(x,z,w,d){let m=new THREE.Mesh(new THREE.BoxGeometry(w,.08,d),roadMat);m.position.set(x,-.08,z);m.receiveShadow=true;scene.add(m)}
+ road(0,0,66,5);road(0,0,5,62);
+ for(let x=-30;x<=30;x+=4){let m=new THREE.Mesh(new THREE.BoxGeometry(1.8,.025,.12),lineMat);m.position.set(x,-.025,0);scene.add(m)}
+ for(let z=-28;z<=28;z+=4){let m=new THREE.Mesh(new THREE.BoxGeometry(.12,.025,1.8),lineMat);m.position.set(0,-.02,z);scene.add(m)}
+ const buildingGroup=new THREE.Group();scene.add(buildingGroup);
+ const palette=[0x6d86b8,0x7e91bd,0x536c9e,0x9c83b8,0x668d9b,0xc18f91,0x8b9fba];
+ function makeBuilding(x,z,w,h,d,index,emoji){
+  const g=new THREE.Group();g.position.set(x,0,z);const body=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(palette[index%palette.length],.55,.12));body.position.y=h/2;body.castShadow=true;body.receiveShadow=true;g.add(body);
+  const roof=new THREE.Mesh(new THREE.BoxGeometry(w+.22,.22,d+.22),mat(0x293957,.45,.18));roof.position.y=h+.11;roof.castShadow=true;g.add(roof);
+  // barcha to‘rt fasadga derazalar: kamera aylanganda orqa tomon ham haqiqiy ko‘rinadi
+  const winMat=new THREE.MeshStandardMaterial({color:0x9deeff,emissive:0x235b79,emissiveIntensity:.48,metalness:.25,roughness:.28});
+  const floors=Math.max(2,Math.floor(h/1.35));
+  for(let f=0;f<floors;f++){
+   const y=.65+f*1.25;if(y>h-.35)continue;
+   for(let col=0;col<Math.max(2,Math.floor(w/1.15));col++){
+    const xx=-w/2+.55+col*1.05;
+    for(const side of [-1,1]){let a=new THREE.Mesh(new THREE.BoxGeometry(.48,.55,.045),winMat);a.position.set(xx,y,side*(d/2+.026));g.add(a)}
+   }
+   for(let col=0;col<Math.max(2,Math.floor(d/1.15));col++){
+    const zz=-d/2+.55+col*1.05;
+    for(const side of [-1,1]){let a=new THREE.Mesh(new THREE.BoxGeometry(.045,.55,.48),winMat);a.position.set(side*(w/2+.026),y,zz);g.add(a)}
+   }
+  }
+  const door=new THREE.Mesh(new THREE.BoxGeometry(.7,1.25,.06),mat(0x27334d));door.position.set(0,.62,d/2+.04);g.add(door);
+  buildingGroup.add(g);return g;
+ }
+ const lots=[[-12,-11,5,12,5],[-5,-12,5.5,17,5], [7,-12,6,13,5],[14,-10,5,9,5],[-13,10,6,10,5],[-6,12,5,8,5],[8,12,6,15,5],[15,10,5,11,5],[-18,0,4,7,4],[19,0,5,14,5]];
+ lots.forEach((v,i)=>makeBuilding(...v,i));
+ // park / trees
+ for(let i=0;i<12;i++){let x=-23+(i%4)*3.1,z=-20+Math.floor(i/4)*3.2;const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.16,.22,1.2,7),mat(0x74533b));trunk.position.set(x,.5,z);scene.add(trunk);const crown=new THREE.Mesh(new THREE.SphereGeometry(.85,9,7),mat(0x3c956c));crown.position.set(x,1.55,z);crown.castShadow=true;scene.add(crown)}
+ // transport vositalari
+ const cars=[];for(let i=0;i<5;i++){let g=new THREE.Group();let base=new THREE.Mesh(new THREE.BoxGeometry(1.7,.55, .9),mat([0x43d8ee,0xffcc65,0xff6f9f,0xd4e6ff][i%4],.35,.3));base.position.y=.48;g.add(base);let cabin=new THREE.Mesh(new THREE.BoxGeometry(.85,.48,.78),mat(0x243b5c,.3,.15));cabin.position.set(-.1,.95,0);g.add(cabin);g.position.set(-29+i*13,.0,2.3);scene.add(g);cars.push(g)}
+ // dynamically place player-owned properties into the 3D city
+ function syncPlayerBuildings(){buildingGroup.children.filter(o=>o.userData.playerBuilding).forEach(o=>buildingGroup.remove(o));let data=[];try{data=JSON.parse(localStorage.getItem('vaylo-city-data')||'{}').buildings||[]}catch(e){}
+  data.slice(0,24).forEach((b,i)=>{let x=-24+(i%6)*9.5,z=20+Math.floor(i/6)*-7.5;let h=b.type==='villa'?7:b.type==='factory'?10:b.type==='shop'?5.5:b.type==='restaurant'?6:6.5;let ob=makeBuilding(x,z,4.3,h,4.3,i+2,b.icon);ob.userData.playerBuilding=true;});
+ }
+ syncPlayerBuildings();window.addEventListener('vaylo-city-updated',syncPlayerBuildings);
+ function updateCamera(){camera.position.set(radius*Math.sin(phi)*Math.sin(theta),radius*Math.cos(phi),radius*Math.sin(phi)*Math.cos(theta));camera.lookAt(0,4,0)}
+ let down=false,lastX=0,lastY=0;canvas.addEventListener('pointerdown',e=>{down=true;lastX=e.clientX;lastY=e.clientY;canvas.setPointerCapture(e.pointerId)});canvas.addEventListener('pointerup',()=>down=false);canvas.addEventListener('pointercancel',()=>down=false);canvas.addEventListener('pointermove',e=>{if(!down)return;theta-=(e.clientX-lastX)*.006;phi=Math.max(.42,Math.min(1.48,phi+(e.clientY-lastY)*.005));lastX=e.clientX;lastY=e.clientY;updateCamera()});canvas.addEventListener('wheel',e=>{e.preventDefault();radius=Math.max(22,Math.min(58,radius+e.deltaY*.035));updateCamera()},{passive:false});
+ const resize=()=>{let w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()};new ResizeObserver(resize).observe(host);resize();updateCamera();
+ let t=0;function animate(){requestAnimationFrame(animate);t+=.012;cars.forEach((c,i)=>{c.position.x=-30+((t*4+i*13)%60);c.position.z=i%2? -2.2:2.2});renderer.render(scene,camera)}animate();
+})().catch(err=>{console.error('VAYLO 3D error:',err);const h=document.getElementById('cityMainScene');if(h){h.insertAdjacentHTML('beforeend','<div style="position:absolute;inset:auto 12px 12px;z-index:6;background:#08132ddd;padding:9px;border-radius:10px;color:white;font-size:12px">3D sahna yuklanmadi. Internet aloqasini tekshiring.</div>')}});
 </script>
 </body>
 </html>
