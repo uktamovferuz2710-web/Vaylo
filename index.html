@@ -69,7 +69,7 @@ input:focus{border-color:var(--green)}
 <body>
 <header>
  <div class="logo">VAYLO<span>.</span></div>
- <div class="balance">◈ <span id="topMoney">1000</span></div>
+ <div class="balance">◈ <span id="topMoney">600</span></div>
 </header>
 <div class="layout">
 <aside>
@@ -181,14 +181,15 @@ input:focus{border-color:var(--green)}
 const $=id=>document.getElementById(id);
 const KEY='vaylo-world-v3',POSTS='vaylo-posts-v3',RATE=10,MAXVIEW=36,DAY=864e5;
 const catalog=[
- {type:'house',name:'Kichik uy',icon:'🏠',price:300,business:false},
- {type:'villa',name:'Zamonaviy villa',icon:'🏡',price:700,business:false},
- {type:'shop',name:'Do‘kon',icon:'🏪',price:500,business:true},
- {type:'restaurant',name:'Restoran',icon:'🍽️',price:800,business:true},
- {type:'factory',name:'Zavod',icon:'🏭',price:1200,business:true},
- {type:'tower',name:'Baland bino',icon:'🏢',price:1600,business:false}
+ {type:'house',name:'Kichik uy',icon:'🏠',price:300,income:2,business:false},
+ {type:'villa',name:'Zamonaviy villa',icon:'🏡',price:700,income:6,business:false},
+ {type:'shop',name:'Do‘kon',icon:'🏪',price:500,income:10,business:true},
+ {type:'restaurant',name:'Restoran',icon:'🍽️',price:800,income:18,business:true},
+ {type:'factory',name:'Zavod',icon:'🏭',price:2500,income:40,business:true},
+ {type:'tower',name:'Baland bino',icon:'🏢',price:1600,income:30,business:false}
 ];
-const fresh=()=>({money:1000,buildings:[],name:'',lastIncome:Date.now(),boost:0,streak:0,daily:0,joined:Date.now()});
+const SYN={house:.05,villa:.08,shop:.08,restaurant:.1,factory:.15,tower:.1};
+const fresh=()=>({money:600,buildings:[],name:'',lastIncome:Date.now(),boost:0,streak:0,daily:0,joined:Date.now()});
 function readWorld(){
  try{
   const v=JSON.parse(localStorage.getItem(KEY)||'null');if(!v)return fresh();
@@ -197,7 +198,7 @@ function readWorld(){
    const c=catalog.find(c=>c.type===x?.type);
    return c?{...c,id:x.id||Date.now()+Math.random(),created:x.created||Date.now()}:null;
   }).filter(Boolean);
-  return {money:Math.floor(num(v.money,1000)),buildings,name:typeof v.name==='string'?v.name.slice(0,24):'',
+  return {money:Math.floor(num(v.money,600)),buildings,name:typeof v.name==='string'?v.name.slice(0,24):'',
    lastIncome:num(Number(v.lastIncome),Date.now(),1),boost:Math.min(5,Math.floor(num(v.boost,0))),
    streak:Math.floor(num(v.streak,0)),daily:num(Number(v.daily),0),joined:num(Number(v.joined),Date.now(),1)};
  }catch{return fresh()}
@@ -211,7 +212,7 @@ const online={on:false,me:null,doc:null,players:[],status:'⏳ Ulanmoqda...',war
 function census(types){let r=0,j=0;for(const t of types){const p=PEOPLE[t];if(p){r+=p[0];j+=p[1]}}return{r,j}}
 function cityPlayers(){
  const list=online.players.filter(p=>p.id!==online.me);
- list.push({id:online.me||'me',name:world.name||'Men',joined:world.joined,buildings:world.buildings.slice(0,MAXB).map(b=>b.type),mine:true});
+ list.push({id:online.me||'me',name:world.name||'Men',joined:world.joined,buildings:world.buildings.slice(0,MAXB).map(b=>b.type),income:perMin(),mine:true});
  list.sort((a,b)=>(a.joined-b.joined)||String(a.id).localeCompare(String(b.id)));
  return list;
 }
@@ -221,14 +222,14 @@ function renderBoard(){
  ps.forEach(p=>{const c=census(p.buildings);p.r=c.r;p.j=c.j;R+=c.r;J+=c.j});
  $('cityPop').textContent=`👥 ${R} aholi · 💼 ${J} ish o‘rni · 🏘 ${ps.length} mahalla`;
  $('onlineStatus').textContent=online.status;
- $('board').innerHTML=ps.slice().sort((a,b)=>b.buildings.length-a.buildings.length).slice(0,8).map((p,i)=>`<div class="list"><span>${i+1}. ${safe(p.name||'Nomsiz')}${p.mine?' (siz)':''}</span><span class="muted">🏢 ${p.buildings.length} · 👥 ${p.r}</span></div>`).join('');
+ $('board').innerHTML=ps.slice().sort((a,b)=>(b.income||0)-(a.income||0)||b.buildings.length-a.buildings.length).slice(0,8).map((p,i)=>`<div class="list"><span>${i+1}. ${safe(p.name||'Nomsiz')}${p.mine?' (siz)':''}</span><span class="muted">🏢 ${p.buildings.length} · 👥 ${p.r} · ◈${p.income||0}/daq</span></div>`).join('');
 }
 let pushT=0;
 function pushOnline(now){
  if(!online.on||!online.doc)return;
  clearTimeout(pushT);
  pushT=setTimeout(()=>{
-  online.doc.set({name:world.name||'Nomsiz',joined:world.joined,level:level(),buildings:world.buildings.slice(0,MAXB).map(b=>b.type),updated:Date.now()})
+  online.doc.set({name:world.name||'Nomsiz',joined:world.joined,level:level(),income:perMin(),buildings:world.buildings.slice(0,MAXB).map(b=>b.type),updated:Date.now()})
    .catch(()=>{if(!online.warned){online.warned=true;online.status='👀 Faqat kuzatuvchi rejimi: yozish uchun egasi sizga Contributor huquqini bersin';renderBoard()}});
  },now?0:800);
 }
@@ -246,7 +247,7 @@ async function goOnline(){
    clearTimeout(timer);
    online.players=snap.docs.map(d=>{
     const v=d.data()||{};
-    return{id:d.id,name:String(v.name||'').slice(0,24),joined:Number(v.joined)||0,buildings:(Array.isArray(v.buildings)?v.buildings:[]).filter(okType).slice(0,MAXB)};
+    return{id:d.id,name:String(v.name||'').slice(0,24),joined:Number(v.joined)||0,buildings:(Array.isArray(v.buildings)?v.buildings:[]).filter(okType).slice(0,MAXB),income:Math.max(0,Number(v.income)||0)};
    });
    renderBoard();window.dispatchEvent(new Event('vaylo-city-updated'));
   },()=>{clearTimeout(timer);setS('⚠️ Ulanish xatosi')});
@@ -279,7 +280,7 @@ function buy(index){
  const item=catalog[index];if(!item)return;
  if(world.buildings.length>=MAXB){notify('Mahallangizda joy qolmadi ('+MAXB+' ta)');return}
  if(world.money<item.price){notify('Mablag‘ yetarli emas!');return}
- if(item.business&&!bizCount())world.lastIncome=Date.now();
+ if(!world.buildings.length)world.lastIncome=Date.now();
  world.money-=item.price;
  world.buildings.push({id:Date.now()+Math.random(),...item,created:Date.now()});
  persist();renderAll();window.dispatchEvent(new Event('vaylo-city-updated'));
@@ -289,7 +290,7 @@ function sell(i){
  const b=world.buildings[i];if(!b)return;
  if(!confirm(b.name+' ni '+Math.floor(b.price*.6)+' ◈ ga sotasizmi?'))return;
  world.money+=Math.floor(b.price*.6);world.buildings.splice(i,1);
- if(!bizCount())world.lastIncome=Date.now();
+ if(!world.buildings.length)world.lastIncome=Date.now();
  persist();renderAll();window.dispatchEvent(new Event('vaylo-city-updated'));notify('Sotildi');
 }
 function buyBoost(){
@@ -303,29 +304,35 @@ function claimDaily(){
  if(left>0){notify('Keyingi bonus '+Math.ceil(left/36e5)+' soatdan keyin');return}
  world.money+=200;world.daily=Date.now();persist();renderAll();notify('+200 ◈ kunlik bonus!');
 }
+function perMin(){
+ const cnt={};for(const b of world.buildings)cnt[b.type]=(cnt[b.type]||0)+1;
+ let t=0;
+ for(const [type,n] of Object.entries(cnt)){const c=catalog.find(x=>x.type===type);if(c)t+=c.income*n*(1+SYN[type]*(n-1))}
+ return Math.floor(t*(1+.2*world.boost));
+}
+const incomeCap=()=>Math.max(1000,perMin()*120);
 function pending(){
- const c=bizCount();if(!c)return 0;
- return Math.min(Math.floor((Date.now()-world.lastIncome)/60000*c*rate()),5000);
+ if(!world.buildings.length)return 0;
+ return Math.min(Math.floor((Date.now()-world.lastIncome)/60000*perMin()),incomeCap());
 }
 function collectIncome(){
- const c=bizCount();
- if(!c){notify('Avval biznes sotib oling!');return}
+ if(!world.buildings.length){notify('Avval bino sotib oling!');return}
  const minutes=Math.floor((Date.now()-world.lastIncome)/60000);
  if(minutes<1){notify('Daromad yig‘ish uchun kamida bir daqiqa kuting');return}
- const raw=Math.floor(minutes*c*rate()),amount=Math.min(raw,5000);
+ const raw=minutes*perMin(),cap=incomeCap(),amount=Math.min(raw,cap);
  world.money+=amount;
- world.lastIncome=raw>5000?Date.now():world.lastIncome+minutes*60000;
+ world.lastIncome=raw>cap?Date.now():world.lastIncome+minutes*60000;
  persist();renderAll();$('incomeLabel').textContent='+'+amount+' ◈';notify('Daromad: +'+amount+' ◈');
 }
 function renderCity(){
- $('buildOptions').innerHTML=catalog.map((p,i)=>`<div class="card build-card"><div class="icon">${p.icon}</div><h3>${p.name}</h3><div class="price">${p.price} ◈</div><p>${p.business?'Biznes: daqiqasiga '+RATE+' ◈ beradi':'Turar joy / ko‘rinish'}</p><button class="btn" onclick="buy(${i})" ${world.money<p.price?'disabled':''}>Sotib olish</button></div>`).join('');
+ $('buildOptions').innerHTML=catalog.map((p,i)=>`<div class="card build-card"><div class="icon">${p.icon}</div><h3>${p.name}</h3><div class="price">${p.price} ◈</div><p>Daromad: ${p.income} ◈/daqiqa · shu turdagi har bir keyingi bino +${Math.round(SYN[p.type]*100)}%</p><button class="btn" onclick="buy(${i})" ${world.money<p.price?'disabled':''}>Sotib olish</button></div>`).join('');
  $('buildingList').innerHTML=world.buildings.length?world.buildings.map(b=>`<div class="list"><b>${b.icon} ${safe(b.name)}</b><span class="muted">${b.price} ◈</span></div>`).reverse().join(''):'<p class="muted">Hozircha binolar yo‘q. Birinchi uyingizni quring.</p>';
  tickIncome();
 }
 function tickIncome(){
- const c=bizCount();
- $('incomeInfo').textContent=c?`${c} ta biznes · daqiqasiga ${Math.floor(c*rate())} ◈ (boost: +${world.boost*20}%). Hozir yig‘ish mumkin: ${pending()} ◈ (maks. 5000).`:'Hali biznes yo‘q. Do‘kon, restoran yoki zavod sotib oling.';
- $('incomeBar').style.width=c?((Date.now()-world.lastIncome)%60000/600)+'%':'0';
+ const n=world.buildings.length;
+ $('incomeInfo').textContent=n?`${n} ta bino · daqiqasiga ${perMin()} ◈ (boost: +${world.boost*20}%). Hozir yig‘ish mumkin: ${pending()} ◈ (maks. ${incomeCap()}). Bir xil turdagi binolar ko‘paysa, daromad tezroq o‘sadi.`:'Hali bino yo‘q. Uy, do‘kon, restoran yoki zavod sotib oling. Ko‘p va bir xil turdagi binolar ko‘proq daromad beradi.';
+ $('incomeBar').style.width=n?((Date.now()-world.lastIncome)%60000/600)+'%':'0';
 }
 setInterval(()=>{if($('page-city').classList.contains('active'))tickIncome()},1000);
 function renderMarket(){
