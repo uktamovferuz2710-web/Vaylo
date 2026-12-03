@@ -1,41 +1,40 @@
-
 <!DOCTYPE html>
 <html lang="uz">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#080e18">
 <title>VAYLO — Build Your World</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
-:root{--bg:#080e18;--panel:#101b2a;--panel2:#172638;--line:#26394b;--text:#f2f7fa;--muted:#9aabba;--green:#8bf0bd;--blue:#8ab7ff}
+:root{color-scheme:dark;--bg:#080e18;--panel:#101b2a;--line:#26394b;--text:#f2f7fa;--muted:#9aabba;--green:#8bf0bd}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif}
-button,input{font:inherit}
-button{cursor:pointer}
-header{height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 4%;border-bottom:1px solid var(--line);background:#080e18ed;position:sticky;top:0;z-index:10;backdrop-filter:blur(15px)}
-.logo{font:700 28px 'Space Grotesk';letter-spacing:-1.5px}.logo span{color:var(--green)}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'DM Sans',system-ui,sans-serif}
+button,input{font:inherit}button{cursor:pointer}
+header{height:68px;display:flex;align-items:center;justify-content:space-between;padding:env(safe-area-inset-top,0px) 4% 0;border-bottom:1px solid var(--line);background:#080e18ed;position:sticky;top:0;z-index:10;backdrop-filter:blur(15px)}
+.logo{font:700 28px 'Space Grotesk',sans-serif;letter-spacing:-1.5px}.logo span{color:var(--green)}
 .balance{color:var(--green);background:#163329;padding:10px 16px;border-radius:30px;font-weight:800}
 .layout{display:flex;min-height:calc(100vh - 68px)}
 aside{width:220px;flex-shrink:0;padding:22px 14px;border-right:1px solid var(--line);background:#0b1420}
+aside small{display:block;color:#647a8e;font-size:10px;letter-spacing:2px;margin:15px 8px 7px}
 .nav{width:100%;padding:13px;border:0;border-radius:11px;background:none;color:var(--muted);text-align:left;font-weight:700;margin:3px 0}
 .nav:hover,.nav.active{background:#1b3040;color:var(--green)}
-.nav small{display:block;color:#647a8e;font-size:10px;letter-spacing:2px;margin:15px 8px 7px}
 main{width:100%;max-width:1450px;margin:auto;padding:30px 4%;min-width:0}
 .page{display:none}.page.active{display:block;animation:appear .25s ease}
 @keyframes appear{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
-h1,h2,h3{font-family:'Space Grotesk';margin-top:0}
-h1{font-size:clamp(30px,4vw,48px);letter-spacing:-1.5px}
-h2{font-size:24px}.muted{color:var(--muted);line-height:1.6}
+h1,h2,h3{font-family:'Space Grotesk',sans-serif;margin-top:0}
+h1{font-size:clamp(30px,4vw,48px);letter-spacing:-1.5px}h2{font-size:24px}.muted{color:var(--muted);line-height:1.6}
 .hero{padding:42px;border:1px solid #34564e;border-radius:24px;background:radial-gradient(circle at 85% 20%,#315a55 0,transparent 35%),linear-gradient(120deg,#163b36,#172c46);margin-bottom:20px}
 .hero h1{font-size:clamp(38px,5vw,62px);line-height:1.03;margin:16px 0}
 .hero p{max-width:600px;color:#c3d8d9;line-height:1.7}
 .btn{border:0;border-radius:11px;padding:12px 17px;background:var(--green);color:#0c2118;font-weight:800}
-.btn.secondary{background:#263a4e;color:white;border:1px solid var(--line)}
+.btn.secondary{background:#263a4e;color:#fff;border:1px solid var(--line)}
+.btn.danger{background:#4a2530;color:#ffb4c0;border:1px solid #6b3342}
+.btn.sm{padding:7px 11px;font-size:13px}
 .btn:disabled{opacity:.4;cursor:not-allowed}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:20px 0}
 .card,.stat{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:19px}
-.stat small{color:var(--muted)}.stat strong{display:block;font:700 26px 'Space Grotesk';margin-top:8px}
+.stat small{color:var(--muted)}.stat strong{display:block;font:700 26px 'Space Grotesk',sans-serif;margin-top:8px}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .card p{color:var(--muted);line-height:1.6;font-size:14px}
 .feature{cursor:pointer;transition:.2s}.feature:hover{transform:translateY(-3px);border-color:#648e80}
@@ -45,21 +44,23 @@ h2{font-size:24px}.muted{color:var(--muted);line-height:1.6}
 .city-box{position:relative;padding:10px}
 .hint{position:absolute;top:20px;left:20px;background:#101b2add;padding:9px 12px;border-radius:9px;font-size:12px;pointer-events:none}
 .build-card{display:flex;flex-direction:column;gap:8px}
-.build-card .price{color:var(--green);font-weight:800}
+.price{color:var(--green);font-weight:800}
 .build-card button{width:100%;margin-top:auto}
-.list{border-bottom:1px solid var(--line);padding:13px 0;display:flex;justify-content:space-between;gap:12px}
-.list:last-child{border:0}
-input{width:100%;padding:13px;border:1px solid var(--line);border-radius:10px;background:#0b1420;color:white;margin:8px 0 14px;outline:none}
+.list{border-bottom:1px solid var(--line);padding:13px 0;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.list:last-child{border:0}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+input{width:100%;padding:13px;border:1px solid var(--line);border-radius:10px;background:#0b1420;color:#fff;margin:8px 0 14px;outline:none}
 input:focus{border-color:var(--green)}
-#toast{position:fixed;z-index:30;bottom:25px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#dffff0;color:#10261b;padding:12px 18px;border-radius:12px;font-weight:800;transition:.2s}
+.bar{height:8px;border-radius:8px;background:#0b1420;overflow:hidden;margin:6px 0}.bar i{display:block;height:100%;background:var(--green);transition:width .3s}
+#toast{position:fixed;z-index:30;bottom:25px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#dffff0;color:#10261b;padding:12px 18px;border-radius:12px;font-weight:800;transition:.2s;max-width:90vw;text-align:center}
 #toast.show{opacity:1;transform:translate(-50%,0)}
 .mobile{display:none}
 @media(max-width:850px){aside{width:180px}.grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:620px){
  header{height:60px;padding:0 14px}.logo{font-size:23px}.layout{display:block}aside{display:none}
- main{padding:20px 13px 90px}.hero{padding:25px 19px}.stats{grid-template-columns:repeat(2,1fr);gap:8px}
+ main{padding:20px 13px 100px}.hero{padding:25px 19px}.stats{grid-template-columns:repeat(2,1fr);gap:8px}
  .stat{padding:13px}.stat strong{font-size:22px}.grid{grid-template-columns:1fr}#cityCanvas{height:340px}
- .mobile{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:15;background:#0b1420;border-top:1px solid var(--line);justify-content:space-around;padding:9px 2px calc(9px + env(safe-area-inset-bottom))}
+ #toast{bottom:84px}
+ .mobile{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:15;background:#0b1420;border-top:1px solid var(--line);justify-content:space-around;padding:9px 2px calc(9px + env(safe-area-inset-bottom,0px))}
  .mobile button{border:0;background:none;color:var(--muted);font-size:10px;display:grid;gap:4px;justify-items:center}
  .mobile button.active{color:var(--green)}.mobile span{font-size:19px}
 }
@@ -75,10 +76,10 @@ input:focus{border-color:var(--green)}
  <button class="nav active" data-page="home">⌂ &nbsp; Bosh sahifa</button>
  <button class="nav" data-page="city">🌆 &nbsp; VAYLO Life</button>
  <button class="nav" data-page="games">🎮 &nbsp; Games Zone</button>
- <small class="muted">JAMIYAT</small>
+ <small>JAMIYAT</small>
  <button class="nav" data-page="social">◎ &nbsp; Social</button>
  <button class="nav" data-page="market">◇ &nbsp; Market</button>
- <small class="muted">SHAXSIY</small>
+ <small>SHAXSIY</small>
  <button class="nav" data-page="profile">◉ &nbsp; Profil</button>
 </aside>
 <main>
@@ -87,7 +88,7 @@ input:focus{border-color:var(--green)}
   <div style="color:var(--green);font-weight:800;letter-spacing:3px;font-size:11px">YOUR WORLD. YOUR RULES.</div>
   <h1>Bir dunyo.<br>Cheksiz imkoniyat.</h1>
   <p>O‘z shahringni qur, biznesingni rivojlantir va virtual dunyongni yarat. VAYLO — sening yangi olaming.</p>
-  <button class="btn" onclick="showPage('city')">Shahrimga kirish →</button>
+  <div class="row"><button class="btn" onclick="showPage('city')">Shahrimga kirish →</button><button class="btn secondary" id="dailyBtn" onclick="claimDaily()">🎁 Kunlik bonus</button></div>
  </div>
  <div class="stats">
   <div class="stat"><small>Balans</small><strong id="homeMoney">1000 ◈</strong></div>
@@ -99,7 +100,7 @@ input:focus{border-color:var(--green)}
  <div class="grid">
   <div class="card feature" onclick="showPage('city')"><div class="icon">🌆</div><h3>VAYLO Life</h3><p>3D shahar qur, uylar va bizneslarga ega bo‘l.</p></div>
   <div class="card feature" onclick="showPage('games')"><div class="icon">🎮</div><h3>Games Zone</h3><p>Mini-o‘yinlarda qatnashib mukofot ol.</p></div>
-  <div class="card feature" onclick="showPage('social')"><div class="icon">💬</div><h3>Social</h3><p>Post yoz va o‘z fikrlaringni saqla.</p></div>
+  <div class="card feature" onclick="showPage('social')"><div class="icon">💬</div><h3>Social</h3><p>Post yoz, like bos va fikrlaringni saqla.</p></div>
  </div>
 </section>
 
@@ -111,8 +112,10 @@ input:focus{border-color:var(--green)}
   <div class="stat"><small>Biznes</small><strong id="cityBusiness">0</strong></div>
   <div class="stat"><small>Daraja</small><strong id="cityLevel">1</strong></div>
  </div>
+ <div class="card" style="margin-bottom:14px"><div class="row" style="justify-content:space-between"><b id="onlineStatus">⏳ Ulanmoqda...</b><span class="muted" id="cityPop"></span></div><div id="board"></div></div>
  <div class="card city-box">
   <div class="hint">Sichqoncha yoki barmoq bilan aylantir · Scroll bilan yaqinlashtir</div>
+  <button class="btn secondary sm" id="dayBtn" style="position:absolute;top:20px;right:20px;z-index:2" onclick="window.toggleNight&&toggleNight()">🌙 Tun</button>
   <canvas id="cityCanvas" aria-label="Aylantiriladigan 3D shahar"></canvas>
  </div>
  <div id="cityStatus" class="muted" style="font-size:12px;margin-top:8px">3D shahar yuklanmoqda...</div>
@@ -121,14 +124,15 @@ input:focus{border-color:var(--green)}
  <div class="head"><h2>Mening obyektlarim</h2></div>
  <div class="card" id="buildingList"></div>
  <div class="head"><h2>Biznes daromadi</h2></div>
- <div class="card"><p>Har bir biznes har daqiqada 10 VAYLO puli ishlab topadi. Daromadni yig‘ish uchun tugmani bosing.</p><button class="btn" onclick="collectIncome()">Daromadni yig‘ish</button> <span id="incomeLabel" class="muted"></span></div>
+ <div class="card"><p id="incomeInfo"></p><div class="bar"><i id="incomeBar" style="width:0"></i></div><div class="row"><button class="btn" onclick="collectIncome()">Daromadni yig‘ish</button><span id="incomeLabel" class="muted"></span></div></div>
 </section>
 
 <section class="page" id="page-games">
- <h1>Games Zone</h1><p class="muted">Bilimingni sinab ko‘r va VAYLO puli ishlab top.</p>
+ <h1>Games Zone</h1><p class="muted">Bilimingni sinab ko‘r va VAYLO puli ishlab top. Ketma-ket to‘g‘ri javoblar mukofotni oshiradi.</p>
  <div class="card" style="max-width:650px">
-  <div class="icon">🧠</div><h2>Matematika sinovi</h2>
-  <div id="question" style="font:700 35px 'Space Grotesk';margin:25px 0">Boshlashga tayyormisan?</div>
+  <div class="row" style="justify-content:space-between"><div class="icon">🧠</div><b id="streakLabel" class="price">🔥 Seriya: 0</b></div>
+  <h2>Matematika sinovi</h2>
+  <div id="question" style="font:700 35px 'Space Grotesk',sans-serif;margin:25px 0">Boshlashga tayyormisan?</div>
   <div class="grid" id="answers"><button class="btn" onclick="newQuestion()">Boshlash</button></div>
   <p id="gameMessage" class="muted" style="margin-top:16px"></p>
  </div>
@@ -141,20 +145,23 @@ input:focus{border-color:var(--green)}
 </section>
 
 <section class="page" id="page-market">
- <h1>VAYLO Market</h1>
- <div class="card"><div class="icon">🛍️</div><h2>Virtual bozor</h2><p>Market hozircha namoyish rejimida. Haqiqiy savdo va to‘lovlar ulanmagan.</p><button class="btn secondary" onclick="showPage('city')">Shaharga qaytish</button></div>
+ <h1>VAYLO Market</h1><p class="muted">Binolarni soting yoki daromadni oshiruvchi yangilanishlar sotib oling.</p>
+ <div class="card" style="max-width:650px;margin-bottom:14px"><div class="icon">⚡</div><h3>Biznes boosti</h3><p id="boostInfo"></p><button class="btn" id="boostBtn" onclick="buyBoost()">Sotib olish</button></div>
+ <div class="card" style="max-width:650px"><div class="icon">🛍️</div><h3>Binolarni sotish</h3><p>Sotilganda narxning 60% qaytariladi.</p><div id="sellList"></div></div>
 </section>
 
 <section class="page" id="page-profile">
  <h1>Mening profilim</h1>
  <div class="card" style="max-width:550px">
   <div class="icon" style="font-size:42px">👤</div>
-  <label>Isming</label><input id="nameInput" maxlength="24" placeholder="Ismingni yoz">
+  <label for="nameInput">Isming</label><input id="nameInput" maxlength="24" placeholder="Ismingni yoz">
   <button class="btn" onclick="saveName()">Saqlash</button>
   <div class="list"><span class="muted">Balans</span><b id="profileMoney">1000 ◈</b></div>
   <div class="list"><span class="muted">Obyektlar</span><b id="profileCount">0</b></div>
+  <div class="list"><span class="muted">Daraja</span><b id="profileLevel">1</b></div>
+  <div class="list"><span class="muted">Biznes boosti</span><b id="profileBoost">0</b></div>
   <p class="muted" style="font-size:12px">Bu mahalliy profil. Hozircha server orqali ro‘yxatdan o‘tish yo‘q.</p>
-  <button class="btn secondary" onclick="resetWorld()">Dunyoni qayta boshlash</button>
+  <button class="btn danger" onclick="resetWorld()">Dunyoni qayta boshlash</button>
  </div>
 </section>
 </main>
@@ -163,6 +170,7 @@ input:focus{border-color:var(--green)}
  <button class="active" data-page="home"><span>⌂</span>Asosiy</button>
  <button data-page="city"><span>🌆</span>Shahar</button>
  <button data-page="games"><span>🎮</span>O‘yin</button>
+ <button data-page="market"><span>◇</span>Market</button>
  <button data-page="social"><span>◎</span>Social</button>
  <button data-page="profile"><span>◉</span>Profil</button>
 </div>
@@ -171,35 +179,7 @@ input:focus{border-color:var(--green)}
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
-const KEY='vaylo-world-v3';
-function readWorld(){
- try{
-  const v=JSON.parse(localStorage.getItem(KEY)||'null');
-  return {
-   money:Number.isFinite(v?.money)&&v.money>=0?v.money:1000,
-   buildings:Array.isArray(v?.buildings)?v.buildings:[],
-   name:typeof v?.name==='string'?v.name:'',
-   lastIncome:Number(v?.lastIncome)||Date.now()
-  };
- }catch{return {money:1000,buildings:[],name:'',lastIncome:Date.now()}}
-}
-let world=readWorld();
-function persist(){try{localStorage.setItem(KEY,JSON.stringify(world))}catch{notify('Brauzer xotirasiga saqlab bo‘lmadi')}}
-function notify(msg){
- const el=$('toast');el.textContent=msg;el.classList.add('show');
- clearTimeout(notify.timer);notify.timer=setTimeout(()=>el.classList.remove('show'),2200);
-}
-function safe(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function showPage(name){
- document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+name));
- document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===name));
- if(name==='city'){renderCity();window.dispatchEvent(new Event('vaylo-page-changed'))}
- if(name==='social')renderPosts();
- if(name==='profile')renderProfile();
- window.scrollTo({top:0,behavior:'smooth'});
-}
-document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
-
+const KEY='vaylo-world-v3',POSTS='vaylo-posts-v3',RATE=10,MAXVIEW=36,DAY=864e5;
 const catalog=[
  {type:'house',name:'Kichik uy',icon:'🏠',price:300,business:false},
  {type:'villa',name:'Zamonaviy villa',icon:'🏡',price:700,business:false},
@@ -208,54 +188,183 @@ const catalog=[
  {type:'factory',name:'Zavod',icon:'🏭',price:1200,business:true},
  {type:'tower',name:'Baland bino',icon:'🏢',price:1600,business:false}
 ];
+const fresh=()=>({money:1000,buildings:[],name:'',lastIncome:Date.now(),boost:0,streak:0,daily:0,joined:Date.now()});
+function readWorld(){
+ try{
+  const v=JSON.parse(localStorage.getItem(KEY)||'null');if(!v)return fresh();
+  const num=(x,d,min=0)=>Number.isFinite(x)&&x>=min?x:d;
+  const buildings=(Array.isArray(v.buildings)?v.buildings:[]).map(x=>{
+   const c=catalog.find(c=>c.type===x?.type);
+   return c?{...c,id:x.id||Date.now()+Math.random(),created:x.created||Date.now()}:null;
+  }).filter(Boolean);
+  return {money:Math.floor(num(v.money,1000)),buildings,name:typeof v.name==='string'?v.name.slice(0,24):'',
+   lastIncome:num(Number(v.lastIncome),Date.now(),1),boost:Math.min(5,Math.floor(num(v.boost,0))),
+   streak:Math.floor(num(v.streak,0)),daily:num(Number(v.daily),0),joined:num(Number(v.joined),Date.now(),1)};
+ }catch{return fresh()}
+}
+let world=readWorld();
+/* ===== Onlayn umumiy shahar ===== */
+const MAXB=16;
+const PEOPLE={house:[4,0],villa:[8,0],shop:[0,6],restaurant:[0,10],factory:[0,30],tower:[40,0]};
+const okType=t=>typeof t==='string'&&Object.prototype.hasOwnProperty.call(PEOPLE,t);
+const online={on:false,me:null,doc:null,players:[],status:'⏳ Ulanmoqda...',warned:false};
+function census(types){let r=0,j=0;for(const t of types){const p=PEOPLE[t];if(p){r+=p[0];j+=p[1]}}return{r,j}}
+function cityPlayers(){
+ const list=online.players.filter(p=>p.id!==online.me);
+ list.push({id:online.me||'me',name:world.name||'Men',joined:world.joined,buildings:world.buildings.slice(0,MAXB).map(b=>b.type),mine:true});
+ list.sort((a,b)=>(a.joined-b.joined)||String(a.id).localeCompare(String(b.id)));
+ return list;
+}
+function renderBoard(){
+ if(!$('board'))return;
+ const ps=cityPlayers();let R=0,J=0;
+ ps.forEach(p=>{const c=census(p.buildings);p.r=c.r;p.j=c.j;R+=c.r;J+=c.j});
+ $('cityPop').textContent=`👥 ${R} aholi · 💼 ${J} ish o‘rni · 🏘 ${ps.length} mahalla`;
+ $('onlineStatus').textContent=online.status;
+ $('board').innerHTML=ps.slice().sort((a,b)=>b.buildings.length-a.buildings.length).slice(0,8).map((p,i)=>`<div class="list"><span>${i+1}. ${safe(p.name||'Nomsiz')}${p.mine?' (siz)':''}</span><span class="muted">🏢 ${p.buildings.length} · 👥 ${p.r}</span></div>`).join('');
+}
+let pushT=0;
+function pushOnline(now){
+ if(!online.on||!online.doc)return;
+ clearTimeout(pushT);
+ pushT=setTimeout(()=>{
+  online.doc.set({name:world.name||'Nomsiz',joined:world.joined,level:level(),buildings:world.buildings.slice(0,MAXB).map(b=>b.type),updated:Date.now()})
+   .catch(()=>{if(!online.warned){online.warned=true;online.status='👀 Faqat kuzatuvchi rejimi: yozish uchun egasi sizga Contributor huquqini bersin';renderBoard()}});
+ },now?0:800);
+}
+async function goOnline(){
+ const setS=t=>{online.status=t;renderBoard()};
+ try{
+  if(!window.claude||!window.claude.use){setS('📴 Oflayn rejim (faqat sizning brauzeringiz)');return}
+  const [db,user]=await Promise.all([window.claude.use('db'),window.claude.use('user')]);
+  const id=user?await user.id():null;
+  if(!db||!id){setS('📴 Oflayn: umumiy shaharga kirish uchun claude.ai hisobingiz bilan kiring');return}
+  online.me=String(id);online.doc=db.doc('players/'+online.me);online.on=true;
+  setS('🟢 Onlayn · umumiy shahar');
+  const timer=setTimeout(()=>setS('⚠️ Server javob bermayapti, ma‘lumot eski bo‘lishi mumkin'),10000);
+  db.collection('players').orderBy('joined').limit(40).onSnapshot(snap=>{
+   clearTimeout(timer);
+   online.players=snap.docs.map(d=>{
+    const v=d.data()||{};
+    return{id:d.id,name:String(v.name||'').slice(0,24),joined:Number(v.joined)||0,buildings:(Array.isArray(v.buildings)?v.buildings:[]).filter(okType).slice(0,MAXB)};
+   });
+   renderBoard();window.dispatchEvent(new Event('vaylo-city-updated'));
+  },()=>{clearTimeout(timer);setS('⚠️ Ulanish xatosi')});
+  pushOnline(true);
+ }catch{setS('📴 Oflayn rejim')}
+}
+
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(world))}catch{notify('Brauzer xotirasiga saqlab bo‘lmadi')}pushOnline()}
+function notify(msg){
+ const el=$('toast');el.textContent=msg;el.classList.add('show');
+ clearTimeout(notify.timer);notify.timer=setTimeout(()=>el.classList.remove('show'),2200);
+}
+function safe(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+const bizCount=()=>world.buildings.filter(b=>b.business).length;
+const level=()=>1+Math.floor(world.buildings.length/3);
+const rate=()=>RATE*(1+.2*world.boost);
+
+function showPage(name){
+ document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+name));
+ document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===name));
+ if(name==='city'){renderCity();window.dispatchEvent(new Event('vaylo-page-changed'))}
+ if(name==='social')renderPosts();
+ if(name==='profile')renderProfile();
+ if(name==='market')renderMarket();
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+
 function buy(index){
  const item=catalog[index];if(!item)return;
+ if(world.buildings.length>=MAXB){notify('Mahallangizda joy qolmadi ('+MAXB+' ta)');return}
  if(world.money<item.price){notify('Mablag‘ yetarli emas!');return}
+ if(item.business&&!bizCount())world.lastIncome=Date.now();
  world.money-=item.price;
  world.buildings.push({id:Date.now()+Math.random(),...item,created:Date.now()});
  persist();renderAll();window.dispatchEvent(new Event('vaylo-city-updated'));
  notify(item.name+' qurildi!');
 }
+function sell(i){
+ const b=world.buildings[i];if(!b)return;
+ if(!confirm(b.name+' ni '+Math.floor(b.price*.6)+' ◈ ga sotasizmi?'))return;
+ world.money+=Math.floor(b.price*.6);world.buildings.splice(i,1);
+ if(!bizCount())world.lastIncome=Date.now();
+ persist();renderAll();window.dispatchEvent(new Event('vaylo-city-updated'));notify('Sotildi');
+}
+function buyBoost(){
+ if(world.boost>=5){notify('Maksimal daraja!');return}
+ const cost=500*(world.boost+1);
+ if(world.money<cost){notify('Mablag‘ yetarli emas!');return}
+ world.money-=cost;world.boost++;persist();renderAll();notify('Boost faollashdi! ⚡');
+}
+function claimDaily(){
+ const left=world.daily+DAY-Date.now();
+ if(left>0){notify('Keyingi bonus '+Math.ceil(left/36e5)+' soatdan keyin');return}
+ world.money+=200;world.daily=Date.now();persist();renderAll();notify('+200 ◈ kunlik bonus!');
+}
+function pending(){
+ const c=bizCount();if(!c)return 0;
+ return Math.min(Math.floor((Date.now()-world.lastIncome)/60000*c*rate()),5000);
+}
 function collectIncome(){
- const count=world.buildings.filter(b=>b.business).length;
- if(!count){notify('Avval biznes sotib oling!');return}
+ const c=bizCount();
+ if(!c){notify('Avval biznes sotib oling!');return}
  const minutes=Math.floor((Date.now()-world.lastIncome)/60000);
  if(minutes<1){notify('Daromad yig‘ish uchun kamida bir daqiqa kuting');return}
- const amount=Math.min(minutes*count*10,5000);
- world.money+=amount;world.lastIncome=Date.now();persist();renderAll();
- $('incomeLabel').textContent='+'+amount+' ◈';notify('Daromad: +'+amount+' ◈');
+ const raw=Math.floor(minutes*c*rate()),amount=Math.min(raw,5000);
+ world.money+=amount;
+ world.lastIncome=raw>5000?Date.now():world.lastIncome+minutes*60000;
+ persist();renderAll();$('incomeLabel').textContent='+'+amount+' ◈';notify('Daromad: +'+amount+' ◈');
 }
 function renderCity(){
- $('buildOptions').innerHTML=catalog.map((p,i)=>`<div class="card build-card"><div class="icon">${p.icon}</div><h3>${p.name}</h3><div class="price">${p.price} ◈</div><button class="btn" onclick="buy(${i})">Sotib olish</button></div>`).join('');
- $('buildingList').innerHTML=world.buildings.length?world.buildings.slice().reverse().map(b=>`<div class="list"><b>${b.icon} ${safe(b.name)}</b><span class="muted">${b.price} ◈</span></div>`).join(''):'<p class="muted">Hozircha binolar yo‘q. Birinchi uyingizni quring.</p>';
+ $('buildOptions').innerHTML=catalog.map((p,i)=>`<div class="card build-card"><div class="icon">${p.icon}</div><h3>${p.name}</h3><div class="price">${p.price} ◈</div><p>${p.business?'Biznes: daqiqasiga '+RATE+' ◈ beradi':'Turar joy / ko‘rinish'}</p><button class="btn" onclick="buy(${i})" ${world.money<p.price?'disabled':''}>Sotib olish</button></div>`).join('');
+ $('buildingList').innerHTML=world.buildings.length?world.buildings.map(b=>`<div class="list"><b>${b.icon} ${safe(b.name)}</b><span class="muted">${b.price} ◈</span></div>`).reverse().join(''):'<p class="muted">Hozircha binolar yo‘q. Birinchi uyingizni quring.</p>';
+ tickIncome();
 }
-function renderProfile(){$('nameInput').value=world.name;$('profileMoney').textContent=world.money+' ◈';$('profileCount').textContent=world.buildings.length}
+function tickIncome(){
+ const c=bizCount();
+ $('incomeInfo').textContent=c?`${c} ta biznes · daqiqasiga ${Math.floor(c*rate())} ◈ (boost: +${world.boost*20}%). Hozir yig‘ish mumkin: ${pending()} ◈ (maks. 5000).`:'Hali biznes yo‘q. Do‘kon, restoran yoki zavod sotib oling.';
+ $('incomeBar').style.width=c?((Date.now()-world.lastIncome)%60000/600)+'%':'0';
+}
+setInterval(()=>{if($('page-city').classList.contains('active'))tickIncome()},1000);
+function renderMarket(){
+ const cost=500*(world.boost+1),max=world.boost>=5;
+ $('boostInfo').textContent=`Har bir daraja barcha bizneslar daromadini +20% oshiradi. Hozir: ${world.boost}/5.`+(max?'':` Narxi: ${cost} ◈`);
+ $('boostBtn').disabled=max||world.money<cost;$('boostBtn').textContent=max?'Maksimal':'Sotib olish';
+ $('sellList').innerHTML=world.buildings.length?world.buildings.map((b,i)=>`<div class="list"><b>${b.icon} ${safe(b.name)}</b><button class="btn secondary sm" onclick="sell(${i})">Sotish · ${Math.floor(b.price*.6)} ◈</button></div>`).reverse().join(''):'<p class="muted">Sotiladigan binolar yo‘q.</p>';
+}
+function renderProfile(){
+ $('nameInput').value=world.name;$('profileMoney').textContent=world.money+' ◈';
+ $('profileCount').textContent=world.buildings.length;$('profileLevel').textContent=level();$('profileBoost').textContent=world.boost+'/5';
+}
 function saveName(){world.name=$('nameInput').value.trim().slice(0,24);persist();renderProfile();notify('Profil saqlandi')}
 function renderAll(){
- const businesses=world.buildings.filter(b=>b.business).length;
- const count=world.buildings.length,level=1+Math.floor(count/3);
+ const c=world.buildings.length,b=bizCount(),l=level();
  $('topMoney').textContent=world.money;
- $('homeMoney').textContent=world.money+' ◈';
- $('cityMoney').textContent=world.money+' ◈';
- $('homeCount').textContent=count;$('cityCount').textContent=count;
- $('homeBusiness').textContent=businesses;$('cityBusiness').textContent=businesses;
- $('homeLevel').textContent=level;$('cityLevel').textContent=level;
- renderCity();renderProfile();
+ ['home','city'].forEach(p=>{
+  $(p+'Money').textContent=world.money+' ◈';$(p+'Count').textContent=c;$(p+'Business').textContent=b;$(p+'Level').textContent=l;
+ });
+ const left=world.daily+DAY-Date.now();
+ $('dailyBtn').textContent=left>0?'🎁 Bonus '+Math.ceil(left/36e5)+' soatdan keyin':'🎁 Kunlik bonus (+200 ◈)';
+ $('streakLabel').textContent='🔥 Seriya: '+world.streak;
+ renderCity();renderProfile();renderMarket();renderBoard();
 }
 function resetWorld(){
  if(!confirm('Barcha VAYLO ma’lumotlarini o‘chirishni tasdiqlaysizmi?'))return;
- world={money:1000,buildings:[],name:'',lastIncome:Date.now()};
- persist();renderAll();window.dispatchEvent(new Event('vaylo-city-updated'));notify('Yangi dunyo yaratildi');
+ world=fresh();persist();renderAll();window.dispatchEvent(new Event('vaylo-city-updated'));notify('Yangi dunyo yaratildi');
 }
 
 /* Matematik mini-o‘yin */
-let correct=0,locked=false;
+let correct=0,locked=true;
 function newQuestion(){
  locked=false;
- const a=2+Math.floor(Math.random()*18),b=2+Math.floor(Math.random()*12);
- const multiply=Math.random()>.5;
- correct=multiply?a*b:a+b;
- $('question').textContent=`${a} ${multiply?'×':'+'} ${b} = ?`;
+ const top=8+level()*3;
+ const a=2+Math.floor(Math.random()*top),b=2+Math.floor(Math.random()*Math.min(12,top));
+ const op=Math.random();
+ let sym='+';correct=a+b;
+ if(op>.66){sym='×';correct=a*b}else if(op>.33){sym='−';correct=Math.max(a,b)-Math.min(a,b)}
+ $('question').textContent=`${sym==='−'?Math.max(a,b):a} ${sym} ${sym==='−'?Math.min(a,b):b} = ?`;
  const choices=new Set([correct]);
  while(choices.size<4){const n=correct+Math.floor(Math.random()*19)-9;if(n>=0)choices.add(n)}
  $('answers').innerHTML=[...choices].sort(()=>Math.random()-.5).map(n=>`<button class="btn secondary" onclick="answer(${n})">${n}</button>`).join('');
@@ -263,181 +372,212 @@ function newQuestion(){
 }
 function answer(n){
  if(locked)return;locked=true;
- if(n===correct){world.money+=25;persist();renderAll();$('gameMessage').textContent='To‘g‘ri! +25 VAYLO puli';notify('+25 ◈')}
- else $('gameMessage').textContent='Bu safar noto‘g‘ri. Keyingi savolni sinab ko‘ring.';
+ if(n===correct){
+  world.streak++;const r=25+Math.min(world.streak-1,10)*5;world.money+=r;
+  persist();renderAll();$('gameMessage').textContent=`To‘g‘ri! +${r} VAYLO puli`;notify('+'+r+' ◈');
+ }else{
+  world.streak=0;persist();renderAll();$('gameMessage').textContent='Noto‘g‘ri. To‘g‘ri javob: '+correct+'. Seriya uzildi.';
+ }
  $('answers').innerHTML='<button class="btn" onclick="newQuestion()">Keyingi savol</button>';
 }
 
 /* Social postlar faqat shu brauzerda */
-function readPosts(){try{const p=JSON.parse(localStorage.getItem('vaylo-posts-v3')||'[]');return Array.isArray(p)?p:[]}catch{return []}}
+function readPosts(){try{const p=JSON.parse(localStorage.getItem(POSTS)||'[]');return Array.isArray(p)?p:[]}catch{return []}}
+function writePosts(p){try{localStorage.setItem(POSTS,JSON.stringify(p.slice(0,100)));return true}catch{notify('Postni saqlab bo‘lmadi');return false}}
 function addPost(){
  const field=$('postInput'),text=field.value.trim();if(!text){notify('Avval matn yozing');return}
- const posts=readPosts();posts.unshift({text:text.slice(0,400),name:world.name||'VAYLO foydalanuvchisi',date:new Date().toLocaleString()});
- try{localStorage.setItem('vaylo-posts-v3',JSON.stringify(posts.slice(0,100)))}catch{notify('Postni saqlab bo‘lmadi');return}
+ const posts=readPosts();
+ posts.unshift({id:Date.now(),text:text.slice(0,400),name:world.name||'VAYLO foydalanuvchisi',date:new Date().toLocaleString(),likes:0});
+ if(!writePosts(posts))return;
  field.value='';renderPosts();notify('Post joylandi');
 }
+function likePost(id){const p=readPosts(),x=p.find(i=>i.id===id);if(x){x.likes=(x.likes||0)+1;writePosts(p);renderPosts()}}
+function delPost(id){if(!confirm('Postni o‘chirasizmi?'))return;writePosts(readPosts().filter(i=>i.id!==id));renderPosts()}
+$('postInput').addEventListener('keydown',e=>{if(e.key==='Enter')addPost()});
 function renderPosts(){
  const posts=readPosts();
- $('posts').innerHTML=posts.length?posts.map(p=>`<div class="card" style="margin:12px 0"><b>👤 ${safe(p.name)}</b><p class="muted" style="font-size:12px">${safe(p.date)}</p><p>${safe(p.text)}</p></div>`).join(''):'<p class="muted">Hozircha postlar yo‘q.</p>';
+ $('posts').innerHTML=posts.length?posts.map(p=>`<div class="card" style="margin:12px 0"><b>👤 ${safe(p.name)}</b><p class="muted" style="font-size:12px;margin:4px 0">${safe(p.date)}</p><p style="color:var(--text)">${safe(p.text)}</p><div class="row"><button class="btn secondary sm" onclick="likePost(${Number(p.id)})">❤ ${Number(p.likes)||0}</button><button class="btn danger sm" onclick="delPost(${Number(p.id)})">O‘chirish</button></div></div>`).join(''):'<p class="muted">Hozircha postlar yo‘q.</p>';
 }
 
-/* Three.js 3D shahar */
+/* Three.js 3D shahar — izometrik suzuvchi orol */
 (async function start3DCity(){
  const canvas=$('cityCanvas'),status=$('cityStatus');
+ const DAYBG='linear-gradient(160deg,#4d94ff,#1b53d6)',NIGHTBG='linear-gradient(160deg,#16264f,#070d22)';
  let renderer;
  try{
   status.textContent='Three.js kutubxonasi yuklanmoqda...';
   const THREE=await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js');
   const scene=new THREE.Scene();
-  scene.background=new THREE.Color(0xa9c8d0);
-  scene.fog=new THREE.Fog(0xa9c8d0,55,115);
-  const camera=new THREE.PerspectiveCamera(45,1,.1,180);
-  const rendererOptions={canvas,antialias:false,alpha:false,powerPreference:'low-power'};
-  renderer=new THREE.WebGLRenderer(rendererOptions);
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1));
+  const camera=new THREE.OrthographicCamera(-1,1,1,-1,-300,400);
+  renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:'low-power'});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
   renderer.outputColorSpace=THREE.SRGBColorSpace;
-  renderer.setClearColor(0xa9c8d0);
-  scene.add(new THREE.HemisphereLight(0xffffff,0x65766b,2.1));
-  const sun=new THREE.DirectionalLight(0xffffff,2);
-  sun.position.set(25,40,20);scene.add(sun);
+  renderer.setClearColor(0x000000,0);
+  canvas.style.background=DAYBG;
+  const hemi=new THREE.HemisphereLight(0xffffff,0x8aa4d6,2.2);scene.add(hemi);
+  const sun=new THREE.DirectionalLight(0xffffff,2.2);sun.position.set(30,50,20);scene.add(sun);
+  const M=(c,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:.8,...o});
+  const mk=(geo,mat,x,y,z,parent)=>{const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);parent.add(m);return m};
 
-  const ground=new THREE.Mesh(new THREE.PlaneGeometry(110,110),new THREE.MeshStandardMaterial({color:0x729779}));
-  ground.rotation.x=-Math.PI/2;ground.position.y=-.12;scene.add(ground);
+  const glass=M(0x3d68c9,{roughness:.3,metalness:.25}),cap=M(0x23407f);
+  const trunkMat=M(0x7a5539),leafMat=M(0x3f9d5b),leaf2=M(0x58b868);
+  const keep=new Set([glass,cap,trunkMat,leafMat,leaf2]);
 
-  const roadMat=new THREE.MeshStandardMaterial({color:0x34414d});
-  function addRoad(x,z,w,d){
-   const m=new THREE.Mesh(new THREE.BoxGeometry(w,.08,d),roadMat);
-   m.position.set(x,.02,z);scene.add(m);
+  /* Orol: har bir o‘yinchiga 4x4 uchastkali o‘z mahallasi */
+  const S=6,PITCH=30;
+  const island=new THREE.Group();scene.add(island);
+  const baseGroup=new THREE.Group();island.add(baseGroup);
+  let D=0,sizeFit=1,ready=false;
+  function tree(x,z,s,parent){
+   const t=new THREE.Group();
+   mk(new THREE.CylinderGeometry(.12,.16,.9,6),trunkMat,0,.45,0,t);
+   mk(new THREE.SphereGeometry(.85,8,7),s%2?leafMat:leaf2,0,1.5,0,t);
+   t.position.set(x,0,z);t.scale.setScalar(.8+(s%3)*.25);parent.add(t);
   }
-  addRoad(0,0,100,6);addRoad(0,0,6,100);addRoad(0,20,100,3);addRoad(-20,0,3,100);
-  const dashMat=new THREE.MeshBasicMaterial({color:0xf5e6a8});
-  for(let x=-46;x<48;x+=5){
-   const dash=new THREE.Mesh(new THREE.BoxGeometry(2,.025,.1),dashMat);
-   dash.position.set(x,.08,0);scene.add(dash);
-  }
-
-  const cityGroup=new THREE.Group();scene.add(cityGroup);
-  const playerGroup=new THREE.Group();scene.add(playerGroup);
-  const palette=[0xd7c5a9,0xb9cbd2,0xe3b99a,0xb5cbbb,0xd0d1e0];
-  function building(x,z,w,h,d,color){
-   const g=new THREE.Group();
-   const material=new THREE.MeshStandardMaterial({color});
-   const body=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);
-   body.position.y=h/2;g.add(body);
-   const roof=new THREE.Mesh(new THREE.BoxGeometry(w+.25,.22,d+.25),new THREE.MeshStandardMaterial({color:0x455363}));
-   roof.position.y=h+.1;g.add(roof);
-   const windows=new THREE.MeshStandardMaterial({color:0xa9d9df,emissive:0x233f45});
-   for(let y=1;y<h-.4;y+=1.5){
-    for(let wx=-w/2+.45;wx<w/2-.2;wx+=.9){
-     const a=new THREE.Mesh(new THREE.BoxGeometry(.3,.45,.045),windows);
-     a.position.set(wx,y,d/2+.03);g.add(a);
-     const b=a.clone();b.position.z=-d/2-.03;g.add(b);
-    }
+  const CELLS=[];for(let a=0;a<4;a++)for(let b=0;b<4;b++)CELLS.push([(a-1.5)*S,(b-1.5)*S]);
+  CELLS.sort((p,q)=>Math.hypot(...p)-Math.hypot(...q));
+  const org=(k,d)=>[((k%d)-(d-1)/2)*PITCH,(Math.floor(k/d)-(d-1)/2)*PITCH];
+  function buildBase(d){
+   D=d;const SIZE=d*PITCH+4,E=SIZE/2-1,H=9+d*2;
+   sizeFit=Math.min(1.25,44/SIZE);
+   for(const o of [...baseGroup.children]){
+    baseGroup.remove(o);
+    o.traverse(x=>{if(x.geometry)x.geometry.dispose();if(x.material&&!keep.has(x.material))x.material.dispose()});
    }
-   g.position.set(x,0,z);return g;
+   mk(new THREE.BoxGeometry(SIZE,1.2,SIZE),M(0xf1ead8),0,-.6,0,baseGroup);
+   mk(new THREE.CylinderGeometry(SIZE*.707,Math.max(6,SIZE*.15),H,4,1),M(0xb7a88a),0,-1.2-H/2,0,baseGroup).rotation.y=Math.PI/4;
+   for(let k=0;k<d*d;k++){const [x,z]=org(k,d);mk(new THREE.BoxGeometry(PITCH-6,.12,PITCH-6),M(0xdfeccf),x,.06,z,baseGroup)}
+   const step=2*E/Math.max(1,Math.round(2*E/4));let k=0;
+   for(let p=-E;p<=E+.01;p+=step){
+    tree(p,-E,k++,baseGroup);tree(p,E,k++,baseGroup);
+    if(Math.abs(p)<E-.01){tree(-E,p,k++,baseGroup);tree(E,p,k++,baseGroup)}
+   }
   }
-  const blocks=[
-   [-13,-13,5,9,5],[-5,-14,4,13,5],[5,-13,5,8,5],[14,-14,5,11,5],
-   [-14,12,6,8,5],[-5,13,5,10,5],[6,13,5,7,5],[15,12,6,12,5]
-  ];
-  blocks.forEach((b,i)=>cityGroup.add(building(...b,palette[i%palette.length])));
-
-  const trunkMat=new THREE.MeshStandardMaterial({color:0x79533b});
-  const leafMat=new THREE.MeshStandardMaterial({color:0x398454});
-  for(let i=0;i<24;i++){
-   const x=(i%6)*7-21,z=Math.floor(i/6)*10-15;
-   if(Math.abs(x)<5||Math.abs(z)<4)continue;
-   const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.15,.2,1.2,6),trunkMat);
-   trunk.position.set(x,.6,z);scene.add(trunk);
-   const leaves=new THREE.Mesh(new THREE.SphereGeometry(.8,7,6),leafMat);
-   leaves.position.set(x,1.7,z);scene.add(leaves);
+  const labelTex=[];
+  function label(text,mine){
+   const c=document.createElement('canvas');c.width=256;c.height=64;const x=c.getContext('2d');
+   x.fillStyle=mine?'#8bf0bd':'#ffffff';x.globalAlpha=.92;x.fillRect(0,8,256,48);x.globalAlpha=1;
+   x.font='700 26px sans-serif';x.fillStyle='#10261b';x.textAlign='center';x.textBaseline='middle';x.fillText(text.slice(0,16),128,33);
+   const tex=new THREE.CanvasTexture(c);labelTex.push(tex);
+   const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true,depthTest:false}));
+   sp.scale.set(10,2.5,1);sp.renderOrder=5;return sp;
   }
 
+  /* Bulutlar */
+  const clouds=[],cloudMat=M(0xffffff,{emissive:0xffffff,emissiveIntensity:.35,roughness:1});
+  [[-50,-13,-25],[15,-16,40],[45,-11,-30],[-30,-18,35]].forEach(([x,y,z])=>{
+   const c=new THREE.Group();
+   [[0,0,0,2.6],[2.6,-.4,.4,2],[-2.4,-.5,-.3,1.8]].forEach(([a,b,d,r])=>mk(new THREE.SphereGeometry(r,10,8),cloudMat,a,b,d,c));
+   c.position.set(x,y,z);scene.add(c);clouds.push(c);
+  });
+
+  /* Bino */
+  function building(type,w,h,d,color){
+   const g=new THREE.Group();
+   mk(new THREE.BoxGeometry(w,h,d),M(color),0,h/2,0,g);
+   mk(new THREE.BoxGeometry(w*.5,h*.94,d+.08),glass,0,h*.47,0,g);
+   mk(new THREE.BoxGeometry(w+.08,h*.94,d*.5),glass,0,h*.47,0,g);
+   mk(new THREE.BoxGeometry(w+.3,.25,d+.3),cap,0,h+.12,0,g);
+   if(type==='house'||type==='villa')mk(new THREE.ConeGeometry(w*.78,1.8,4),M(0xc8654f),0,h+1.1,0,g).rotation.y=Math.PI/4;
+   if(type==='villa')mk(new THREE.BoxGeometry(1.4,2,d*.6),M(color),w/2+.5,1,0,g);
+   if(type==='factory')mk(new THREE.CylinderGeometry(.4,.5,3.5,8),M(0x6b5b57),w/2-1,h+1.9,0,g);
+   if(type==='shop'||type==='restaurant')mk(new THREE.BoxGeometry(w,.15,1.1),M(type==='shop'?0xd9534f:0x3b9e6a),0,2.3,d/2+.55,g);
+   if(type==='tower'){mk(new THREE.BoxGeometry(w*.6,2,d*.6),cap,0,h+1.25,0,g);mk(new THREE.CylinderGeometry(.05,.08,3,6),M(0xdddddd),0,h+3.7,0,g)}
+   return g;
+  }
+  const LOOK={house:[3.2,3.6,3.2,0xf3ead7],villa:[3.4,3.6,3.6,0xf6efe0],shop:[4,3,3.6,0xf0d9b5],restaurant:[4,3.4,4,0xf2dcd0],factory:[4.6,5.5,4,0xdfe3e8],tower:[3.2,11,3.2,0xf2ead8]};
+
+  const playerGroup=new THREE.Group();island.add(playerGroup);
   function clearPlayerBuildings(){
    for(const obj of [...playerGroup.children]){
     playerGroup.remove(obj);
-    obj.traverse(child=>{
-     if(child.geometry)child.geometry.dispose();
-     if(child.material){
-      if(Array.isArray(child.material))child.material.forEach(m=>m.dispose());
-      else child.material.dispose();
-     }
+    obj.traverse(c=>{
+     if(c.geometry)c.geometry.dispose();
+     if(c.material&&!keep.has(c.material))c.material.dispose();
     });
    }
   }
   function syncBuildings(){
-   clearPlayerBuildings();
-   world.buildings.slice(0,30).forEach((b,i)=>{
-    const x=-22+(i%6)*8.5,z=9+Math.floor(i/6)*9;
-    let w=4,h=5,d=4,color=0xd9c9aa;
-    if(b.type==='villa'){w=5;h=5;d=5;color=0xe4d3b8}
-    if(b.type==='shop'){w=5;h=4;d=4;color=0xe4a76d}
-    if(b.type==='restaurant'){w=5;h=5;d=5;color=0xd88f76}
-    if(b.type==='factory'){w=6;h=7;d=5;color=0x8999a7}
-    if(b.type==='tower'){w=4;h=14;d=4;color=0x9bbac8}
-    playerGroup.add(building(x,z,w,h,d,color));
+   const ps=cityPlayers();
+   const want=Math.max(1,Math.ceil(Math.sqrt(ps.length)));
+   if(want!==D){const grew=D&&want>D;buildBase(want);if(ready)placeCamera();if(grew)notify('Yangi mahalla qo‘shildi! 🏙️')}
+   clearPlayerBuildings();labelTex.splice(0).forEach(t=>t.dispose());
+   ps.forEach((p,k)=>{
+    const [ox,oz]=org(k,D);
+    p.buildings.slice(0,CELLS.length).forEach((type,i)=>{
+     const [w,h,d,color]=LOOK[type]||LOOK.house;
+     const g=building(type,w,h,d,color);g.position.set(ox+CELLS[i][0],0,oz+CELLS[i][1]);playerGroup.add(g);
+    });
+    for(let i=p.buildings.length;i<CELLS.length;i++)tree(ox+CELLS[i][0],oz+CELLS[i][1],k+i,playerGroup);
+    const sp=label((p.mine?'⭐ ':'')+(p.name||'Nomsiz'),p.mine);sp.position.set(ox,15,oz);playerGroup.add(sp);
    });
+   status.textContent=`${ps.length} ta mahalla · ${ps.reduce((a,p)=>a+p.buildings.length,0)} ta bino. Orolni aylantiring.`;
   }
   window.syncVayloCity=syncBuildings;syncBuildings();
 
-  let radius=42,azimuth=.72,elevation=.55,drag=false,lastX=0,lastY=0;
+  /* Kamera: izometrik (orthographic) */
+  let azimuth=.785,elevation=.62,zoom=1,fit=1,drag=false,touched=false,lastX=0,lastY=0;
   function placeCamera(){
-   camera.position.set(
-    Math.sin(azimuth)*radius*Math.cos(elevation),
-    Math.sin(elevation)*radius,
-    Math.cos(azimuth)*radius*Math.cos(elevation)
-   );
-   camera.lookAt(0,2,0);
-  }
-  placeCamera();
-  let frame=0,dirty=true;
-  function draw(){
-   if(frame||document.hidden)return;
-   frame=requestAnimationFrame(()=>{
-    frame=0;if(!dirty)return;
-    dirty=false;renderer.render(scene,camera);
-   });
+   camera.position.set(Math.sin(azimuth)*90*Math.cos(elevation),Math.sin(elevation)*90,Math.cos(azimuth)*90*Math.cos(elevation));
+   camera.lookAt(0,1,0);camera.zoom=zoom*fit*sizeFit;camera.updateProjectionMatrix();
   }
   function resize(){
-   const w=Math.max(1,canvas.clientWidth),h=Math.max(1,canvas.clientHeight);
-   renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();dirty=true;draw();
+   const w=Math.max(1,canvas.clientWidth),h=Math.max(1,canvas.clientHeight),a=w/h,v=34;
+   renderer.setSize(w,h,false);
+   camera.left=-v*a;camera.right=v*a;camera.top=v;camera.bottom=-v;
+   fit=a<1.5?a/1.5:1;placeCamera();
   }
-  const observer=new ResizeObserver(resize);observer.observe(canvas);resize();
+  let frame=0;
+  function loop(t){
+   frame=0;
+   if(document.hidden||!$('page-city').classList.contains('active'))return;
+   island.position.y=Math.sin(t/1100)*.35;
+   if(!touched){azimuth+=.0018;placeCamera()}
+   for(const c of clouds){c.position.x+=.02;if(c.position.x>60)c.position.x=-60}
+   renderer.render(scene,camera);
+   frame=requestAnimationFrame(loop);
+  }
+  function draw(){if(!frame&&!document.hidden)frame=requestAnimationFrame(loop)}
+  new ResizeObserver(resize).observe(canvas);resize();ready=true;
 
-  canvas.addEventListener('pointerdown',e=>{
-   drag=true;lastX=e.clientX;lastY=e.clientY;canvas.setPointerCapture(e.pointerId);
-  });
+  canvas.addEventListener('pointerdown',e=>{drag=true;touched=true;lastX=e.clientX;lastY=e.clientY;canvas.setPointerCapture(e.pointerId)});
   canvas.addEventListener('pointerup',()=>drag=false);
   canvas.addEventListener('pointercancel',()=>drag=false);
   canvas.addEventListener('pointermove',e=>{
    if(!drag)return;
    azimuth-=(e.clientX-lastX)*.008;
-   elevation=Math.max(.12,Math.min(1.25,elevation+(e.clientY-lastY)*.006));
-   lastX=e.clientX;lastY=e.clientY;placeCamera();dirty=true;draw();
+   elevation=Math.max(.3,Math.min(1.15,elevation+(e.clientY-lastY)*.005));
+   lastX=e.clientX;lastY=e.clientY;placeCamera();
   });
   canvas.addEventListener('wheel',e=>{
-   e.preventDefault();radius=Math.max(19,Math.min(75,radius+e.deltaY*.035));
-   placeCamera();dirty=true;draw();
+   e.preventDefault();zoom=Math.max(.6,Math.min(2.4,zoom*(1-e.deltaY*.001)));placeCamera();
   },{passive:false});
 
-  window.addEventListener('vaylo-city-updated',()=>{syncBuildings();dirty=true;draw()});
-  window.addEventListener('vaylo-page-changed',()=>{
-   if($('page-city').classList.contains('active')){dirty=true;draw()}
-  });
+  /* Kun / tun */
+  let night=false;
+  window.toggleNight=()=>{
+   night=!night;
+   canvas.style.background=night?NIGHTBG:DAYBG;
+   hemi.intensity=night?.7:2.2;sun.intensity=night?.4:2.2;sun.color.setHex(night?0x8fa8ff:0xffffff);
+   glass.emissive.setHex(night?0xf5b94f:0x000000);glass.emissiveIntensity=night?.8:1;
+   $('dayBtn').textContent=night?'☀️ Kun':'🌙 Tun';draw();
+  };
+
+  window.addEventListener('vaylo-city-updated',syncBuildings);
+  window.addEventListener('vaylo-page-changed',draw);
   document.addEventListener('visibilitychange',()=>{
-   if(document.hidden&&frame){cancelAnimationFrame(frame);frame=0}
-   else if(!document.hidden){dirty=true;draw()}
+   if(document.hidden&&frame){cancelAnimationFrame(frame);frame=0}else if(!document.hidden)draw();
   });
-  status.textContent='3D shahar tayyor. Sichqoncha bilan aylantiring.';
-  dirty=true;draw();
+  canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();status.textContent='WebGL kontekst yo‘qoldi. Sahifani yangilang.'});
+  draw();
  }catch(error){
   console.error('VAYLO 3D error:',error);
-  status.textContent='3D shahar yuklanmadi: '+(error?.message||'Noma’lum xato')+'. Internet va WebGL ishlashini tekshiring.';
+  status.textContent='3D shahar yuklanmadi: '+(error?.message||'Noma’lum xato')+'. Internet va WebGL ishlashini tekshiring. O‘yinning qolgan qismi ishlayveradi.';
   canvas.style.background='#d5e4e0';
  }
 })();
 
-renderAll();
+renderAll();goOnline();
 </script>
 </body>
 </html>
