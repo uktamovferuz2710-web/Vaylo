@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="uz">
 <head>
@@ -65,7 +66,7 @@ input:focus{border-color:var(--green)}
  .mobile button.active{color:var(--green)}.mobile span{font-size:19px}
 }
 </style>
- <script src="https://cdn.jsdelivr.net/npm/appwrite@21.3.0"></script>
+<script src="https://cdn.jsdelivr.net/npm/appwrite@29.0.0"></script>
 </head>
 <body>
 <header>
@@ -163,7 +164,38 @@ input:focus{border-color:var(--green)}
   <div class="list"><span class="muted">Biznes boosti</span><b id="profileBoost">0</b></div>
   <p class="muted" style="font-size:12px">
 VAYLO hisobingizga kiring yoki yangi hisob yarating.
-</p>
+  </p>
+
+  <!-- APPWRITE AUTH OYNASI -->
+  <div class="card" style="margin:14px 0;background:#0b1420">
+   <h3>🔐 VAYLO hisob</h3>
+   <div id="authForm">
+    <label for="authName">Ismingiz</label>
+    <input id="authName" maxlength="24" placeholder="Ismingiz">
+
+    <label for="authEmail">Email</label>
+    <input id="authEmail" type="email" placeholder="example@gmail.com" autocomplete="email">
+
+    <label for="authPassword">Parol</label>
+    <input id="authPassword" type="password" placeholder="Kamida 8 ta belgi" autocomplete="current-password">
+
+    <div class="row">
+     <button class="btn" id="registerBtn" onclick="registerVaylo()">Hisob yaratish</button>
+     <button class="btn secondary" id="loginBtn" onclick="loginVaylo()">Kirish</button>
+    </div>
+   </div>
+
+   <div id="authSigned" style="display:none">
+    <p class="muted">Tizimga kirilgan hisob:</p>
+    <b id="authUserLabel"></b>
+    <div style="margin-top:14px">
+     <button class="btn danger" onclick="logoutVaylo()">Hisobdan chiqish</button>
+    </div>
+   </div>
+   <p id="authStatus" class="muted" style="font-size:12px;margin-top:12px">Appwrite bilan ulanish kutilmoqda...</p>
+  </div>
+  <!-- APPWRITE AUTH OYNASI TUGADI -->
+
   <button class="btn danger" onclick="resetWorld()">Dunyoni qayta boshlash</button>
  </div>
 </section>
@@ -183,6 +215,33 @@ VAYLO hisobingizga kiring yoki yangi hisob yarating.
 'use strict';
 const $=id=>document.getElementById(id);
 const KEY='vaylo-world-v3',POSTS='vaylo-posts-v3',RATE=10,MAXVIEW=36,DAY=864e5;
+
+/* ===== APPWRITE SOZLAMALARI ===== */
+const APPWRITE_ENDPOINT='https://fra.cloud.appwrite.io/v1';
+const APPWRITE_PROJECT='6b1142210007dec45dd9';
+const APPWRITE_DATABASE='6b1142d60036f63c0be5';
+const APPWRITE_PROFILE_TABLE='vaylo2027';
+
+let appwriteClient=null;
+let appwriteAccount=null;
+let appwriteTables=null;
+let authUser=null;
+
+try{
+ if(window.Appwrite){
+  appwriteClient=new Appwrite.Client();
+  appwriteClient
+   .setEndpoint(APPWRITE_ENDPOINT)
+   .setProject(APPWRITE_PROJECT);
+
+  appwriteAccount=new Appwrite.Account(appwriteClient);
+  appwriteTables=new Appwrite.TablesDB(appwriteClient);
+ }
+}catch(error){
+ console.error('Appwrite initialization error:',error);
+}
+/* ===== APPWRITE SOZLAMALARI TUGADI ===== */
+
 const catalog=[
  {type:'house',name:'Kichik uy',icon:'🏠',price:300,income:2,business:false},
  {type:'villa',name:'Zamonaviy villa',icon:'🏡',price:700,income:6,business:false},
@@ -207,6 +266,176 @@ function readWorld(){
  }catch{return fresh()}
 }
 let world=readWorld();
+
+/* ===== APPWRITE AUTH FUNKSIYALARI ===== */
+function authMessage(message){
+ const el=$('authStatus');
+ if(el)el.textContent=message;
+}
+
+function authBusy(busy){
+ $('registerBtn').disabled=busy;
+ $('loginBtn').disabled=busy;
+}
+
+function renderAuth(){
+ if(!appwriteAccount){
+  $('authForm').style.display='block';
+  $('authSigned').style.display='none';
+  authMessage('Appwrite SDK yuklanmadi. Internet aloqasini tekshiring.');
+  return;
+ }
+
+ if(authUser){
+  $('authForm').style.display='none';
+  $('authSigned').style.display='block';
+  $('authUserLabel').textContent=authUser.email||authUser.name||'VAYLO foydalanuvchisi';
+  authMessage('🟢 VAYLO hisobingizga muvaffaqiyatli kirdingiz.');
+ }else{
+  $('authForm').style.display='block';
+  $('authSigned').style.display='none';
+  authMessage('Email va parolingiz orqali hisob yarating yoki kiring.');
+ }
+}
+
+async function saveCloudProfile(user){
+ try{
+  await appwriteTables.createRow({
+   databaseId:APPWRITE_DATABASE,
+   tableId:APPWRITE_PROFILE_TABLE,
+   rowId:Appwrite.ID.unique(),
+   data:{
+    username:String(user.name||world.name||'VAYLO foydalanuvchisi').slice(0,24),
+    email:user.email,
+    balance:Math.floor(world.money),
+    created_at:new Date().toISOString()
+   }
+  });
+  return true;
+ }catch(error){
+  console.error('Profil jadvaliga yozish xatosi:',error);
+  return false;
+ }
+}
+
+async function registerVaylo(){
+ if(!appwriteAccount){authMessage('Appwrite bilan ulanish yo‘q. SDK va internetni tekshiring.');return}
+
+ const name=$('authName').value.trim();
+ const email=$('authEmail').value.trim();
+ const password=$('authPassword').value;
+
+ if(!name){authMessage('Ismingizni kiriting.');return}
+ if(!email){authMessage('Email manzilingizni kiriting.');return}
+ if(password.length<8){authMessage('Parol kamida 8 ta belgidan iborat bo‘lishi kerak.');return}
+
+ authBusy(true);
+ authMessage('Hisob yaratilmoqda...');
+
+ try{
+  await appwriteAccount.create({
+   userId:Appwrite.ID.unique(),
+   email:email,
+   password:password,
+   name:name
+  });
+
+  await appwriteAccount.createEmailPasswordSession({
+   email:email,
+   password:password
+  });
+
+  authUser=await appwriteAccount.get();
+  world.name=name.slice(0,24);
+  persist();
+  renderAll();
+
+  const saved=await saveCloudProfile(authUser);
+  renderAuth();
+
+  if(saved){
+   authMessage('✅ Hisob yaratildi va profil ma’lumotlari saqlandi.');
+  }else{
+   authMessage('Hisob yaratildi, lekin profil jadvaliga yozilmadi. Appwrite jadval ruxsatlarini tekshirish kerak.');
+  }
+
+  $('authPassword').value='';
+  notify('VAYLO hisobingiz yaratildi!');
+ }catch(error){
+  console.error('Register error:',error);
+  authMessage('Xatolik: '+(error.message||'Hisob yaratilmadi.'));
+ }finally{
+  authBusy(false);
+ }
+}
+
+async function loginVaylo(){
+ if(!appwriteAccount){authMessage('Appwrite bilan ulanish yo‘q. SDK va internetni tekshiring.');return}
+
+ const email=$('authEmail').value.trim();
+ const password=$('authPassword').value;
+
+ if(!email){authMessage('Email manzilingizni kiriting.');return}
+ if(!password){authMessage('Parolingizni kiriting.');return}
+
+ authBusy(true);
+ authMessage('Hisobga kirilmoqda...');
+
+ try{
+  await appwriteAccount.createEmailPasswordSession({
+   email:email,
+   password:password
+  });
+
+  authUser=await appwriteAccount.get();
+
+  if(authUser.name){
+   world.name=String(authUser.name).slice(0,24);
+   persist();
+  }
+
+  renderAll();
+  renderAuth();
+  $('authPassword').value='';
+  notify('VAYLO hisobiga kirdingiz!');
+ }catch(error){
+  console.error('Login error:',error);
+  authMessage('Kirish xatosi: '+(error.message||'Email yoki parol noto‘g‘ri.'));
+ }finally{
+  authBusy(false);
+ }
+}
+
+async function logoutVaylo(){
+ if(!appwriteAccount)return;
+
+ try{
+  await appwriteAccount.deleteSession({sessionId:'current'});
+  authUser=null;
+  renderAuth();
+  notify('Hisobdan chiqdingiz.');
+ }catch(error){
+  console.error('Logout error:',error);
+  authMessage('Hisobdan chiqishda xatolik: '+(error.message||''));
+ }
+}
+
+async function checkVayloAuth(){
+ if(!appwriteAccount){
+  renderAuth();
+  return;
+ }
+
+ try{
+  authUser=await appwriteAccount.get();
+ }catch{
+  authUser=null;
+ }
+
+ renderAuth();
+}
+/* ===== APPWRITE AUTH FUNKSIYALARI TUGADI ===== */
+
 /* ===== Onlayn umumiy shahar ===== */
 const MAXB=16;
 const PEOPLE={house:[4,0],villa:[8,0],shop:[0,6],restaurant:[0,10],factory:[0,30],tower:[40,0]};
@@ -348,7 +577,25 @@ function renderProfile(){
  $('nameInput').value=world.name;$('profileMoney').textContent=world.money+' ◈';
  $('profileCount').textContent=world.buildings.length;$('profileLevel').textContent=level();$('profileBoost').textContent=world.boost+'/5';
 }
-function saveName(){world.name=$('nameInput').value.trim().slice(0,24);persist();renderProfile();notify('Profil saqlandi')}
+async function saveName(){
+ world.name=$('nameInput').value.trim().slice(0,24);
+ persist();
+ renderProfile();
+
+ if(authUser&&appwriteAccount&&world.name){
+  try{
+   await appwriteAccount.updateName({name:world.name});
+   authUser=await appwriteAccount.get();
+   renderAuth();
+  }catch(error){
+   console.error('Name update error:',error);
+   notify('Ism mahalliy saqlandi, hisob nomi yangilanmadi.');
+   return;
+  }
+ }
+
+ notify('Profil saqlandi');
+}
 function renderAll(){
  const c=world.buildings.length,b=bizCount(),l=level();
  $('topMoney').textContent=world.money;
@@ -391,7 +638,7 @@ function answer(n){
  $('answers').innerHTML='<button class="btn" onclick="newQuestion()">Keyingi savol</button>';
 }
 
-/* Social postlar faqat shu brauzerda */
+/* Social postlar faqat shu brauzer */
 function readPosts(){try{const p=JSON.parse(localStorage.getItem(POSTS)||'[]');return Array.isArray(p)?p:[]}catch{return []}}
 function writePosts(p){try{localStorage.setItem(POSTS,JSON.stringify(p.slice(0,100)));return true}catch{notify('Postni saqlab bo‘lmadi');return false}}
 function addPost(){
@@ -433,7 +680,6 @@ function renderPosts(){
   const trunkMat=M(0x7a5539),leafMat=M(0x3f9d5b),leaf2=M(0x58b868);
   const keep=new Set([glass,cap,trunkMat,leafMat,leaf2]);
 
-  /* Orol: har bir o‘yinchiga 4x4 uchastkali o‘z mahallasi */
   const S=6,PITCH=30;
   const island=new THREE.Group();scene.add(island);
   const baseGroup=new THREE.Group();island.add(baseGroup);
@@ -473,7 +719,6 @@ function renderPosts(){
    sp.scale.set(10,2.5,1);sp.renderOrder=5;return sp;
   }
 
-  /* Bulutlar */
   const clouds=[],cloudMat=M(0xffffff,{emissive:0xffffff,emissiveIntensity:.35,roughness:1});
   [[-50,-13,-25],[15,-16,40],[45,-11,-30],[-30,-18,35]].forEach(([x,y,z])=>{
    const c=new THREE.Group();
@@ -481,7 +726,6 @@ function renderPosts(){
    c.position.set(x,y,z);scene.add(c);clouds.push(c);
   });
 
-  /* Bino */
   function building(type,w,h,d,color){
    const g=new THREE.Group();
    mk(new THREE.BoxGeometry(w,h,d),M(color),0,h/2,0,g);
@@ -523,9 +767,9 @@ function renderPosts(){
    });
    status.textContent=`${ps.length} ta mahalla · ${ps.reduce((a,p)=>a+p.buildings.length,0)} ta bino. Orolni aylantiring.`;
   }
+
   window.syncVayloCity=syncBuildings;syncBuildings();
 
-  /* Kamera: izometrik (orthographic) */
   let azimuth=.785,elevation=.62,zoom=1,fit=1,drag=false,touched=false,lastX=0,lastY=0;
   function placeCamera(){
    camera.position.set(Math.sin(azimuth)*90*Math.cos(elevation),Math.sin(elevation)*90,Math.cos(azimuth)*90*Math.cos(elevation));
@@ -563,7 +807,6 @@ function renderPosts(){
    e.preventDefault();zoom=Math.max(.6,Math.min(2.4,zoom*(1-e.deltaY*.001)));placeCamera();
   },{passive:false});
 
-  /* Kun / tun */
   let night=false;
   window.toggleNight=()=>{
    night=!night;
@@ -587,7 +830,9 @@ function renderPosts(){
  }
 })();
 
-renderAll();goOnline();
+renderAll();
+goOnline();
+checkVayloAuth();
 </script>
 </body>
 </html>
