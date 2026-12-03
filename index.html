@@ -226,12 +226,12 @@ try{
 }catch(error){console.error('Appwrite initialization:',error)}
 
 const catalog=[
- {type:'house',name:'Kichik uy',icon:'🏠',price:300,income:2,business:false},
- {type:'villa',name:'Zamonaviy villa',icon:'🏡',price:700,income:6,business:false},
- {type:'shop',name:'Do‘kon',icon:'🏪',price:500,income:10,business:true},
- {type:'restaurant',name:'Restoran',icon:'🍽️',price:800,income:18,business:true},
- {type:'factory',name:'Zavod',icon:'🏭',price:2500,income:40,business:true},
- {type:'tower',name:'Baland bino',icon:'🏢',price:1600,income:30,business:false}
+ {type:'house',name:'Kichik uy',icon:'🏠',price:100000,income:2,business:false},
+ {type:'villa',name:'Zamonaviy villa',icon:'🏡',price:150000,income:6,business:false},
+ {type:'shop',name:'Do‘kon',icon:'🏪',price:400000,income:10,business:true},
+ {type:'restaurant',name:'Restoran',icon:'🍽️',price:800000,income:18,business:true},
+ {type:'factory',name:'Zavod',icon:'🏭',price:1000000,income:40,business:true},
+ {type:'tower',name:'Baland bino',icon:'🏢',price:900000,income:30,business:false}
 ];
 const SYN={house:.05,villa:.08,shop:.08,restaurant:.1,factory:.15,tower:.1};
 const fresh=()=>({money:600,buildings:[],name:'',lastIncome:Date.now(),boost:0,streak:0,daily:0,joined:Date.now()});
@@ -626,8 +626,8 @@ function collectIncome(){
  persist();renderAll();$('incomeLabel').textContent='+'+amount+' ◈';notify('Daromad: +'+amount+' ◈');
 }
 function renderCity(){
- $('buildOptions').innerHTML=catalog.map((p,i)=>`<div class="card build-card"><div class="icon">${p.icon}</div><h3>${p.name}</h3><div class="price">${p.price} ◈</div><p>Daromad: ${p.income} ◈/daqiqa · shu turdagi har bir keyingi bino +${Math.round(SYN[p.type]*100)}%</p><button class="btn" onclick="buy(${i})" ${world.money<p.price?'disabled':''}>Sotib olish</button></div>`).join('');
- $('buildingList').innerHTML=world.buildings.length?world.buildings.map(b=>`<div class="list"><b>${b.icon} ${safe(b.name)}</b><span class="muted">${b.price} ◈</span></div>`).reverse().join(''):'<p class="muted">Hozircha binolar yo‘q. Birinchi uyingizni quring.</p>';
+ $('buildOptions').innerHTML=catalog.map((p,i)=>`<div class="card build-card"><div class="icon">${p.icon}</div><h3>${p.name}</h3><div class="price">${p.price.toLocaleString('uz-UZ')} ◈</div><p>Daromad: ${p.income} ◈/daqiqa · shu turdagi har bir keyingi bino +${Math.round(SYN[p.type]*100)}%</p><button class="btn" onclick="buy(${i})" ${world.money<p.price?'disabled':''}>Sotib olish</button></div>`).join('');
+ $('buildingList').innerHTML=world.buildings.length?world.buildings.map(b=>`<div class="list"><b>${b.icon} ${safe(b.name)}</b><span class="muted">${b.price.toLocaleString('uz-UZ')} ◈</span></div>`).reverse().join(''):'<p class="muted">Hozircha binolar yo‘q. Birinchi uyingizni quring.</p>';
  tickIncome();
 }
 function tickIncome(){
@@ -641,7 +641,7 @@ function renderMarket(){
  const cost=500*(world.boost+1),max=world.boost>=5;
  $('boostInfo').textContent=`Har bir daraja barcha bizneslar daromadini +20% oshiradi. Hozir: ${world.boost}/5.`+(max?'':` Narxi: ${cost} ◈`);
  $('boostBtn').disabled=max||world.money<cost;$('boostBtn').textContent=max?'Maksimal':'Sotib olish';
- $('sellList').innerHTML=world.buildings.length?world.buildings.map((b,i)=>`<div class="list"><b>${b.icon} ${safe(b.name)}</b><button class="btn secondary sm" onclick="sell(${i})">Sotish · ${Math.floor(b.price*.6)} ◈</button></div>`).reverse().join(''):'<p class="muted">Sotiladigan binolar yo‘q.</p>';
+ $('sellList').innerHTML=world.buildings.length?world.buildings.map((b,i)=>`<div class="list"><b>${b.icon} ${safe(b.name)}</b><button class="btn secondary sm" onclick="sell(${i})">Sotish · ${Math.floor(b.price*.6).toLocaleString('uz-UZ')} ◈</button></div>`).reverse().join(''):'<p class="muted">Sotiladigan binolar yo‘q.</p>';
 }
 function renderProfile(){
  $('nameInput').value=world.name;$('profileMoney').textContent=world.money+' ◈';
