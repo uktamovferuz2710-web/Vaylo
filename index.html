@@ -53,6 +53,8 @@ input:focus{border-color:var(--green)}
 .bar{height:8px;border-radius:8px;background:#0b1420;overflow:hidden;margin:6px 0}.bar i{display:block;height:100%;background:var(--green);transition:width .3s}
 #toast{position:fixed;z-index:30;bottom:25px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#dffff0;color:#10261b;padding:12px 18px;border-radius:12px;font-weight:800;transition:.2s;max-width:90vw;text-align:center}
 #toast.show{opacity:1;transform:translate(-50%,0)}
+select{width:100%;padding:13px;border:1px solid var(--line);border-radius:10px;background:#0b1420;color:#fff;margin:8px 0 14px}
+label{font-size:13px;color:var(--muted)}
 .mobile{display:none}
 @media(max-width:850px){aside{width:180px}.grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:620px){
@@ -70,7 +72,7 @@ input:focus{border-color:var(--green)}
 <body>
 <header>
  <div class="logo">VAYLO<span>.</span></div>
- <div class="balance">◈ <span id="topMoney">600</span></div>
+ <div class="balance">◈ <span id="topMoney">30 000</span></div>
 </header>
 <div class="layout">
 <aside>
@@ -78,6 +80,7 @@ input:focus{border-color:var(--green)}
  <button class="nav" data-page="city">🌆 &nbsp; VAYLO Life</button>
  <button class="nav" data-page="games">🎮 &nbsp; Games Zone</button>
  <small>JAMIYAT</small>
+ <button class="nav" data-page="rank">🏆 &nbsp; Reyting</button>
  <button class="nav" data-page="social">◎ &nbsp; Social</button>
  <button class="nav" data-page="market">◇ &nbsp; Market</button>
  <small>SHAXSIY</small>
@@ -92,9 +95,9 @@ input:focus{border-color:var(--green)}
   <div class="row"><button class="btn" onclick="showPage('city')">Shahrimga kirish →</button><button class="btn secondary" id="dailyBtn" onclick="claimDaily()">🎁 Kunlik bonus</button></div>
  </div>
  <div class="stats">
-  <div class="stat"><small>Balans</small><strong id="homeMoney">600 ◈</strong></div>
+  <div class="stat"><small>Balans</small><strong id="homeMoney">1000 ◈</strong></div>
   <div class="stat"><small>Binolar</small><strong id="homeCount">0</strong></div>
-  <div class="stat"><small>Bizneslar</small><strong id="homeBusiness">0</strong></div>
+  <div class="stat"><small>Daromad/daq</small><strong id="homeBusiness">0</strong></div>
   <div class="stat"><small>Daraja</small><strong id="homeLevel">1</strong></div>
  </div>
  <div class="head"><h2>Olamni kashf et</h2></div>
@@ -108,9 +111,9 @@ input:focus{border-color:var(--green)}
 <section class="page" id="page-city">
  <h1>VAYLO Life</h1><p class="muted">Shahringni qur. Har bir xarid 3D xaritada paydo bo‘ladi.</p>
  <div class="stats">
-  <div class="stat"><small>Balans</small><strong id="cityMoney">600 ◈</strong></div>
+  <div class="stat"><small>Balans</small><strong id="cityMoney">1000 ◈</strong></div>
   <div class="stat"><small>Binolar</small><strong id="cityCount">0</strong></div>
-  <div class="stat"><small>Biznes</small><strong id="cityBusiness">0</strong></div>
+  <div class="stat"><small>Daromad/daq</small><strong id="cityBusiness">0</strong></div>
   <div class="stat"><small>Daraja</small><strong id="cityLevel">1</strong></div>
  </div>
  <div class="card" style="margin-bottom:14px"><div class="row" style="justify-content:space-between"><b id="onlineStatus">⏳ Ulanmoqda...</b><span class="muted" id="cityPop"></span></div><div id="board"></div></div>
@@ -121,6 +124,7 @@ input:focus{border-color:var(--green)}
  </div>
  <div id="cityStatus" class="muted" style="font-size:12px;margin-top:8px">3D shahar yuklanmoqda...</div>
  <div class="head"><h2>Qurilish markazi</h2></div>
+ <div class="row" id="catTabs" style="margin-bottom:14px"></div>
  <div class="grid" id="buildOptions"></div>
  <div class="head"><h2>Mening obyektlarim</h2></div>
  <div class="card" id="buildingList"></div>
@@ -147,8 +151,19 @@ input:focus{border-color:var(--green)}
 
 <section class="page" id="page-market">
  <h1>VAYLO Market</h1><p class="muted">Binolarni soting yoki daromadni oshiruvchi yangilanishlar sotib oling.</p>
- <div class="card" style="max-width:650px;margin-bottom:14px"><div class="icon">⚡</div><h3>Biznes boosti</h3><p id="boostInfo"></p><button class="btn" id="boostBtn" onclick="buyBoost()">Sotib olish</button></div>
- <div class="card" style="max-width:650px"><div class="icon">🛍️</div><h3>Binolarni sotish</h3><p>Sotilganda narxning 60% qaytariladi.</p><div id="sellList"></div></div>
+ <div class="card" style="max-width:650px;margin-bottom:14px"><div class="icon">🤝</div><h3>Odamlar o‘rtasida savdo</h3><p>Pul yuborish yoki binoni boshqa o‘yinchiga narxga sotish. Hisobga kirgan bo‘lish kerak.</p>
+  <label for="tradeTo">Kimga</label><select id="tradeTo"></select>
+  <label for="tradeAmount">Summa yoki narx (◈)</label><input id="tradeAmount" type="number" min="1" placeholder="Masalan: 5000">
+  <button class="btn" onclick="sendMoney()">💸 Pul yuborish</button>
+  <label for="tradeBuilding" style="display:block;margin-top:14px">Sotiladigan bino</label><select id="tradeBuilding"></select>
+  <button class="btn secondary" onclick="offerBuilding()">🏠 Binoni shu narxga sotish</button>
+  <div id="offers" style="margin-top:14px"></div></div>
+ <div class="card" style="max-width:650px"><div class="icon">🛍️</div><h3>Binolarni sotish</h3><p>Sotilganda narxning 60% qaytariladi.</p><div id="sellList" style="max-height:340px;overflow:auto"></div></div>
+</section>
+
+<section class="page" id="page-rank">
+ <h1>🏆 Global reyting</h1><p class="muted">Eng boy o‘yinchilar (pul + binolar qiymati). “Ko‘rish” tugmasi bilan ularning shahrini ko‘ring.</p>
+ <div class="card" id="rankList"></div>
 </section>
 
 <section class="page" id="page-profile">
@@ -157,32 +172,17 @@ input:focus{border-color:var(--green)}
   <div class="icon" style="font-size:42px">👤</div>
   <label for="nameInput">Isming</label><input id="nameInput" maxlength="24" placeholder="Ismingni yoz">
   <button class="btn" onclick="saveName()">Saqlash</button>
-  <div class="list"><span class="muted">Balans</span><b id="profileMoney">600 ◈</b></div>
+  <div class="list"><span class="muted">Balans</span><b id="profileMoney">1000 ◈</b></div>
   <div class="list"><span class="muted">Obyektlar</span><b id="profileCount">0</b></div>
   <div class="list"><span class="muted">Daraja</span><b id="profileLevel">1</b></div>
-  <div class="list"><span class="muted">Biznes boosti</span><b id="profileBoost">0</b></div>
-  <p class="muted" style="font-size:12px">VAYLO hisobingizga kiring yoki yangi hisob yarating.</p>
-  <div class="card" style="margin:14px 0;background:#0b1420">
-   <h3>🔐 VAYLO hisob</h3>
-   <div id="authForm">
-    <label for="authName">Ismingiz</label>
-    <input id="authName" maxlength="24" placeholder="Ismingiz">
-    <label for="authEmail">Email</label>
-    <input id="authEmail" type="email" placeholder="example@gmail.com" autocomplete="email">
-    <label for="authPassword">Parol</label>
-    <input id="authPassword" type="password" placeholder="Kamida 8 ta belgi" autocomplete="current-password">
-    <div class="row">
-     <button class="btn" id="registerBtn" onclick="registerVaylo()">Hisob yaratish</button>
-     <button class="btn secondary" id="loginBtn" onclick="loginVaylo()">Kirish</button>
-    </div>
-   </div>
-   <div id="authSigned" style="display:none">
-    <p class="muted">Tizimga kirilgan hisob:</p>
-    <b id="authUserLabel"></b>
-    <div style="margin-top:14px"><button class="btn danger" onclick="logoutVaylo()">Hisobdan chiqish</button></div>
-   </div>
-   <p id="authStatus" class="muted" style="font-size:12px;margin-top:12px">Appwrite bilan ulanish kutilmoqda...</p>
-  </div>
+  <div class="list"><span class="muted">Boylik</span><b id="profileWealth">0</b></div>
+  <div class="card" style="margin:14px 0;background:#0b1420"><h3>🔐 VAYLO hisob</h3>
+   <div id="authForm"><label for="authName">Ismingiz</label><input id="authName" maxlength="24" placeholder="Ismingiz">
+    <label for="authEmail">Email</label><input id="authEmail" type="email" placeholder="example@gmail.com" autocomplete="email">
+    <label for="authPassword">Parol</label><input id="authPassword" type="password" placeholder="Kamida 8 ta belgi" autocomplete="current-password">
+    <div class="row"><button class="btn" id="registerBtn" onclick="registerVaylo()">Hisob yaratish</button><button class="btn secondary" id="loginBtn" onclick="loginVaylo()">Kirish</button></div></div>
+   <div id="authSigned" style="display:none"><p class="muted">Tizimga kirilgan hisob:</p><b id="authUserLabel"></b><div style="margin-top:14px"><button class="btn danger" onclick="logoutVaylo()">Hisobdan chiqish</button></div></div>
+   <p id="authStatus" class="muted" style="font-size:12px;margin-top:12px">Appwrite bilan ulanish kutilmoqda...</p></div>
   <button class="btn danger" onclick="resetWorld()">Dunyoni qayta boshlash</button>
  </div>
 </section>
@@ -192,6 +192,7 @@ input:focus{border-color:var(--green)}
  <button class="active" data-page="home"><span>⌂</span>Asosiy</button>
  <button data-page="city"><span>🌆</span>Shahar</button>
  <button data-page="games"><span>🎮</span>O‘yin</button>
+ <button data-page="rank"><span>🏆</span>Reyting</button>
  <button data-page="market"><span>◇</span>Market</button>
  <button data-page="social"><span>◎</span>Social</button>
  <button data-page="profile"><span>◉</span>Profil</button>
@@ -201,476 +202,365 @@ input:focus{border-color:var(--green)}
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
-const KEY='vaylo-world-v3',POSTS='vaylo-posts-v3',RATE=10,MAXVIEW=36,DAY=864e5;
+const KEY='vaylo-world-v4',POSTS='vaylo-posts-v3',DAY=864e5,MAXB=111,START=30000,SYN=.03;
+const fmt=n=>Math.round(Number(n)||0).toLocaleString('uz-UZ');
 
-/* APPWRITE */
-const APPWRITE_ENDPOINT='https://fra.cloud.appwrite.io/v1';
-const APPWRITE_PROJECT='6b1142210007dec45dd9';
-const APPWRITE_DATABASE='6b1142d60036f63c0be5';
-const APPWRITE_PROFILE_TABLE='vaylo2027';
-const APPWRITE_PLAYERS_TABLE='players';
-
-let appwriteClient=null,appwriteAccount=null,appwriteTables=null,authUser=null;
-let realtimeUnsubscribe=null;
-let heartbeat=null;
-let syncTimer=null;
-let syncing=false;
-
+/* ===== APPWRITE ===== */
+const AW={ep:'https://fra.cloud.appwrite.io/v1',project:'6b1142210007dec45dd9',db:'6b1142d60036f63c0be5',profiles:'vaylo2027',players:'players',transfers:'transfers'};
+let appwriteClient=null,appwriteAccount=null,tdb=null,authUser=null,unsub=[],heartbeat=null,syncTimer=null,syncing=false,tBusy=false;
 try{
  if(window.Appwrite){
-  appwriteClient=new Appwrite.Client();
-  appwriteClient.setEndpoint(APPWRITE_ENDPOINT).setProject(APPWRITE_PROJECT);
+  appwriteClient=new Appwrite.Client().setEndpoint(AW.ep).setProject(AW.project);
   appwriteAccount=new Appwrite.Account(appwriteClient);
-  appwriteTables=new Appwrite.TablesDB(appwriteClient);
+  tdb=new Appwrite.TablesDB(appwriteClient);
  }
-}catch(error){console.error('Appwrite initialization:',error)}
+}catch(e){console.error('Appwrite init:',e)}
 
-const catalog=[
- {type:'house',name:'Kichik uy',icon:'🏠',price:100000,income:100,business:false},
- {type:'villa',name:'Zamonaviy villa',icon:'🏡',price:150000,income:6,business:false},
- {type:'shop',name:'Do‘kon',icon:'🏪',price:400000,income:100,business:true},
- {type:'restaurant',name:'Restoran',icon:'🍽️',price:800000,income:180,business:true},
- {type:'factory',name:'Zavod',icon:'🏭',price:1000000,income:10000,business:true},
-{type:'tower',name:'Baland bino',icon:'🏢',price:900000,income:350,business:false},
-{type:'school',name:'Maktab',icon:'🏫',price:500000,income:900,business:false},
-];
-const SYN={house:.05,villa:.08,shop:.08,restaurant:.1,factory:.15,tower:.1};
-const fresh=()=>({money:2000000,buildings:[],name:'',lastIncome:Date.now(),boost:0,streak:0,daily:0,joined:Date.now()});
+/* ===== BINOLAR KATALOGI (110 tur) ===== */
+const RAW="R:Chodir,R:Kulba,R:Kichik uy,R:Hovli uy,R:Ikki qavatli uy,R:Dacha,R:Taunxaus,R:Dupleks,R:Zamonaviy uy,R:Villa,R:Qasr-villa,R:Kottej,R:Mehmon uyi,R:Yotoqxona,R:Xostel,R:4 qavatli uy,R:9 qavatli uy,R:12 qavatli uy,R:Rezidensiya,R:Penthaus,R:16 qavatli uy,R:Baland turar-joy,R:Osmono‘par turar-joy,R:Bog‘li saroy,"+
+"C:Gul do‘koni,C:Non do‘koni,C:Mevafurush,C:Oziq-ovqat do‘koni,C:Kiyim do‘koni,C:Dorixona,C:Kitob do‘koni,C:Qahvaxona,C:Choyxona,C:Oshxona,C:Restoran,C:Fast-fud,C:Pitseriya,C:Konditerskiy,C:Sartaroshxona,C:Avtomoyka,C:Yoqilg‘i shaxobchasi,C:Supermarket,C:Savdo markazi,C:Mehmonxona,C:Biznes markaz,C:Kinoteatr,C:Fitnes klub,C:Bank,C:Ofis minorasi,C:Mega mol,C:Savdo kompleksi,C:Besh yulduzli mehmonxona,"+
+"I:Ustaxona,I:Omborxona,I:Taksopark,I:Tikuvchilik sexi,I:Duradgorlik sexi,I:Non zavodi,I:Sut zavodi,I:Mebel fabrikasi,I:Matbaa,I:Plastmassa zavodi,I:Metall zavodi,I:Kimyo zavodi,I:Avtomobil zavodi,I:Elektronika zavodi,I:Tegirmon,I:Issiqxona majmuasi,I:Fermer xo‘jaligi,I:Don ombori,I:Quyosh elektrostansiyasi,I:Shamol elektrostansiyasi,I:Issiqlik elektrostansiyasi,I:Neft qayta ishlash,I:Logistika markazi,I:Konteyner terminali,"+
+"P:Bog‘cha,P:Maktab,P:Litsey,P:Kollej,P:Universitet,P:Kutubxona,P:Poliklinika,P:Shifoxona,P:Tez yordam,P:Yong‘in qismi,P:Politsiya bo‘limi,P:Pochta,P:Masjid,P:Muzey,P:Teatr,P:Stadion,P:Sport majmuasi,P:Suzish havzasi,P:Park-bog‘,P:Vokzal,P:Aeroport,P:Texnopark,P:Ilmiy markaz,P:Hokimiyat,"+
+"L:Haykal,L:Favvora maydoni,L:Ark darvoza,L:Minora,L:Mavzoley,L:Madrasa,L:Observatoriya,L:Televizor minorasi,L:Kosmodrom,L:Yodgorlik majmuasi";
+const CATS={R:{g:1.25,base:4000,rate:.0007,icon:'🏠'},C:{g:1.22,base:6000,rate:.0011,icon:'🏪'},I:{g:1.26,base:15000,rate:.0013,icon:'🏭'},P:{g:1.25,base:12000,rate:.0006,icon:'🏛️'},L:{g:1.5,base:200000,rate:.0004,icon:'🗼'}};
+const CATN={R:'🏠 Uylar',C:'🏪 Savdo',I:'🏭 Sanoat',P:'🏛️ Xizmat',L:'🗼 Yodgorlik'};
+const catalog=[];
+{const cnt={};RAW.split(',').forEach(s=>{
+ const [c,name]=s.split(':'),K=CATS[c],j=cnt[c]=(cnt[c]??-1)+1;
+ const p=Math.round(K.base*Math.pow(K.g,j)),m=10**(String(p).length-2),price=Math.round(p/m)*m;
+ catalog.push({id:catalog.length,cat:c,j,name,icon:K.icon,price,income:Math.round(price*K.rate*100)/100});
+})}
+const validIdx=i=>Number.isInteger(i)&&i>=0&&i<catalog.length;
 
+/* ===== DUNYO HOLATI ===== */
+const fresh=()=>({money:START,buildings:[],name:'',lastIncome:Date.now(),streak:0,daily:0,joined:Date.now()});
 function readWorld(){
  try{
   const v=JSON.parse(localStorage.getItem(KEY)||'null');if(!v)return fresh();
-  const num=(x,d,min=0)=>Number.isFinite(x)&&x>=min?x:d;
-  const buildings=(Array.isArray(v.buildings)?v.buildings:[]).map(x=>{
-   const c=catalog.find(c=>c.type===x?.type);
-   return c?{...c,id:x.id||Date.now()+Math.random(),created:x.created||Date.now()}:null;
-  }).filter(Boolean);
-  return {money:Math.floor(num(v.money,600)),buildings,name:typeof v.name==='string'?v.name.slice(0,24):'',
-   lastIncome:num(Number(v.lastIncome),Date.now(),1),boost:Math.min(5,Math.floor(num(v.boost,0))),
-   streak:Math.floor(num(v.streak,0)),daily:num(Number(v.daily),0),joined:num(Number(v.joined),Date.now(),1)};
+  const n=(x,d)=>Number.isFinite(x)&&x>=0?x:d;
+  return {money:Math.floor(n(v.money,START)),buildings:(Array.isArray(v.buildings)?v.buildings:[]).filter(validIdx).slice(0,MAXB),
+   name:typeof v.name==='string'?v.name.slice(0,24):'',lastIncome:n(Number(v.lastIncome),Date.now()),
+   streak:Math.floor(n(v.streak,0)),daily:n(Number(v.daily),0),joined:n(Number(v.joined),Date.now())};
  }catch{return fresh()}
 }
 let world=readWorld();
-
-/* YORDAMCHI */
+function persist(sync=true){
+ try{localStorage.setItem(KEY,JSON.stringify(world))}catch{notify('Brauzer xotirasiga saqlab bo‘lmadi')}
+ if(sync)pushOnline();
+}
 function notify(msg){
  const el=$('toast');el.textContent=msg;el.classList.add('show');
- clearTimeout(notify.timer);notify.timer=setTimeout(()=>el.classList.remove('show'),2500);
+ clearTimeout(notify.timer);notify.timer=setTimeout(()=>el.classList.remove('show'),2800);
 }
-function safe(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-const bizCount=()=>world.buildings.filter(b=>b.business).length;
-const level=()=>1+Math.floor(world.buildings.length/3);
-const rate=()=>RATE*(1+.2*world.boost);
-const perMin=()=>{
- const cnt={};for(const b of world.buildings)cnt[b.type]=(cnt[b.type]||0)+1;
- let t=0;
- for(const [type,n] of Object.entries(cnt)){const c=catalog.find(x=>x.type===type);if(c)t+=c.income*n*(1+SYN[type]*(n-1))}
- return Math.floor(t*(1+.2*world.boost));
-};
-const incomeCap=()=>Math.max(1000,perMin()*120);
-function pending(){
- if(!world.buildings.length)return 0;
- return Math.min(Math.floor((Date.now()-world.lastIncome)/60000*perMin()),incomeCap());
+const safe=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const level=()=>1+Math.floor(world.buildings.length/10);
+const wealth=(w=world)=>Math.floor(w.money+w.buildings.reduce((a,i)=>a+catalog[i].price,0));
+function perMin(list=world.buildings){
+ const c={};for(const i of list)c[i]=(c[i]||0)+1;
+ let t=0;for(const [i,n] of Object.entries(c))t+=catalog[i].income*n*(1+SYN*(n-1));
+ return Math.round(t*100)/100;
+}
+function census(list){
+ let r=0,j=0;
+ for(const i of list){const b=catalog[i],k=b.j;if(b.cat==='R')r+=3+k*2;else j+=({C:3+k*2,I:8+k*4,P:6+k*3,L:4+k*2})[b.cat]}
+ return{r,j};
+}
+const incomeCap=()=>Math.max(500,Math.floor(perMin()*180));
+const pending=()=>world.buildings.length?Math.min(Math.floor((Date.now()-world.lastIncome)/6e4*perMin()),incomeCap()):0;
+
+/* ===== ONLAYN ===== */
+const online={on:false,me:null,players:[],offers:[],status:'⏳ Ulanmoqda...',noExtra:false};
+let viewId=null;
+function viewCity(){
+ if(viewId&&viewId!==online.me){const p=online.players.find(x=>x.id===viewId);if(p)return{name:p.name,buildings:p.buildings,mine:false}}
+ return{name:world.name||'Men',buildings:world.buildings,mine:true};
+}
+function setView(id){viewId=id;window.dispatchEvent(new Event('vaylo-city-updated'));renderBoard();showPage('city')}
+function allPlayers(){
+ const list=online.players.filter(p=>p.id!==online.me);
+ if(online.me)list.push({id:online.me,name:world.name||'Men',buildings:world.buildings,income:perMin(),wealth:wealth(),mine:true});
+ return list.sort((a,b)=>b.wealth-a.wealth);
+}
+function renderBoard(){
+ if(!$('board'))return;
+ const ps=allPlayers(),v=viewCity(),c=census(v.buildings);
+ $('onlineStatus').textContent=online.status;
+ $('cityPop').textContent=`🏙 ${safe(v.name)} · 🏢 ${v.buildings.length}/${MAXB} · 👥 ${fmt(c.r)} aholi · 💼 ${fmt(c.j)} ish o‘rni`;
+ const rows=(n,full)=>ps.slice(0,n).map((p,i)=>`<div class="list"><span>${i+1}. ${safe(p.name)}${p.mine?' (siz)':''}</span><span class="muted">💎 ${fmt(p.wealth)} · 🏢 ${p.buildings.length} · ◈${fmt(p.income)}/daq</span><button class="btn secondary sm" onclick="setView(${p.mine?'null':`'${safe(p.id)}'`})">👁 Ko‘rish</button></div>`).join('')||'<p class="muted">Hozircha o‘yinchilar yo‘q.</p>';
+ $('board').innerHTML='<b>🏆 Global reyting (top 5)</b>'+rows(5);
+ if($('rankList'))$('rankList').innerHTML=rows(50);
+}
+function renderTrade(){
+ if(!$('tradeTo'))return;
+ const sel=$('tradeTo').value;
+ $('tradeTo').innerHTML=online.players.filter(p=>p.id!==online.me).map(p=>`<option value="${safe(p.id)}">${safe(p.name)}</option>`).join('')||'<option value="">O‘yinchi yo‘q</option>';
+ if(sel)$('tradeTo').value=sel;
+ $('tradeBuilding').innerHTML=world.buildings.map((i,k)=>`<option value="${k}">${safe(catalog[i].name)} (${fmt(catalog[i].price)} ◈)</option>`).join('')||'<option value="">Bino yo‘q</option>';
+ $('offers').innerHTML=online.offers.length?'<b>📨 Sizga kelgan takliflar</b>'+online.offers.map(o=>`<div class="list"><span>${safe(o.senderName)}: ${safe(catalog[o.btype]?.name||'?')} — ${fmt(o.amount)} ◈</span><span class="row"><button class="btn sm" onclick="acceptOffer('${safe(o.$id)}')">Qabul</button><button class="btn danger sm" onclick="declineOffer('${safe(o.$id)}')">Rad</button></span></div>`).join(''):'<p class="muted">Hozircha takliflar yo‘q.</p>';
+}
+const parseB=s=>typeof s==='string'&&s.length&&!s.startsWith('[')?s.split(',').map(Number).filter(validIdx).slice(0,MAXB):[];
+function decodePlayer(r){
+ return{id:r.$id,name:String(r.username||'Nomsiz').slice(0,24),joined:Number(r.joined)||0,level:Number(r.level)||1,
+  income:Number(r.income)||0,wealth:Number(r.wealth)||0,money:Number(r.money),buildings:parseB(r.buildings)};
+}
+function cloudData(extra=true){
+ const d={username:String(world.name||authUser?.name||'Nomsiz').slice(0,24),joined:Number(world.joined)||Date.now(),level:level(),
+  income:Math.floor(perMin()),buildings:world.buildings.join(','),updated:Date.now()};
+ if(extra){d.wealth=wealth();d.money=Math.floor(world.money)}
+ return d;
+}
+async function saveOnline(){
+ if(!online.on||!authUser||syncing)return;
+ syncing=true;
+ const put=async data=>{
+  try{await tdb.updateRow({databaseId:AW.db,tableId:AW.players,rowId:authUser.$id,data})}
+  catch(e){
+   if(e.code!==404)throw e;
+   await tdb.createRow({databaseId:AW.db,tableId:AW.players,rowId:authUser.$id,data,permissions:[
+    Appwrite.Permission.read(Appwrite.Role.any()),Appwrite.Permission.update(Appwrite.Role.user(authUser.$id)),Appwrite.Permission.delete(Appwrite.Role.user(authUser.$id))]});
+  }
+ };
+ try{
+  try{await put(cloudData(!online.noExtra))}
+  catch(e){
+   if(!online.noExtra&&/attribute|structure|column/i.test(e.message||'')){online.noExtra=true;await put(cloudData(false));online.status='⚠️ players jadvaliga wealth va money ustunlarini qo‘shing (reyting uchun)';renderBoard()}
+   else throw e;
+  }
+ }catch(e){console.error('Cloud sync:',e);online.status='⚠️ Sinxronlash xatosi: Appwrite ruxsatlari yoki ustunlarni tekshiring';renderBoard()}
+ finally{syncing=false}
+}
+function pushOnline(){if(!online.on)return;clearTimeout(syncTimer);syncTimer=setTimeout(saveOnline,600)}
+async function loadMyCloudWorld(){
+ try{
+  const r=decodePlayer(await tdb.getRow({databaseId:AW.db,tableId:AW.players,rowId:authUser.$id}));
+  world.name=r.name||world.name;world.joined=r.joined||world.joined;world.buildings=r.buildings;
+  if(Number.isFinite(r.money))world.money=Math.max(0,Math.floor(r.money));
+  world.lastIncome=Date.now();persist(false);renderAll();
+ }catch(e){if(e.code!==404)console.error('Cloud load:',e)}
+}
+async function refreshPlayers(){
+ if(!online.on)return;
+ const base=[Appwrite.Query.limit(100)];
+ try{
+  let res;
+  try{res=await tdb.listRows({databaseId:AW.db,tableId:AW.players,queries:[Appwrite.Query.orderDesc('wealth'),...base]})}
+  catch{res=await tdb.listRows({databaseId:AW.db,tableId:AW.players,queries:base})}
+  online.players=(res.rows||[]).map(decodePlayer);
+  renderBoard();renderTrade();window.dispatchEvent(new Event('vaylo-city-updated'));
+ }catch(e){console.error('Players list:',e);online.status='⚠️ O‘yinchilar ro‘yxatini olishda xatolik';renderBoard()}
 }
 
-/* APPWRITE AUTH */
-function authMessage(message){const el=$('authStatus');if(el)el.textContent=message}
-function authBusy(busy){$('registerBtn').disabled=busy;$('loginBtn').disabled=busy}
+/* ===== SAVDO (pul va bino) ===== */
+const markRow=async(id,data)=>{try{await tdb.updateRow({databaseId:AW.db,tableId:AW.transfers,rowId:id,data});return true}catch{return false}};
+const createTransfer=d=>tdb.createRow({databaseId:AW.db,tableId:AW.transfers,rowId:Appwrite.ID.unique(),
+ data:{sender:online.me,senderName:(world.name||'Nomsiz').slice(0,24),status:'offer',settled:false,created:Date.now(),...d},
+ permissions:[Appwrite.Permission.read(Appwrite.Role.user(d.receiver)),Appwrite.Permission.update(Appwrite.Role.user(d.receiver)),
+  Appwrite.Permission.read(Appwrite.Role.user(online.me)),Appwrite.Permission.update(Appwrite.Role.user(online.me))]});
+async function refreshTransfers(){
+ if(!online.on||tBusy)return;
+ tBusy=true;
+ try{
+  const rows=(await tdb.listRows({databaseId:AW.db,tableId:AW.transfers,queries:[Appwrite.Query.limit(100)]})).rows||[];
+  online.offers=rows.filter(r=>r.receiver===online.me&&r.kind==='building'&&r.status==='offer');
+  for(const r of rows){
+   if(r.receiver===online.me&&r.kind==='money'&&r.status==='offer'){
+    if(await markRow(r.$id,{status:'done'})){world.money+=Math.max(0,Number(r.amount)||0);persist();renderAll();notify(`💸 ${r.senderName} sizga ${fmt(r.amount)} ◈ yubordi`)}
+   }else if(r.sender===online.me&&r.kind==='building'&&!r.settled&&(r.status==='accepted'||r.status==='declined')){
+    if(r.status==='declined'&&world.buildings.length>=MAXB)continue;
+    if(await markRow(r.$id,{settled:true})){
+     if(r.status==='accepted'){world.money+=Math.max(0,Number(r.amount)||0);notify(`🏠 Bino sotildi: +${fmt(r.amount)} ◈`)}
+     else if(validIdx(r.btype)){world.buildings.push(r.btype);notify('Taklif rad etildi, bino qaytdi')}
+     persist();renderAll();window.dispatchEvent(new Event('vaylo-city-updated'));
+    }
+   }
+  }
+  renderTrade();
+ }catch(e){console.error('Transfers:',e)}finally{tBusy=false}
+}
+async function sendMoney(){
+ if(!online.on){notify('Avval hisobingizga kiring');return}
+ const to=$('tradeTo').value,amt=Math.floor(Number($('tradeAmount').value));
+ if(!to){notify('Oluvchini tanlang');return}
+ if(!(amt>0)||amt>world.money){notify('Summa noto‘g‘ri yoki mablag‘ yetarli emas');return}
+ world.money-=amt;persist();renderAll();
+ try{await createTransfer({kind:'money',receiver:to,amount:amt,btype:-1});notify('💸 Pul yuborildi')}
+ catch(e){world.money+=amt;persist();renderAll();notify('Yuborilmadi: '+(e.message||'xatolik'))}
+}
+async function offerBuilding(){
+ if(!online.on){notify('Avval hisobingizga kiring');return}
+ const to=$('tradeTo').value,k=parseInt($('tradeBuilding').value),price=Math.floor(Number($('tradeAmount').value));
+ if(!to||!Number.isInteger(k)||world.buildings[k]===undefined){notify('Oluvchi va binoni tanlang');return}
+ if(!(price>0)){notify('Narxni (summa maydoniga) yozing');return}
+ const idx=world.buildings[k];
+ world.buildings.splice(k,1);persist();renderAll();window.dispatchEvent(new Event('vaylo-city-updated'));
+ try{await createTransfer({kind:'building',receiver:to,amount:price,btype:idx});notify('🏠 Taklif yuborildi')}
+ catch(e){world.buildings.splice(k,0,idx);persist();renderAll();window.dispatchEvent(new Event('vaylo-city-updated'));notify('Yuborilmadi: '+(e.message||'xatolik'))}
+}
+async function acceptOffer(id){
+ const o=online.offers.find(x=>x.$id===id);if(!o)return;
+ if(world.money<o.amount){notify('Mablag‘ yetarli emas');return}
+ if(world.buildings.length>=MAXB){notify('Shaharingizda joy yo‘q');return}
+ if(await markRow(id,{status:'accepted'})){
+  world.money-=o.amount;world.buildings.push(o.btype);persist();renderAll();window.dispatchEvent(new Event('vaylo-city-updated'));
+  notify('🏠 Bino sotib olindi');refreshTransfers();
+ }else notify('Amal bajarilmadi');
+}
+async function declineOffer(id){if(await markRow(id,{status:'declined'}))refreshTransfers()}
 
+/* ===== HISOB (AUTH) ===== */
+function authMessage(m){const e=$('authStatus');if(e)e.textContent=m}
+const authBusy=b=>{$('registerBtn').disabled=b;$('loginBtn').disabled=b};
 function renderAuth(){
- if(!appwriteAccount){
-  $('authForm').style.display='block';$('authSigned').style.display='none';
-  authMessage('Appwrite SDK yuklanmadi. Internet aloqasini tekshiring.');return;
- }
- if(authUser){
-  $('authForm').style.display='none';$('authSigned').style.display='block';
-  $('authUserLabel').textContent=authUser.email||authUser.name||'VAYLO foydalanuvchisi';
-  authMessage('🟢 Hisobingizga kirdingiz. Umumiy shahar sinxronlanmoqda.');
- }else{
-  $('authForm').style.display='block';$('authSigned').style.display='none';
-  authMessage('Email va parolingiz orqali hisob yarating yoki kiring.');
- }
+ if(!appwriteAccount){$('authForm').style.display='block';$('authSigned').style.display='none';authMessage('Appwrite SDK yuklanmadi. Internetni tekshiring.');return}
+ $('authForm').style.display=authUser?'none':'block';$('authSigned').style.display=authUser?'block':'none';
+ if(authUser){$('authUserLabel').textContent=authUser.email||authUser.name||'VAYLO foydalanuvchisi';authMessage('🟢 Hisobingizga kirdingiz.')}
+ else authMessage('Email va parol orqali hisob yarating yoki kiring.');
 }
-
 async function saveCloudProfile(user){
  try{
-  await appwriteTables.createRow({
-   databaseId:APPWRITE_DATABASE,
-   tableId:APPWRITE_PROFILE_TABLE,
-   rowId:Appwrite.ID.unique(),
-   data:{
-    username:String(user.name||world.name||'VAYLO foydalanuvchisi').slice(0,24),
-    email:user.email,
-    balance:Math.floor(world.money),
-    created_at:new Date().toISOString()
-   }
-  });
+  await tdb.createRow({databaseId:AW.db,tableId:AW.profiles,rowId:Appwrite.ID.unique(),
+   data:{username:String(user.name||world.name||'VAYLO foydalanuvchisi').slice(0,24),email:user.email,balance:Math.floor(world.money),created_at:new Date().toISOString()}});
   return true;
- }catch(error){console.error('Profile save error:',error);return false}
+ }catch(e){console.error('Profile save:',e);return false}
 }
-
 async function registerVaylo(){
  if(!appwriteAccount){authMessage('Appwrite bilan aloqa yo‘q.');return}
  const name=$('authName').value.trim(),email=$('authEmail').value.trim(),password=$('authPassword').value;
  if(!name){authMessage('Ismingizni kiriting.');return}
- if(!email){authMessage('Email manzilingizni kiriting.');return}
- if(password.length<8){authMessage('Parol kamida 8 ta belgidan iborat bo‘lishi kerak.');return}
+ if(!email){authMessage('Email kiriting.');return}
+ if(password.length<8){authMessage('Parol kamida 8 ta belgi bo‘lsin.');return}
  authBusy(true);authMessage('Hisob yaratilmoqda...');
  try{
   await appwriteAccount.create({userId:Appwrite.ID.unique(),email,password,name});
   await appwriteAccount.createEmailPasswordSession({email,password});
-  authUser=await appwriteAccount.get();
-  world.name=name.slice(0,24);
-  persist();renderAll();
-  const saved=await saveCloudProfile(authUser);
-  await goOnline();
-  renderAuth();
-  authMessage(saved?'✅ Hisob yaratildi. Umumiy shahar ulandi.':'Hisob yaratildi. Profil jadvaliga yozishda xatolik bo‘ldi.');
-  $('authPassword').value='';
-  notify('VAYLO hisobingiz yaratildi!');
- }catch(error){
-  console.error('Register error:',error);
-  authMessage('Xatolik: '+(error.message||'Hisob yaratilmadi.'));
- }finally{authBusy(false)}
+  authUser=await appwriteAccount.get();world.name=name.slice(0,24);persist(false);renderAll();
+  const saved=await saveCloudProfile(authUser);await goOnline();renderAuth();
+  authMessage(saved?'✅ Hisob yaratildi.':'Hisob yaratildi. Profil jadvaliga yozishda xatolik bo‘ldi.');
+  $('authPassword').value='';notify('VAYLO hisobingiz yaratildi!');
+ }catch(e){console.error(e);authMessage('Xatolik: '+(e.message||'Hisob yaratilmadi.'))}finally{authBusy(false)}
 }
-
 async function loginVaylo(){
  if(!appwriteAccount){authMessage('Appwrite bilan aloqa yo‘q.');return}
  const email=$('authEmail').value.trim(),password=$('authPassword').value;
- if(!email){authMessage('Email manzilingizni kiriting.');return}
- if(!password){authMessage('Parolingizni kiriting.');return}
- authBusy(true);authMessage('Hisobga kirilmoqda...');
+ if(!email||!password){authMessage('Email va parolni kiriting.');return}
+ authBusy(true);authMessage('Kirilmoqda...');
  try{
   await appwriteAccount.createEmailPasswordSession({email,password});
-  authUser=await appwriteAccount.get();
-  if(authUser.name)world.name=String(authUser.name).slice(0,24);
-  persist();renderAll();
-  await goOnline();
-  renderAuth();$('authPassword').value='';
-  notify('VAYLO hisobiga kirdingiz!');
- }catch(error){
-  console.error('Login error:',error);
-  authMessage('Kirish xatosi: '+(error.message||'Email yoki parol noto‘g‘ri.'));
- }finally{authBusy(false)}
+  authUser=await appwriteAccount.get();if(authUser.name)world.name=String(authUser.name).slice(0,24);
+  persist(false);renderAll();await goOnline();renderAuth();$('authPassword').value='';notify('VAYLO hisobiga kirdingiz!');
+ }catch(e){console.error(e);authMessage('Kirish xatosi: '+(e.message||'Email yoki parol noto‘g‘ri.'))}finally{authBusy(false)}
 }
-
 function stopOnline(){
- online.on=false;
- clearInterval(heartbeat);heartbeat=null;
- clearTimeout(syncTimer);syncTimer=null;
- if(realtimeUnsubscribe){try{realtimeUnsubscribe()}catch{}realtimeUnsubscribe=null}
+ online.on=false;clearInterval(heartbeat);heartbeat=null;clearTimeout(syncTimer);syncTimer=null;
+ unsub.forEach(f=>{try{f()}catch{}});unsub=[];
 }
-
 async function logoutVaylo(){
  if(!appwriteAccount)return;
  try{
-  stopOnline();
-  await appwriteAccount.deleteSession({sessionId:'current'});
-  authUser=null;online.me=null;online.players=[];
-  online.status='📴 Hisobdan chiqdingiz';
-  renderAuth();renderBoard();
-  notify('Hisobdan chiqdingiz.');
- }catch(error){
-  console.error('Logout error:',error);
-  authMessage('Hisobdan chiqishda xatolik: '+(error.message||''));
- }
+  stopOnline();await appwriteAccount.deleteSession({sessionId:'current'});
+  authUser=null;online.me=null;online.players=[];online.offers=[];online.status='📴 Hisobdan chiqdingiz';
+  renderAuth();renderBoard();renderTrade();notify('Hisobdan chiqdingiz.');
+ }catch(e){authMessage('Chiqishda xatolik: '+(e.message||''))}
 }
-
 async function checkVayloAuth(){
  if(!appwriteAccount){renderAuth();return}
  try{authUser=await appwriteAccount.get()}catch{authUser=null}
  renderAuth();
- if(authUser)await goOnline();
- else{online.status='🔐 Umumiy shaharga kirish uchun hisobingizga kiring';renderBoard()}
+ if(authUser)await goOnline();else{online.status='🔐 Umumiy shaharga kirish uchun Profil bo‘limida hisobga kiring';renderBoard()}
 }
-
-/* ONLINE PLAYERS */
-const MAXB=16;
-const PEOPLE={house:[4,0],villa:[8,0],shop:[0,6],restaurant:[0,10],factory:[0,30],tower:[40,0]};
-const okType=t=>typeof t==='string'&&Object.prototype.hasOwnProperty.call(PEOPLE,t);
-const online={on:false,me:null,players:[],status:'⏳ Ulanmoqda...'};
-
-function census(types){
- let r=0,j=0;
- for(const t of types){const p=PEOPLE[t];if(p){r+=p[0];j+=p[1]}}
- return{r,j};
-}
-
-function cityPlayers(){
- const list=online.players.filter(p=>p.id!==online.me);
- if(online.me){
-  list.push({id:online.me,name:world.name||'Men',joined:world.joined,
-   buildings:world.buildings.slice(0,MAXB).map(b=>b.type),income:perMin(),mine:true});
- }
- list.sort((a,b)=>(a.joined-b.joined)||String(a.id).localeCompare(String(b.id)));
- return list;
-}
-
-function renderBoard(){
- if(!$('board'))return;
- const ps=cityPlayers();let R=0,J=0;
- ps.forEach(p=>{const c=census(p.buildings);p.r=c.r;p.j=c.j;R+=c.r;J+=c.j});
- $('cityPop').textContent=`👥 ${R} aholi · 💼 ${J} ish o‘rni · 🏘 ${ps.length} mahalla`;
- $('onlineStatus').textContent=online.status;
- $('board').innerHTML=ps.slice().sort((a,b)=>(b.income||0)-(a.income||0)||b.buildings.length-a.buildings.length).slice(0,8).map((p,i)=>
- `<div class="list"><span>${i+1}. ${safe(p.name||'Nomsiz')}${p.mine?' (siz)':''}</span><span class="muted">🏢 ${p.buildings.length} · 👥 ${p.r} · ◈${p.income||0}/daq</span></div>`
- ).join('')||'<p class="muted">Hozircha shaharda boshqa o‘yinchilar yo‘q.</p>';
-}
-
-function cloudData(){
- return{
-  username:String(world.name||authUser?.name||'VAYLO foydalanuvchisi').slice(0,24),
-  joined:Number(world.joined)||Date.now(),
-  level:level(),
-  income:perMin(),
-  buildings:JSON.stringify(world.buildings.slice(0,MAXB).map(b=>b.type)),
-  updated:Date.now()
- };
-}
-
-function decodePlayer(row){
- let buildings=[];
- try{
-  const value=typeof row.buildings==='string'?JSON.parse(row.buildings):row.buildings;
-  if(Array.isArray(value))buildings=value.filter(okType).slice(0,MAXB);
- }catch{}
- return{
-  id:row.$id,
-  name:String(row.username||'VAYLO foydalanuvchisi').slice(0,24),
-  joined:Number(row.joined)||Date.now(),
-  level:Number(row.level)||1,
-  income:Number(row.income)||0,
-  buildings
- };
-}
-
-async function saveOnline(){
- if(!online.on||!authUser||syncing)return;
- syncing=true;
- try{
-  const data=cloudData();
-  try{
-   await appwriteTables.updateRow({
-    databaseId:APPWRITE_DATABASE,
-    tableId:APPWRITE_PLAYERS_TABLE,
-    rowId:authUser.$id,
-    data
-   });
-  }catch(error){
-   if(error.code===404){
-    await appwriteTables.createRow({
-     databaseId:APPWRITE_DATABASE,
-     tableId:APPWRITE_PLAYERS_TABLE,
-     rowId:authUser.$id,
-     data,
-     permissions:[
-      Appwrite.Permission.read(Appwrite.Role.any()),
-      Appwrite.Permission.update(Appwrite.Role.user(authUser.$id)),
-      Appwrite.Permission.delete(Appwrite.Role.user(authUser.$id))
-     ]
-    });
-   }else{throw error}
-  }
- }catch(error){
-  console.error('Cloud sync error:',error);
-  online.status='⚠️ Sinxronlash xatosi: Appwrite ruxsatlarini tekshiring';
-  renderBoard();
- }finally{syncing=false}
-}
-
-function pushOnline(){
- if(!online.on)return;
- clearTimeout(syncTimer);
- syncTimer=setTimeout(saveOnline,500);
-}
-
-async function loadMyCloudWorld(){
- if(!authUser)return;
- try{
-  const row=await appwriteTables.getRow({
-   databaseId:APPWRITE_DATABASE,
-   tableId:APPWRITE_PLAYERS_TABLE,
-   rowId:authUser.$id
-  });
-  const mine=decodePlayer(row);
-  world.name=mine.name||world.name;
-  world.joined=mine.joined||world.joined;
-  world.buildings=mine.buildings.map((type,i)=>{
-   const item=catalog.find(c=>c.type===type);
-   return item?{...item,id:Date.now()+i,created:Date.now()}:null;
-  }).filter(Boolean);
-  persist(false);
-  renderAll();
- }catch(error){
-  if(error.code!==404)console.error('Cloud world load:',error);
- }
-}
-
-async function refreshPlayers(){
- if(!online.on)return;
- try{
-  const result=await appwriteTables.listRows({
-   databaseId:APPWRITE_DATABASE,
-   tableId:APPWRITE_PLAYERS_TABLE,
-   queries:[Appwrite.Query.limit(100)]
-  });
-  online.players=(result.rows||[]).map(decodePlayer);
-  renderBoard();
-  window.dispatchEvent(new Event('vaylo-city-updated'));
- }catch(error){
-  console.error('Players list error:',error);
-  online.status='⚠️ O‘yinchilar ro‘yxatini olishda xatolik';
-  renderBoard();
- }
-}
-
 async function goOnline(){
- if(!authUser||!appwriteTables){
-  online.on=false;
-  online.status='🔐 Umumiy shaharga kirish uchun hisobingizga kiring';
-  renderBoard();return;
- }
- stopOnline();
- online.me=authUser.$id;
- online.on=true;
- online.status='⏳ Umumiy shahar yuklanmoqda...';
- renderBoard();
-
+ if(!authUser||!tdb){online.on=false;online.status='🔐 Umumiy shaharga kirish uchun hisobingizga kiring';renderBoard();return}
+ stopOnline();online.me=authUser.$id;online.on=true;online.status='⏳ Umumiy shahar yuklanmoqda...';renderBoard();
  try{
-  await loadMyCloudWorld();
-  await saveOnline();
-  await refreshPlayers();
-
-  online.status='🟢 Onlayn · Appwrite umumiy shahri';
+  await loadMyCloudWorld();await saveOnline();await refreshPlayers();await refreshTransfers();
+  if(!online.noExtra)online.status='🟢 Onlayn · umumiy shahar';
   renderBoard();
-
-  try{
-   realtimeUnsubscribe=appwriteClient.subscribe(
-    `tablesdb.${APPWRITE_DATABASE}.tables.${APPWRITE_PLAYERS_TABLE}.rows`,
-    response=>{
-     if(response.events?.some(e=>e.includes('delete'))){
-      refreshPlayers();
-     }else{
-      refreshPlayers();
-     }
-    }
-   );
-  }catch(error){console.warn('Realtime ulanmadi:',error)}
-
-  heartbeat=setInterval(()=>{
-   saveOnline();
-   refreshPlayers();
-  },20000);
-
-  await saveOnline();
- }catch(error){
-  console.error('Online connection error:',error);
-  online.status='❌ Appwrite xatosi: jadval va ruxsatlarni tekshiring';
-  renderBoard();
- }
+  const deb=fn=>{let t;return()=>{clearTimeout(t);t=setTimeout(fn,800)}};
+  const ch=t=>`tablesdb.${AW.db}.tables.${t}.rows`;
+  [[AW.players,deb(refreshPlayers)],[AW.transfers,deb(refreshTransfers)]].forEach(([t,cb])=>{
+   try{Promise.resolve(appwriteClient.subscribe(ch(t),cb)).then(f=>{if(typeof f==='function')unsub.push(f)}).catch(()=>{})}catch{}
+  });
+  heartbeat=setInterval(()=>{saveOnline();refreshPlayers();refreshTransfers()},20000);
+ }catch(e){console.error('Online:',e);online.status='❌ Appwrite xatosi: jadval va ruxsatlarni tekshiring';renderBoard()}
 }
 
-function persist(sync=true){
- try{localStorage.setItem(KEY,JSON.stringify(world))}
- catch{notify('Brauzer xotirasiga saqlab bo‘lmadi')}
- if(sync)pushOnline();
-}
-
-/* NAVIGATION */
+/* ===== SAHIFALAR ===== */
 function showPage(name){
  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+name));
  document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===name));
  if(name==='city'){renderCity();window.dispatchEvent(new Event('vaylo-page-changed'))}
  if(name==='social')renderPosts();
  if(name==='profile')renderProfile();
- if(name==='market')renderMarket();
+ if(name==='market'){renderMarket();renderTrade()}
+ if(name==='rank'){renderBoard();refreshPlayers()}
  window.scrollTo({top:0,behavior:'smooth'});
 }
 document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
 
-/* GAME ECONOMY */
-function buy(index){
- const item=catalog[index];if(!item)return;
- if(world.buildings.length>=MAXB){notify('Mahallangizda joy qolmadi ('+MAXB+' ta)');return}
- if(world.money<item.price){notify('Mablag‘ yetarli emas!');return}
+/* ===== IQTISODIYOT ===== */
+function buy(id){
+ const it=catalog[id];if(!it)return;
+ if(world.buildings.length>=MAXB){notify('Shaharingizda joy qolmadi ('+MAXB+' ta)');return}
+ if(world.money<it.price){notify('Mablag‘ yetarli emas!');return}
  if(!world.buildings.length)world.lastIncome=Date.now();
- world.money-=item.price;
- world.buildings.push({id:Date.now()+Math.random(),...item,created:Date.now()});
- persist();renderAll();window.dispatchEvent(new Event('vaylo-city-updated'));
- notify(item.name+' qurildi!');
+ world.money-=it.price;world.buildings.push(id);
+ persist();renderAll();window.dispatchEvent(new Event('vaylo-city-updated'));notify(it.name+' qurildi!');
 }
-function sell(i){
- const b=world.buildings[i];if(!b)return;
- if(!confirm(b.name+' ni '+Math.floor(b.price*.6)+' ◈ ga sotasizmi?'))return;
- world.money+=Math.floor(b.price*.6);world.buildings.splice(i,1);
- if(!world.buildings.length)world.lastIncome=Date.now();
+function sell(k){
+ const id=world.buildings[k];if(id===undefined)return;const b=catalog[id],v=Math.floor(b.price*.6);
+ if(!confirm(b.name+' ni '+fmt(v)+' ◈ ga sotasizmi?'))return;
+ world.money+=v;world.buildings.splice(k,1);if(!world.buildings.length)world.lastIncome=Date.now();
  persist();renderAll();window.dispatchEvent(new Event('vaylo-city-updated'));notify('Sotildi');
-}
-function buyBoost(){
- if(world.boost>=5){notify('Maksimal daraja!');return}
- const cost=500*(world.boost+1);
- if(world.money<cost){notify('Mablag‘ yetarli emas!');return}
- world.money-=cost;world.boost++;persist();renderAll();notify('Boost faollashdi! ⚡');
 }
 function claimDaily(){
  const left=world.daily+DAY-Date.now();
  if(left>0){notify('Keyingi bonus '+Math.ceil(left/36e5)+' soatdan keyin');return}
- world.money+=200;world.daily=Date.now();persist();renderAll();notify('+200 ◈ kunlik bonus!');
+ world.money+=2000;world.daily=Date.now();persist();renderAll();notify('+2 000 ◈ kunlik bonus!');
 }
 function collectIncome(){
  if(!world.buildings.length){notify('Avval bino sotib oling!');return}
- const minutes=Math.floor((Date.now()-world.lastIncome)/60000);
- if(minutes<1){notify('Daromad yig‘ish uchun kamida bir daqiqa kuting');return}
- const raw=minutes*perMin(),cap=incomeCap(),amount=Math.min(raw,cap);
- world.money+=amount;
- world.lastIncome=raw>cap?Date.now():world.lastIncome+minutes*60000;
- persist();renderAll();$('incomeLabel').textContent='+'+amount+' ◈';notify('Daromad: +'+amount+' ◈');
+ const minutes=Math.floor((Date.now()-world.lastIncome)/6e4);
+ if(minutes<1){notify('Kamida bir daqiqa kuting');return}
+ const raw=Math.floor(minutes*perMin()),cap=incomeCap(),amount=Math.min(raw,cap);
+ world.money+=amount;world.lastIncome=raw>cap?Date.now():world.lastIncome+minutes*6e4;
+ persist();renderAll();$('incomeLabel').textContent='+'+fmt(amount)+' ◈';notify('Daromad: +'+fmt(amount)+' ◈');
 }
+let catFilter='R';
+function setCat(k){catFilter=k;renderCity()}
 function renderCity(){
- $('buildOptions').innerHTML=catalog.map((p,i)=>`<div class="card build-card"><div class="icon">${p.icon}</div><h3>${p.name}</h3><div class="price">${p.price.toLocaleString('uz-UZ')} ◈</div><p>Daromad: ${p.income} ◈/daqiqa · shu turdagi har bir keyingi bino +${Math.round(SYN[p.type]*100)}%</p><button class="btn" onclick="buy(${i})" ${world.money<p.price?'disabled':''}>Sotib olish</button></div>`).join('');
- $('buildingList').innerHTML=world.buildings.length?world.buildings.map(b=>`<div class="list"><b>${b.icon} ${safe(b.name)}</b><span class="muted">${b.price.toLocaleString('uz-UZ')} ◈</span></div>`).reverse().join(''):'<p class="muted">Hozircha binolar yo‘q. Birinchi uyingizni quring.</p>';
+ $('catTabs').innerHTML=Object.keys(CATN).map(k=>`<button class="btn ${k===catFilter?'':'secondary'} sm" onclick="setCat('${k}')">${CATN[k]}</button>`).join('');
+ $('buildOptions').innerHTML=catalog.filter(b=>b.cat===catFilter).map(p=>`<div class="card build-card"><div class="icon">${p.icon}</div><h3>${safe(p.name)}</h3><div class="price">${fmt(p.price)} ◈</div><p>Daromad: ${p.income} ◈/daq · ~${Math.round(p.price/p.income/60)} soatda qoplanadi · bir xil turdagi har bir keyingi bino +${Math.round(SYN*100)}%</p><button class="btn" onclick="buy(${p.id})" ${world.money<p.price?'disabled':''}>Sotib olish</button></div>`).join('');
+ const g={};world.buildings.forEach(i=>g[i]=(g[i]||0)+1);
+ $('buildingList').innerHTML=Object.keys(g).length?Object.entries(g).map(([i,n])=>`<div class="list"><b>${catalog[i].icon} ${safe(catalog[i].name)} ×${n}</b><span class="muted">${fmt(catalog[i].income*n*(1+SYN*(n-1)))} ◈/daq</span></div>`).join(''):'<p class="muted">Hozircha binolar yo‘q. Birinchi binongizni quring.</p>';
  tickIncome();
 }
 function tickIncome(){
  const n=world.buildings.length;
- $('incomeInfo').textContent=n?`${n} ta bino · daqiqasiga ${perMin()} ◈ (boost: +${world.boost*20}%). Hozir yig‘ish mumkin: ${pending()} ◈ (maks. ${incomeCap()}). Bir xil turdagi binolar ko‘paysa, daromad tezroq o‘sadi.`:'Hali bino yo‘q. Uy, do‘kon, restoran yoki zavod sotib oling. Ko‘p va bir xil turdagi binolar ko‘proq daromad beradi.';
- $('incomeBar').style.width=n?((Date.now()-world.lastIncome)%60000/600)+'%':'0';
+ $('incomeInfo').textContent=n?`${n}/${MAXB} bino · daqiqasiga ${fmt(perMin())} ◈. Hozir yig‘ish mumkin: ${fmt(pending())} ◈ (maks. ${fmt(incomeCap())}, 3 soatlik).`:'Hali bino yo‘q. Arzon binodan boshlang: daromad sekin o‘sadi, lekin to‘xtamaydi.';
+ $('incomeBar').style.width=n?((Date.now()-world.lastIncome)%6e4/600)+'%':'0';
 }
 setInterval(()=>{if($('page-city').classList.contains('active'))tickIncome()},1000);
-
 function renderMarket(){
- const cost=500*(world.boost+1),max=world.boost>=5;
- $('boostInfo').textContent=`Har bir daraja barcha bizneslar daromadini +20% oshiradi. Hozir: ${world.boost}/5.`+(max?'':` Narxi: ${cost} ◈`);
- $('boostBtn').disabled=max||world.money<cost;$('boostBtn').textContent=max?'Maksimal':'Sotib olish';
- $('sellList').innerHTML=world.buildings.length?world.buildings.map((b,i)=>`<div class="list"><b>${b.icon} ${safe(b.name)}</b><button class="btn secondary sm" onclick="sell(${i})">Sotish · ${Math.floor(b.price*.6).toLocaleString('uz-UZ')} ◈</button></div>`).reverse().join(''):'<p class="muted">Sotiladigan binolar yo‘q.</p>';
+ $('sellList').innerHTML=world.buildings.length?world.buildings.map((i,k)=>`<div class="list"><b>${catalog[i].icon} ${safe(catalog[i].name)}</b><button class="btn secondary sm" onclick="sell(${k})">Sotish · ${fmt(catalog[i].price*.6)} ◈</button></div>`).reverse().join(''):'<p class="muted">Sotiladigan binolar yo‘q.</p>';
 }
 function renderProfile(){
- $('nameInput').value=world.name;$('profileMoney').textContent=world.money+' ◈';
- $('profileCount').textContent=world.buildings.length;$('profileLevel').textContent=level();$('profileBoost').textContent=world.boost+'/5';
+ $('nameInput').value=world.name;$('profileMoney').textContent=fmt(world.money)+' ◈';$('profileCount').textContent=world.buildings.length+'/'+MAXB;
+ $('profileLevel').textContent=level();$('profileWealth').textContent=fmt(wealth())+' ◈';
 }
 async function saveName(){
- world.name=$('nameInput').value.trim().slice(0,24);
- persist();renderProfile();
+ world.name=$('nameInput').value.trim().slice(0,24);persist();renderProfile();
  if(authUser&&appwriteAccount&&world.name){
-  try{
-   await appwriteAccount.updateName({name:world.name});
-   authUser=await appwriteAccount.get();
-   renderAuth();pushOnline();
-  }catch(error){
-   console.error('Name update error:',error);
-   notify('Ism mahalliy saqlandi, hisob nomi yangilanmadi.');return;
-  }
+  try{await appwriteAccount.updateName({name:world.name});authUser=await appwriteAccount.get();renderAuth();pushOnline()}
+  catch(e){notify('Ism mahalliy saqlandi, hisob nomi yangilanmadi.');return}
  }
  notify('Profil saqlandi');
 }
 function renderAll(){
- const c=world.buildings.length,b=bizCount(),l=level();
- $('topMoney').textContent=world.money;
- ['home','city'].forEach(p=>{
-  $(p+'Money').textContent=world.money+' ◈';$(p+'Count').textContent=c;$(p+'Business').textContent=b;$(p+'Level').textContent=l;
- });
+ const c=world.buildings.length,l=level();
+ $('topMoney').textContent=fmt(world.money);
+ ['home','city'].forEach(p=>{$(p+'Money').textContent=fmt(world.money)+' ◈';$(p+'Count').textContent=c+'/'+MAXB;$(p+'Business').textContent=fmt(perMin());$(p+'Level').textContent=l});
  const left=world.daily+DAY-Date.now();
- $('dailyBtn').textContent=left>0?'🎁 Bonus '+Math.ceil(left/36e5)+' soatdan keyin':'🎁 Kunlik bonus (+200 ◈)';
+ $('dailyBtn').textContent=left>0?'🎁 Bonus '+Math.ceil(left/36e5)+' soatdan keyin':'🎁 Kunlik bonus (+2 000 ◈)';
  $('streakLabel').textContent='🔥 Seriya: '+world.streak;
  renderCity();renderProfile();renderMarket();renderBoard();
 }
@@ -679,13 +569,14 @@ function resetWorld(){
  world=fresh();persist();renderAll();window.dispatchEvent(new Event('vaylo-city-updated'));notify('Yangi dunyo yaratildi');
 }
 
-/* MATEMATIKA */
+/* Matematik mini-o‘yin */
 let correct=0,locked=true;
 function newQuestion(){
  locked=false;
  const top=8+level()*3;
  const a=2+Math.floor(Math.random()*top),b=2+Math.floor(Math.random()*Math.min(12,top));
- const op=Math.random();let sym='+';correct=a+b;
+ const op=Math.random();
+ let sym='+';correct=a+b;
  if(op>.66){sym='×';correct=a*b}else if(op>.33){sym='−';correct=Math.max(a,b)-Math.min(a,b)}
  $('question').textContent=`${sym==='−'?Math.max(a,b):a} ${sym} ${sym==='−'?Math.min(a,b):b} = ?`;
  const choices=new Set([correct]);
@@ -696,7 +587,7 @@ function newQuestion(){
 function answer(n){
  if(locked)return;locked=true;
  if(n===correct){
-  world.streak++;const r=25+Math.min(world.streak-1,10)*5;world.money+=r;
+  world.streak++;const r=100+Math.min(world.streak-1,10)*20;world.money+=r;
   persist();renderAll();$('gameMessage').textContent=`To‘g‘ri! +${r} VAYLO puli`;notify('+'+r+' ◈');
  }else{
   world.streak=0;persist();renderAll();$('gameMessage').textContent='Noto‘g‘ri. To‘g‘ri javob: '+correct+'. Seriya uzildi.';
@@ -704,7 +595,7 @@ function answer(n){
  $('answers').innerHTML='<button class="btn" onclick="newQuestion()">Keyingi savol</button>';
 }
 
-/* SOCIAL — BRAUZERDA SAQLANADI */
+/* Social postlar faqat shu brauzerda */
 function readPosts(){try{const p=JSON.parse(localStorage.getItem(POSTS)||'[]');return Array.isArray(p)?p:[]}catch{return []}}
 function writePosts(p){try{localStorage.setItem(POSTS,JSON.stringify(p.slice(0,100)));return true}catch{notify('Postni saqlab bo‘lmadi');return false}}
 function addPost(){
@@ -722,7 +613,7 @@ function renderPosts(){
  $('posts').innerHTML=posts.length?posts.map(p=>`<div class="card" style="margin:12px 0"><b>👤 ${safe(p.name)}</b><p class="muted" style="font-size:12px;margin:4px 0">${safe(p.date)}</p><p style="color:var(--text)">${safe(p.text)}</p><div class="row"><button class="btn secondary sm" onclick="likePost(${Number(p.id)})">❤ ${Number(p.likes)||0}</button><button class="btn danger sm" onclick="delPost(${Number(p.id)})">O‘chirish</button></div></div>`).join(''):'<p class="muted">Hozircha postlar yo‘q.</p>';
 }
 
-/* THREE.JS 3D SHAHAR */
+/* Three.js 3D shahar — 111 uchastkali izometrik orol */
 (async function start3DCity(){
  const canvas=$('cityCanvas'),status=$('cityStatus');
  const DAYBG='linear-gradient(160deg,#4d94ff,#1b53d6)',NIGHTBG='linear-gradient(160deg,#16264f,#070d22)';
@@ -737,142 +628,170 @@ function renderPosts(){
   renderer.outputColorSpace=THREE.SRGBColorSpace;
   renderer.setClearColor(0x000000,0);
   canvas.style.background=DAYBG;
-  const hemi=new THREE.HemisphereLight(0xffffff,0x8aa4d6,2.2);scene.add(hemi);
+  const hemi=new THREE.HemisphereLight(0xffffff,0x8aa4d6,2.1);scene.add(hemi);
   const sun=new THREE.DirectionalLight(0xffffff,2.2);sun.position.set(30,50,20);scene.add(sun);
-  const M=(c,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:.8,...o});
-  const mk=(geo,mat,x,y,z,parent)=>{const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);parent.add(m);return m};
-  const glass=M(0x3d68c9,{roughness:.3,metalness:.25}),cap=M(0x23407f);
-  const trunkMat=M(0x7a5539),leafMat=M(0x3f9d5b),leaf2=M(0x58b868);
-  const keep=new Set([glass,cap,trunkMat,leafMat,leaf2]);
-  const S=6,PITCH=30;
-  const island=new THREE.Group();scene.add(island);
-  const baseGroup=new THREE.Group();island.add(baseGroup);
-  let D=0,sizeFit=1,ready=false;
-  function tree(x,z,s,parent){
-   const t=new THREE.Group();
-   mk(new THREE.CylinderGeometry(.12,.16,.9,6),trunkMat,0,.45,0,t);
-   mk(new THREE.SphereGeometry(.85,8,7),s%2?leafMat:leaf2,0,1.5,0,t);
-   t.position.set(x,0,z);t.scale.setScalar(.8+(s%3)*.25);parent.add(t);
-  }
-  const CELLS=[];for(let a=0;a<4;a++)for(let b=0;b<4;b++)CELLS.push([(a-1.5)*S,(b-1.5)*S]);
-  CELLS.sort((p,q)=>Math.hypot(...p)-Math.hypot(...q));
-  const org=(k,d)=>[((k%d)-(d-1)/2)*PITCH,(Math.floor(k/d)-(d-1)/2)*PITCH];
-  function buildBase(d){
-   D=d;const SIZE=d*PITCH+4,E=SIZE/2-1,H=9+d*2;
-   sizeFit=Math.min(1.25,44/SIZE);
-   for(const o of [...baseGroup.children]){
-    baseGroup.remove(o);
-    o.traverse(x=>{if(x.geometry)x.geometry.dispose();if(x.material&&!keep.has(x.material))x.material.dispose()});
-   }
-   mk(new THREE.BoxGeometry(SIZE,1.2,SIZE),M(0xf1ead8),0,-.6,0,baseGroup);
-   mk(new THREE.CylinderGeometry(SIZE*.707,Math.max(6,SIZE*.15),H,4,1),M(0xb7a88a),0,-1.2-H/2,0,baseGroup).rotation.y=Math.PI/4;
-   for(let k=0;k<d*d;k++){const [x,z]=org(k,d);mk(new THREE.BoxGeometry(PITCH-6,.12,PITCH-6),M(0xdfeccf),x,.06,z,baseGroup)}
-   const step=2*E/Math.max(1,Math.round(2*E/4));let k=0;
-   for(let p=-E;p<=E+.01;p+=step){
-    tree(p,-E,k++,baseGroup);tree(p,E,k++,baseGroup);
-    if(Math.abs(p)<E-.01){tree(-E,p,k++,baseGroup);tree(E,p,k++,baseGroup)}
-   }
-  }
-  const labelTex=[];
-  function label(text,mine){
-   const c=document.createElement('canvas');c.width=256;c.height=64;const x=c.getContext('2d');
-   x.fillStyle=mine?'#8bf0bd':'#ffffff';x.globalAlpha=.92;x.fillRect(0,8,256,48);x.globalAlpha=1;
-   x.font='700 26px sans-serif';x.fillStyle='#10261b';x.textAlign='center';x.textBaseline='middle';x.fillText(text.slice(0,16),128,33);
-   const tex=new THREE.CanvasTexture(c);labelTex.push(tex);
-   const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true,depthTest:false}));
-   sp.scale.set(10,2.5,1);sp.renderOrder=5;return sp;
-  }
-  const clouds=[],cloudMat=M(0xffffff,{emissive:0xffffff,emissiveIntensity:.35,roughness:1});
-  [[-50,-13,-25],[15,-16,40],[45,-11,-30],[-30,-18,35]].forEach(([x,y,z])=>{
-   const c=new THREE.Group();
-   [[0,0,0,2.6],[2.6,-.4,.4,2],[-2.4,-.5,-.3,1.8]].forEach(([a,b,d,r])=>mk(new THREE.SphereGeometry(r,10,8),cloudMat,a,b,d,c));
-   c.position.set(x,y,z);scene.add(c);clouds.push(c);
-  });
-  function building(type,w,h,d,color){
-   const g=new THREE.Group();
-   mk(new THREE.BoxGeometry(w,h,d),M(color),0,h/2,0,g);
-   mk(new THREE.BoxGeometry(w*.5,h*.94,d+.08),glass,0,h*.47,0,g);
-   mk(new THREE.BoxGeometry(w+.08,h*.94,d*.5),glass,0,h*.47,0,g);
-   mk(new THREE.BoxGeometry(w+.3,.25,d+.3),cap,0,h+.12,0,g);
-   if(type==='house'||type==='villa')mk(new THREE.ConeGeometry(w*.78,1.8,4),M(0xc8654f),0,h+1.1,0,g).rotation.y=Math.PI/4;
-   if(type==='villa')mk(new THREE.BoxGeometry(1.4,2,d*.6),M(color),w/2+.5,1,0,g);
-   if(type==='factory')mk(new THREE.CylinderGeometry(.4,.5,3.5,8),M(0x6b5b57),w/2-1,h+1.9,0,g);
-   if(type==='shop'||type==='restaurant')mk(new THREE.BoxGeometry(w,.15,1.1),M(type==='shop'?0xd9534f:0x3b9e6a),0,2.3,d/2+.55,g);
-   if(type==='tower'){mk(new THREE.BoxGeometry(w*.6,2,d*.6),cap,0,h+1.25,0,g);mk(new THREE.CylinderGeometry(.05,.08,3,6),M(0xdddddd),0,h+3.7,0,g)}
+
+  /* materiallar (keshlanadi) */
+  const mats=new Map();
+  const MT=(col,o={})=>{const k=col+JSON.stringify(o);let m=mats.get(k);if(!m){m=new THREE.MeshStandardMaterial({color:col,roughness:.75,...o});mats.set(k,m)}return m};
+  const winTex=(()=>{
+   const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');
+   x.fillStyle='#fff';x.fillRect(0,0,64,64);x.fillStyle='#6f8fb0';x.fillRect(16,16,32,32);x.fillStyle='#b9cfe2';x.fillRect(16,16,32,6);
+   const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.colorSpace=THREE.SRGBColorSpace;return t;
+  })();
+  const wallMat=(col,rx,ry)=>{
+   const k=`w${col}|${rx}|${ry}`;let m=mats.get(k);
+   if(!m){const t=winTex.clone();t.repeat.set(rx,ry);t.needsUpdate=true;m=new THREE.MeshStandardMaterial({color:col,map:t,roughness:.7});mats.set(k,m)}
+   return m;
+  };
+  /* yordamchi shakllar (y — asos balandligi) */
+  const add=(g,geo,mat,x,y,z)=>{const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);g.add(m);return m};
+  const bx=(g,w,h,d,x,y,z,col,win)=>{
+   let mat=MT(col);
+   if(win){const s=wallMat(col,Math.max(1,Math.round((w+d)/2.2)),Math.max(1,Math.round(h/1.1)));mat=[s,s,MT(col),MT(col),s,s]}
+   return add(g,new THREE.BoxGeometry(w,h,d),mat,x,y+h/2,z);
+  };
+  const cy=(g,rt,rb,h,x,y,z,col,seg=12)=>add(g,new THREE.CylinderGeometry(rt,rb,h,seg),MT(col),x,y+h/2,z);
+  const co=(g,r,h,x,y,z,col,seg=4)=>add(g,new THREE.ConeGeometry(r,h,seg),MT(col),x,y+h/2,z);
+  const sp=(g,r,x,y,z,col)=>add(g,new THREE.SphereGeometry(r,12,8),MT(col),x,y,z);
+  const dm=(g,r,x,y,z,col)=>add(g,new THREE.SphereGeometry(r,16,8,0,Math.PI*2,0,Math.PI/2),MT(col),x,y,z);
+  const hash=n=>{n=Math.imul(n^0x9e3779b9,0x85ebca6b);n^=n>>>13;n=Math.imul(n,0xc2b2ae35);return(n^(n>>>16))>>>0};
+  const PAL={R:[0xf2e6d0,0xe9d3b4,0xf3d9d0,0xdfe8d4,0xf5efe0],C:[0xf0d9b5,0xe5c3a8,0xd9e4ee,0xf2dcd0,0xe8e0f0],I:[0xc9ced4,0xb8c0c8,0xd6cfc3,0xaab4be],P:[0xf4f1ea,0xe8e4d8,0xf0e8dc,0xdde6ef],L:[0xe6dcc6,0xd8d0c0,0xefe6d2]};
+  const AWN=[0xd9534f,0x3b9e6a,0x3d68c9,0xf0b429];
+  const palace=g=>{bx(g,4.2,2.4,2.2,0,0,0,0xf3ead7,true);[-1.8,1.8].forEach(x=>{bx(g,.8,3.2,.8,x,0,0,0xf3ead7,true);co(g,.8,1.2,x,3.2,0,0x3d68c9,4).rotation.y=Math.PI/4});dm(g,1,0,2.4,0,0xd9a441);bx(g,.7,1.1,.06,0,0,1.12,0x5b4636,false)};
+
+  /* maxsus binolar: kalit so‘z -> shakl */
+  const SPEC=[
+   ['Chodir',g=>{co(g,1.5,2.6,0,0,0,0xd9534f,10);bx(g,.5,1,.05,0,0,1.2,0x4a3a2c,false)}],
+   ['Kulba',g=>{bx(g,2,1.5,1.8,0,0,0,0xb08a60,true);co(g,1.7,1,0,1.5,0,0x5b4636,4).rotation.y=Math.PI/4}],
+   ['Quyosh',g=>{bx(g,1.2,1,1,-1.3,0,-1.4,0xc9ced4,false);for(let a=0;a<3;a++)for(let b=0;b<3;b++){const p=bx(g,1,.08,.7,-1.4+a*1.3,.7,-.2+b*1.1,0x1f3d7a,false);p.rotation.x=-.5}}],
+   ['Shamol',g=>{cy(g,.12,.25,6,0,0,0,0xeeeeee,8);const h=new THREE.Group();h.position.set(0,6,.3);g.add(h);for(let k=0;k<3;k++){const b=bx(h,.12,2.2,.05,0,0,0,0xffffff,false);b.position.set(Math.sin(k*2.09)*1.1,Math.cos(k*2.09)*1.1,0);b.rotation.z=-k*2.09}}],
+   ['Issiqlik',g=>{[-1.1,1.1].forEach(x=>cy(g,.8,1.1,4,x,0,-.6,0xd8d4cc,16));bx(g,3.6,1.6,1.4,0,0,1.2,0xb8c0c8,true);cy(g,.2,.25,5,1.3,0,1.2,0x7a6a62,8)}],
+   ['Neft',g=>{[-1.2,0,1.2].forEach(x=>sp(g,.7,x,.7,-.8,0xe9ecef));bx(g,3.4,.4,1.2,0,0,1.2,0x8a949e,false);cy(g,.15,.2,4,1.4,0,1.2,0x7a6a62,8);sp(g,.25,1.4,4.2,1.2,0xff7a2e)}],
+   ['Don ombori',g=>{[-1,0,1].forEach(x=>{cy(g,.55,.55,3.4,x,0,0,0xd6d9dc,14);dm(g,.55,x,3.4,0,0xaab4be)});bx(g,3.2,.5,.8,0,2.6,0,0x8a949e,false)}],
+   ['Tegirmon',g=>{co(g,1.2,3,0,0,0,0xe4d3b8,10);const h=new THREE.Group();h.position.set(0,2.6,1);g.add(h);for(let k=0;k<4;k++){const a=k*Math.PI/2,b=bx(h,.25,2.4,.05,0,0,0,0xf4efe4,false);b.rotation.z=a;b.position.set(-Math.sin(a)*1.2,Math.cos(a)*1.2,0)}}],
+   ['Konteyner',g=>{for(let a=0;a<3;a++)for(let b=0;b<2;b++)for(let k=0;k<1+((a+b)%3);k++)bx(g,1.1,.7,2.2,-1.3+a*1.3,k*.7,-.9+b*1.8,AWN[(a+b+k)%4],false)}],
+   ['Issiqxona',g=>{add(g,new THREE.BoxGeometry(3.8,1.6,2.8),MT(0x9fd8b0,{transparent:true,opacity:.55}),0,.8,0);bx(g,3.9,.15,2.9,0,1.6,0,0x6fa87f,false)}],
+   ['Fermer',g=>{bx(g,2.4,1.8,2,-.6,0,0,0xb5483a,true);co(g,1.9,1.2,-.6,1.8,0,0x6b3a2e,4).rotation.y=Math.PI/4;cy(g,.5,.5,3,1.5,0,0,0xcfd4d8,12);dm(g,.5,1.5,3,0,0xaab4be)}],
+   ['Yoqilg',g=>{bx(g,3.8,.2,2.6,0,2.2,0,0xe8e8e8,false);[[-1.7,-1.1],[1.7,-1.1],[-1.7,1.1],[1.7,1.1]].forEach(([x,z])=>cy(g,.08,.08,2.2,x,0,z,0x666666,6));bx(g,.5,1,.4,-.5,0,.3,0xd9534f,false);bx(g,.5,1,.4,.5,0,.3,0xd9534f,false);bx(g,1.4,1.2,1,0,0,-1.5,0xf0d9b5,true)}],
+   ['Masjid',g=>{bx(g,3,1.8,3,0,0,0,0xf1e9d6,true);dm(g,1.2,0,1.8,0,0x2aa6a0);[-1.8,1.8].forEach(x=>{cy(g,.18,.22,4,x,0,1.5,0xf1e9d6,10);co(g,.25,.7,x,4,1.5,0x2aa6a0,10)})}],
+   ['Stadion',g=>{const t=add(g,new THREE.TorusGeometry(1.8,.7,8,28),MT(0xdadfe4),0,.7,0);t.rotation.x=Math.PI/2;t.scale.set(1.15,.85,1);cy(g,1.6,1.6,.1,0,0,0,0x4caf6a,24)}],
+   ['Suzish',g=>{bx(g,3.8,.3,3,0,0,0,0xe8ecef,false);bx(g,3.2,.12,2.4,0,.3,0,0x59b8ff,false);bx(g,1.6,1.2,.8,0,0,-1.9,0xf1e9d6,true)}],
+   ['Park',g=>{cy(g,2.1,2.1,.1,0,0,0,0x6fbf73,24);bx(g,.5,.05,4,0,.1,0,0xe0d6bd,false);[[-1.2,-1],[1.3,-.8],[-.8,1.2],[1,1.3],[0,0]].forEach(([x,z],i)=>{cy(g,.1,.14,.9,x,0,z,0x7a5539,6);sp(g,.65,x,1.4,z,i%2?0x3f9d5b:0x58b868)})}],
+   ['Vokzal',g=>{bx(g,4.2,1.8,2,0,0,0,0xece3d0,true);bx(g,4.4,.25,2.6,0,1.8,0,0x6c7a89,false);bx(g,.8,3,.8,0,1.8,0,0xece3d0,true);cy(g,.45,.45,.2,0,4.8,0,0xffffff,12)}],
+   ['Aeroport',g=>{bx(g,4.2,1.2,1.6,0,0,.8,0xeef1f4,true);cy(g,.4,.5,3.4,1.5,0,-.9,0xe5e9ee,10);bx(g,1,.7,1,1.5,3.4,-.9,0x7fb3d9,false);bx(g,4.2,.05,.9,0,.02,-1.8,0x333a42,false)}],
+   ['Shifoxona',g=>{bx(g,3.4,5.2,2.8,0,0,0,0xf6f8fa,true);bx(g,1.1,.3,.05,0,4.95,1.43,0xe53935,false);bx(g,.3,1.1,.05,0,4.55,1.43,0xe53935,false)}],
+   ['Yong‘in',g=>{bx(g,3.6,1.8,2.4,0,0,0,0xd9433a,false);[-1,0,1].forEach(x=>bx(g,.8,1.3,.05,x,0,1.22,0xeeeeee,false));cy(g,.5,.5,3.6,-1.5,0,-1,0xc9372e,4)}],
+   ['Politsiya',g=>{bx(g,3.6,2.6,2.6,0,0,0,0xd9e2ec,true);bx(g,3.7,.3,2.7,0,2.6,0,0x2f4f9d,false);cy(g,.04,.04,2,1.5,2.9,0,0xdddddd,6)}],
+   ['Universitet',g=>{bx(g,4.2,2.8,2.8,0,0,0,0xf0e8dc,true);for(let k=-2;k<=2;k++)cy(g,.14,.14,2.8,k*.8,0,1.6,0xf6f1e8,8);bx(g,4.2,.3,.6,0,2.8,1.5,0xf6f1e8,false);dm(g,1,0,2.8,-.3,0x7ba7cf)}],
+   ['Muzey',g=>{bx(g,4,2.2,2.8,0,0,0,0xf1ebe0,true);for(let k=-2;k<=2;k++)cy(g,.13,.13,2.2,k*.75,0,1.6,0xf6f1e8,8);co(g,2.4,1,0,2.2,1.2,0xe5ddcf,4).rotation.y=Math.PI/4;bx(g,4.2,.15,.8,0,0,1.8,0xd8d0c0,false)}],
+   ['Teatr',g=>{bx(g,3.8,2.4,3,0,0,0,0xe9d8d0,true);dm(g,1.3,0,2.4,0,0x9a4b3f);bx(g,3.8,.15,1,0,1.9,1.8,0x9a2f3f,false)}],
+   ['Hokimiyat',g=>{bx(g,4.2,2.8,2.6,0,0,0,0xece6d8,true);bx(g,1.2,2,1.2,0,2.8,0,0xdcd5c4,true);cy(g,.55,.55,.15,0,4.8,0,0xffffff,16);cy(g,.04,.04,2,0,4.95,0,0xdddddd,6);bx(g,.8,.5,.04,.4,6.3,0,0x1f6fd0,false)}],
+   ['Haykal',g=>{bx(g,1.6,.6,1.6,0,0,0,0xcfc7b8,false);bx(g,1,1.6,1,0,.6,0,0xdcd5c6,false);cy(g,.3,.4,1.6,0,2.2,0,0xd9a441,10);sp(g,.35,0,4,0,0xd9a441)}],
+   ['Favvora',g=>{cy(g,2,2,.4,0,0,0,0xe0d8c4,24);cy(g,1.7,1.7,.42,0,0,0,0x59b8ff,24);cy(g,.3,.4,1.2,0,.4,0,0xf4f0e6,12);[0,1,2,3,4].forEach(k=>sp(g,.18,Math.sin(k*1.26)*.9,1.1,Math.cos(k*1.26)*.9,0xaee3ff));sp(g,.3,0,1.8,0,0xaee3ff)}],
+   ['Ark',g=>{[-1.5,1.5].forEach(x=>bx(g,.9,4.2,1.1,x,0,0,0xe2d3b4,false));bx(g,4,1,1.1,0,3.6,0,0xe2d3b4,false);bx(g,2.4,.4,.5,0,4.6,0,0x2aa6a0,false)}],
+   ['Minora',g=>{cy(g,.5,1.1,9,0,0,0,0xe2d3b4,12);cy(g,.8,.8,.5,0,9,0,0x2aa6a0,12);co(g,.8,1.8,0,9.5,0,0x2aa6a0,12);cy(g,.04,.04,1.4,0,11.2,0,0xd9a441,6)}],
+   ['Mavzoley',g=>{bx(g,3,2.6,3,0,0,0,0xe9dfc9,false);dm(g,1.5,0,2.6,0,0x2aa6a0);bx(g,.9,1.5,.06,0,0,1.53,0x2aa6a0,false);cy(g,.05,.05,.7,0,4.1,0,0xd9a441,6)}],
+   ['Madrasa',g=>{bx(g,4.2,2.2,.9,0,0,-1.5,0xe2d3b4,true);bx(g,.9,2.2,3,-1.6,0,0,0xe2d3b4,true);bx(g,.9,2.2,3,1.6,0,0,0xe2d3b4,true);bx(g,1.4,3.2,.5,0,0,-1.1,0xd8c9a8,false);dm(g,.8,0,3.2,-1.5,0x2aa6a0);bx(g,2.3,.05,2.4,0,0,0,0xcdbf9f,false)}],
+   ['Observatoriya',g=>{cy(g,1.3,1.5,2.2,0,0,0,0xeceff2,16);dm(g,1.3,0,2.2,0,0xaab4be);bx(g,.3,.9,.3,.6,2.9,0,0x56606c,false)}],
+   ['Televizor',g=>{cy(g,.25,.6,10,0,0,0,0xdfe3e8,10);cy(g,1,1,.7,0,7.5,0,0xc9ced4,14);cy(g,.06,.06,3,0,10,0,0xd9534f,6)}],
+   ['Kosmodrom',g=>{bx(g,3.6,.2,3.6,0,0,0,0x6f7780,false);cy(g,.45,.45,4,0,.2,0,0xf2f4f6,14);co(g,.45,1.3,0,4.2,0,0xd9534f,14);[0,1,2,3].forEach(k=>bx(g,.1,.9,.5,Math.sin(k*1.57)*.55,.2,Math.cos(k*1.57)*.55,0xd9534f,false));bx(g,.3,3.6,.3,1.6,.2,0,0x8a949e,false)}],
+   ['Yodgorlik',g=>{bx(g,2.2,.5,2.2,0,0,0,0xcfc7b8,false);cy(g,.25,.65,7,0,.5,0,0xe8e1d0,4);co(g,.25,.8,0,7.5,0,0xd9a441,4)}],
+   ['saroy',palace],['Qasr',palace]
+  ];
+  /* umumiy bino: tur va tartib raqamiga qarab o‘lcham, qavat, tom, bezak o‘zgaradi */
+  function makeBuilding(t){
+   const g=new THREE.Group(),r=hash(t.id+7),c=t.cat,j=t.j,tier=j/24;
+   const sp0=SPEC.find(([k])=>t.name.includes(k));
+   const col=PAL[c][r%PAL[c].length];
+   if(sp0){sp0[1](g,col,r);return g}
+   const rc=[0xb85c45,0x8b5a43,0x5f6f7e,0xa4493a][r%4];
+   let w=2.6+tier*1.3,d=2.6+((r>>3)%4)*.25+tier*1.1,fl=1,roof='pyr';
+   if(c==='R'){if(j<15){fl=1+(j>>2);roof=r%3?'pyr':'flat'}else{fl=4+Math.round((j-15)*2.2);w=3.1;d=3.1;roof='flat'}}
+   else if(c==='C'){fl=1+Math.floor(j/3);w=3.2+tier*.9;d=3+tier*.9;roof='flat'}
+   else if(c==='I'){fl=1+(j>>4);w=3.8+tier*.4;d=3.4+tier*.5;roof='saw'}
+   else{fl=2+(j>>3);w=3.4+tier*.6;d=3.2+tier*.5;roof=r%2?'flat':'pyr'}
+   w=Math.min(w,4.4);d=Math.min(d,4.2);
+   const h=fl*1.1+.2;
+   bx(g,w,h,d,0,0,0,col,true);
+   bx(g,.6,.9,.08,0,0,d/2+.01,0x5b4636,false);
+   if(roof==='pyr'){const m=co(g,w*.75,1.6,0,h,0,rc,4);m.rotation.y=Math.PI/4;m.scale.z=d/w}
+   else if(roof==='saw'){for(let k=-1;k<=1;k++)bx(g,w,.6,d/3-.1,0,h,k*d/3,0x7a8590,false)}
+   else bx(g,w+.2,.2,d+.2,0,h,0,0x56606c,false);
+   if(fl>=6){bx(g,w*.55,1.2,d*.55,0,h+.2,0,0x56606c,false);cy(g,.04,.04,1.6,0,h+1.4,0,0xdddddd,6)}
+   if(c==='R'&&j<15&&fl>=2&&r%2)bx(g,.35,1,.35,w/3,h,0,0x8a6f5f,false);
+   if(c==='C')bx(g,w*.9,.12,.9,0,1.5,d/2+.45,AWN[r%4],false);
+   if(c==='I'){for(let k=0;k<1+(r%3);k++)cy(g,.3,.35,2.6,-w/2+.7+k*.9,h,-d/4,0x7a6a62,8);bx(g,1.2,.8,.5,w/4,0,d/2+.3,0x8a949e,false)}
+   if(c==='P')cy(g,.03,.03,1.6,w/2-.3,h,d/2-.3,0xdddddd,6);
    return g;
   }
-  const LOOK={house:[3.2,3.6,3.2,0xf3ead7],villa:[3.4,3.6,3.6,0xf6efe0],shop:[4,3,3.6,0xf0d9b5],restaurant:[4,3.4,4,0xf2dcd0],factory:[4.6,5.5,4,0xdfe3e8],tower:[3.2,11,3.2,0xf2ead8]};
-  const playerGroup=new THREE.Group();island.add(playerGroup);
-  function clearPlayerBuildings(){
-   for(const obj of [...playerGroup.children]){
-    playerGroup.remove(obj);
-    obj.traverse(c=>{if(c.geometry)c.geometry.dispose();if(c.material&&!keep.has(c.material))c.material.dispose()});
-   }
-  }
+
+  /* orol */
+  const S=5,N=11,SIZE=N*S+6;
+  const island=new THREE.Group();scene.add(island);
+  add(island,new THREE.BoxGeometry(SIZE,1.2,SIZE),MT(0xf1ead8),0,-.6,0);
+  add(island,new THREE.CylinderGeometry(SIZE*.707,SIZE*.15,16,4,1),MT(0xb7a88a),0,-9.2,0).rotation.y=Math.PI/4;
+  add(island,new THREE.BoxGeometry(SIZE-4,.12,SIZE-4),MT(0xdfeccf),0,.06,0);
+  cy(island,2.3,2.3,.2,0,0,0,0xdcd4c0,32);cy(island,1.6,1.8,.5,0,.2,0,0xf4f0e6,24);cy(island,1.3,1.3,.54,0,.2,0,0x59b8ff,24);cy(island,.12,.2,1.4,0,.5,0,0xf4f0e6,8);
+  const tree=(g,x,z,s)=>{const t=new THREE.Group();cy(t,.12,.16,.9,0,0,0,0x7a5539,6);sp(t,.85,0,1.5,0,s%2?0x3f9d5b:0x58b868);t.position.set(x,0,z);t.scale.setScalar(.8+(s%3)*.25);g.add(t)};
+  {const E=SIZE/2-1;let k=0;for(let p=-E;p<=E+.01;p+=4){tree(island,p,-E,k++);tree(island,p,E,k++);if(Math.abs(p)<E-.01){tree(island,-E,p,k++);tree(island,E,p,k++)}}}
+  const CELLS=[];for(let i=0;i<N;i++)for(let j=0;j<N;j++){if(i===5&&j===5)continue;CELLS.push([(i-5)*S,(j-5)*S])}
+  CELLS.sort((a,b)=>Math.hypot(...a)-Math.hypot(...b));
+  const clouds=[];
+  [[-70,-13,-25],[15,-16,60],[65,-11,-30],[-40,-18,55]].forEach(([x,y,z])=>{
+   const c=new THREE.Group();[[0,0,0,2.6],[2.6,-.4,.4,2],[-2.4,-.5,-.3,1.8]].forEach(([a,b,d,r])=>sp(c,r,a,b,d,0xffffff));
+   c.position.set(x,y,z);scene.add(c);clouds.push(c);
+  });
+
+  const cityGroup=new THREE.Group();island.add(cityGroup);
+  let lastSig='';
   function syncBuildings(){
-   const ps=cityPlayers();
-   const want=Math.max(1,Math.ceil(Math.sqrt(ps.length)));
-   if(want!==D){const grew=D&&want>D;buildBase(want);if(ready)placeCamera();if(grew)notify('Yangi mahalla qo‘shildi! 🏙️')}
-   clearPlayerBuildings();labelTex.splice(0).forEach(t=>t.dispose());
-   ps.forEach((p,k)=>{
-    const [ox,oz]=org(k,D);
-    p.buildings.slice(0,CELLS.length).forEach((type,i)=>{
-     const [w,h,d,color]=LOOK[type]||LOOK.house;
-     const g=building(type,w,h,d,color);g.position.set(ox+CELLS[i][0],0,oz+CELLS[i][1]);playerGroup.add(g);
-    });
-    for(let i=p.buildings.length;i<CELLS.length;i++)tree(ox+CELLS[i][0],oz+CELLS[i][1],k+i,playerGroup);
-    const sp=label((p.mine?'⭐ ':'')+(p.name||'Nomsiz'),p.mine);sp.position.set(ox,15,oz);playerGroup.add(sp);
-   });
-   status.textContent=`${ps.length} ta mahalla · ${ps.reduce((a,p)=>a+p.buildings.length,0)} ta bino. Orolni aylantiring.`;
+   const v=viewCity(),sig=(viewId||'me')+'|'+v.buildings.join(',');
+   status.textContent=`${v.name} shahri · ${v.buildings.length}/${MAXB} bino`+(v.mine?'':' (boshqa o‘yinchi)');
+   if(sig===lastSig)return;lastSig=sig;
+   for(const o of [...cityGroup.children]){cityGroup.remove(o);o.traverse(x=>{if(x.geometry)x.geometry.dispose()})}
+   v.buildings.slice(0,CELLS.length).forEach((id,k)=>{const g=makeBuilding(catalog[id]);g.position.set(CELLS[k][0],0,CELLS[k][1]);cityGroup.add(g)});
+   for(let k=v.buildings.length;k<CELLS.length;k+=2)tree(cityGroup,CELLS[k][0],CELLS[k][1],k);
   }
   window.syncVayloCity=syncBuildings;syncBuildings();
+
   let azimuth=.785,elevation=.62,zoom=1,fit=1,drag=false,touched=false,lastX=0,lastY=0;
   function placeCamera(){
    camera.position.set(Math.sin(azimuth)*90*Math.cos(elevation),Math.sin(elevation)*90,Math.cos(azimuth)*90*Math.cos(elevation));
-   camera.lookAt(0,1,0);camera.zoom=zoom*fit*sizeFit;camera.updateProjectionMatrix();
+   camera.lookAt(0,3,0);camera.zoom=zoom*fit;camera.updateProjectionMatrix();
   }
   function resize(){
-   const w=Math.max(1,canvas.clientWidth),h=Math.max(1,canvas.clientHeight),a=w/h,v=34;
-   renderer.setSize(w,h,false);
-   camera.left=-v*a;camera.right=v*a;camera.top=v;camera.bottom=-v;
-   fit=a<1.5?a/1.5:1;placeCamera();
+   const w=Math.max(1,canvas.clientWidth),h=Math.max(1,canvas.clientHeight),a=w/h,v=36;
+   renderer.setSize(w,h,false);camera.left=-v*a;camera.right=v*a;camera.top=v;camera.bottom=-v;
+   fit=a<1.6?a/1.6:1;placeCamera();
   }
   let frame=0;
   function loop(t){
    frame=0;
    if(document.hidden||!$('page-city').classList.contains('active'))return;
    island.position.y=Math.sin(t/1100)*.35;
-   if(!touched){azimuth+=.0018;placeCamera()}
-   for(const c of clouds){c.position.x+=.02;if(c.position.x>60)c.position.x=-60}
-   renderer.render(scene,camera);
-   frame=requestAnimationFrame(loop);
+   if(!touched){azimuth+=.0015;placeCamera()}
+   for(const c of clouds){c.position.x+=.02;if(c.position.x>90)c.position.x=-90}
+   renderer.render(scene,camera);frame=requestAnimationFrame(loop);
   }
-  function draw(){if(!frame&&!document.hidden)frame=requestAnimationFrame(loop)}
-  new ResizeObserver(resize).observe(canvas);resize();ready=true;
+  const draw=()=>{if(!frame&&!document.hidden)frame=requestAnimationFrame(loop)};
+  new ResizeObserver(resize).observe(canvas);resize();
   canvas.addEventListener('pointerdown',e=>{drag=true;touched=true;lastX=e.clientX;lastY=e.clientY;canvas.setPointerCapture(e.pointerId)});
-  canvas.addEventListener('pointerup',()=>drag=false);
-  canvas.addEventListener('pointercancel',()=>drag=false);
+  canvas.addEventListener('pointerup',()=>drag=false);canvas.addEventListener('pointercancel',()=>drag=false);
   canvas.addEventListener('pointermove',e=>{
-   if(!drag)return;
-   azimuth-=(e.clientX-lastX)*.008;
-   elevation=Math.max(.3,Math.min(1.15,elevation+(e.clientY-lastY)*.005));
-   lastX=e.clientX;lastY=e.clientY;placeCamera();
+   if(!drag)return;azimuth-=(e.clientX-lastX)*.008;
+   elevation=Math.max(.3,Math.min(1.15,elevation+(e.clientY-lastY)*.005));lastX=e.clientX;lastY=e.clientY;placeCamera();
   });
-  canvas.addEventListener('wheel',e=>{
-   e.preventDefault();zoom=Math.max(.6,Math.min(2.4,zoom*(1-e.deltaY*.001)));placeCamera();
-  },{passive:false});
+  canvas.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(.6,Math.min(3,zoom*(1-e.deltaY*.001)));placeCamera()},{passive:false});
   let night=false;
   window.toggleNight=()=>{
    night=!night;canvas.style.background=night?NIGHTBG:DAYBG;
-   hemi.intensity=night?.7:2.2;sun.intensity=night?.4:2.2;sun.color.setHex(night?0x8fa8ff:0xffffff);
-   glass.emissive.setHex(night?0xf5b94f:0x000000);glass.emissiveIntensity=night?.8:1;
+   hemi.intensity=night?.7:2.1;sun.intensity=night?.4:2.2;sun.color.setHex(night?0x8fa8ff:0xffffff);
    $('dayBtn').textContent=night?'☀️ Kun':'🌙 Tun';draw();
   };
   window.addEventListener('vaylo-city-updated',syncBuildings);
   window.addEventListener('vaylo-page-changed',draw);
-  document.addEventListener('visibilitychange',()=>{
-   if(document.hidden&&frame){cancelAnimationFrame(frame);frame=0}else if(!document.hidden)draw();
-  });
+  document.addEventListener('visibilitychange',()=>{if(document.hidden&&frame){cancelAnimationFrame(frame);frame=0}else if(!document.hidden)draw()});
   canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();status.textContent='WebGL kontekst yo‘qoldi. Sahifani yangilang.'});
   draw();
  }catch(error){
@@ -885,6 +804,7 @@ function renderPosts(){
 /* BOSHLASH */
 renderAll();
 checkVayloAuth();
+
 </script>
 </body>
 </html>
